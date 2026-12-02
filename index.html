@@ -1277,14 +1277,17 @@ async function shDo(net) {
   if (net === 'md') return copy(SH.sp.md || '');
   if (net === 'native') { if (!(await shNative())) { shDownload(); copy(cap); } return; }
   if (net === 'whatsapp') {
-    try { await navigator.clipboard.writeText(cap); } catch {}
-    const f = shFile();
-    if (navigator.canShare && navigator.canShare({files: [f]})) { try { await navigator.share({files: [f], text: cap}); $('#shTip').hidden = false; $('#shTip').textContent = x ? 'Choose WhatsApp: the animated GIF goes attached. The text is also copied, paste it if WhatsApp drops it.' : 'Elige WhatsApp: el GIF animado va adjunto. El texto también quedó copiado; pégalo si WhatsApp no lo incluye.'; return; } catch (e) { if (e.name === 'AbortError') return; } }
-    shDownload(); open_(`https://wa.me/?text=${encodeURIComponent(cap)}`);
-    $('#shTip').hidden = false; $('#shTip').textContent = x ? 'The animated GIF was downloaded and the text is already in WhatsApp. Drag the GIF into the chat (or attach it with 📎) and send.' : 'Descargamos el GIF animado y el texto ya está en WhatsApp. Arrastra el GIF al chat (o adjúntalo con 📎) y envía.';
-    return; }
-  if (net === 'linkedin') { shDownload(); try { await navigator.clipboard.writeText(cap); } catch {} open_(`https://www.linkedin.com/feed/?shareActive=true&text=${encodeURIComponent(cap)}`); toast(x ? 'GIF downloaded: attach it in LinkedIn' : 'GIF descargado: adjúntalo en LinkedIn'); return; }
-  if (net === 'reddit') { shDownload(); try { await navigator.clipboard.writeText(cap); } catch {} open_(`https://www.reddit.com/submit?url=${encodeURIComponent(link)}&title=${encodeURIComponent('Pang3a · ' + (SH.sp.nombre || 'Sistema de pensamiento'))}`); return; }
+    const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(cap)}`, tip = $('#shTip');
+    const showTip = msg => { tip.hidden = false; tip.innerHTML = `${esc(msg)} <a href="${waUrl}" target="_blank" rel="noopener">${x ? 'Open WhatsApp' : 'Abrir WhatsApp'}</a>`; };
+    if (!matchMedia('(pointer:coarse)').matches) {
+      const w = window.open(waUrl, '_blank'); if (w) w.opener = null; shDownload(); navigator.clipboard?.writeText(cap).catch(() => {});
+      showTip(x ? 'The animated GIF was downloaded and the text is already in WhatsApp. Drag the GIF into the chat (or attach it with 📎) and send.' : 'Descargamos el GIF animado y el texto ya va en WhatsApp. Arrastra el GIF al chat (o adjúntalo con 📎) y envía.' + (w ? '' : ' Si no se abrió:'));
+      return; }
+    const f = shFile(); navigator.clipboard?.writeText(cap).catch(() => {});
+    if (navigator.canShare && navigator.canShare({files: [f]})) { try { await navigator.share({files: [f], text: cap}); showTip(x ? 'If WhatsApp dropped the text, paste it: it is already copied.' : 'Si WhatsApp no incluyó el texto, pégalo: ya está copiado.'); return; } catch (e) { if (e.name === 'AbortError') return; } }
+    shDownload(); location.href = waUrl; return; }
+  if (net === 'linkedin') { navigator.clipboard?.writeText(cap).catch(() => {}); shDownload(); open_(`https://www.linkedin.com/feed/?shareActive=true&text=${encodeURIComponent(cap)}`); toast(x ? 'GIF downloaded: attach it in LinkedIn' : 'GIF descargado: adjúntalo en LinkedIn'); return; }
+  if (net === 'reddit') { navigator.clipboard?.writeText(cap).catch(() => {}); shDownload(); open_(`https://www.reddit.com/submit?url=${encodeURIComponent(link)}&title=${encodeURIComponent('Pang3a · ' + (SH.sp.nombre || 'Sistema de pensamiento'))}`); return; }
   if (net === 'instagram' || net === 'tiktok') {
     const mobile = matchMedia('(pointer:coarse)').matches;
     if (mobile && (await shNative())) return;
