@@ -234,6 +234,7 @@ input[type=range][data-irange]::-moz-range-thumb{width:22px;height:22px;border-r
 }
 .ing-d{margin:-2px 0 12px!important;font-size:13px!important;font-style:italic;color:var(--mute)!important;border-left:2px solid var(--ac);padding-left:8px;line-height:1.4}
 .dsc{border:1px solid var(--line);border-left:4px solid var(--red);border-radius:14px;padding:14px 18px;margin:18px 0;font-size:15px;line-height:1.5;color:var(--mute)}.dsc b{color:var(--ink);font-weight:400}
+.dsc-f{border-left-color:#d9a521;background:linear-gradient(90deg,rgba(217,165,33,.12),transparent 70%)}
 .av-dsc{font-size:13px;color:var(--mute);border-left:3px solid var(--red);padding-left:10px;margin:10px 0}
 .cp-inv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;text-decoration:none;color:var(--ink);border:1px solid var(--red);border-left:4px solid var(--red);background:linear-gradient(90deg,rgba(229,64,47,.12),transparent 70%);border-radius:16px;padding:16px 20px;margin-bottom:22px}
 .cp-inv b{font-weight:400;font-size:18px}.cp-inv span{grid-column:1;color:var(--mute);font-size:14px}.cp-inv i{grid-column:2;grid-row:1/3;font-style:normal;font-size:26px;color:var(--red)}
@@ -349,7 +350,9 @@ input[type=range][data-irange]::-moz-range-thumb{width:22px;height:22px;border-r
         <option value="SPH-oficio" data-i="lo2">Una persona según su oficio · arquetipo (SPH)</option>
         <option value="SPH-publica" data-i="lo3">Una figura pública (SPH)</option>
         <option value="SPA" data-i="lo4">Una IA o un agente (SPA)</option>
-        <option value="SP" data-i="lo5">Otro sistema: organización, mercado… (SP)</option></select></label>
+        <option value="SP" data-i="lo5">Otro sistema: organización, mercado… (SP)</option>
+        <option value="SPF" data-i="lo6">Un sistema ficticio: objeto, juguete o ser imaginario (SPF)</option></select></label>
+      <p class="dsc dsc-f" id="lFicWrap" hidden data-i="labFic"><b>Sistema ficticio:</b> no tiene fundamento científico ni datos reales. Es un ejercicio de creatividad: imaginar cómo "pensaría" un objeto o ser imaginario entrena tu empatía y tu Curioxoma para ver otros sistemas.</p>
       <label><span data-i="labS">Sujeto</span><input id="lSujeto" list="lSug" autocomplete="off"><datalist id="lSug"></datalist></label>
       <label><span data-i="labO">Oficio o rol (opcional)</span><input id="lOficio" list="lOf" autocomplete="off"><datalist id="lOf"></datalist></label>
       <fieldset class="geo"><legend data-i="gL">Dónde vive el sistema (opcional)</legend>
@@ -522,12 +525,12 @@ const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&
 const REPO = 'https://github.com/potenttial/pang3a';
 const BASE = new URL('.', location.href).href.startsWith('http') ? new URL('.', location.href).href : 'https://potenttial.github.io/pang3a/';
 const W = {H1:1,H2:.6,P:.25,I:.1};
-const T = {SPH:{c:'var(--sph)',es:'Humano',en:'Human'},SPAn:{c:'var(--span)',es:'Animal',en:'Animal'},SPA:{c:'var(--spa)',es:'Artificial',en:'Artificial'},SP:{c:'var(--sp)',es:'Otros',en:'Other'}};
+const T = {SPF:{c:'#d9a521',es:'Ficticio',en:'Fictional'},SPH:{c:'var(--sph)',es:'Humano',en:'Human'},SPAn:{c:'var(--span)',es:'Animal',en:'Animal'},SPA:{c:'var(--spa)',es:'Artificial',en:'Artificial'},SP:{c:'var(--sp)',es:'Otros',en:'Other'}};
 const FAM = {SPB:{c:'var(--spb)',es:'Biológico',en:'Biological',tipos:['SPH','SPAn']},SPA:{tipos:['SPA']},SP:{tipos:['SP']}};
-const famOf = t => t === 'SPH' || t === 'SPAn' ? 'SPB' : t;
+const famOf = t => t === 'SPH' || t === 'SPAn' ? 'SPB' : t === 'SPF' ? 'SP' : t;
 const CONS = {SPH:['autoobservacion','consentido','figura-publica','arquetipo'],SPAn:['no-aplica'],SPA:['no-aplica'],SP:['no-aplica','consentido','figura-publica','arquetipo','autoobservacion']};
 const SOL = {'sólido':'s','sostenido':'o','hipótesis':'h'};
-const EN = {tag:'Collection of systems of thought',dscT:'A collaborative research platform, not a verdict.',dscL:'No result is 100% accurate. Pang3a does not justify generalizing or building blind spots toward the thinking system of any individual or group of individuals. It is a hypothesis to open the conversation, not a tool to inhibit curiosity: use it to ask more, not to stop asking.',cpInvT:'First, discover your own thinking system (HTS)',cpInvL:'Take the Mapa SPH test and register your HTS: you will see which AI is compatible with you and which one works as your counterweight.',lo0:'Choose what you will analyze…',shLink:'🔗 Copy link',pvT:'⚠ Protect the privacy of your thinking',pvL:'Your personal thinking system reveals how you decide, what you fear and what moves you. It is important <b>not to publish it openly</b>: once public, artificial thinking systems (AIs) can read it, learn it and use it to predict or influence your decisions. Use it to know yourself; share it only with whomever you choose.',pvC:'I understand the risk. I still want to be able to share or publish it.',pvS:'This is your personal thinking system. If you publish it openly, AIs can read and use it. Share it only with whomever you choose.',gAdd:'+ Add another location',gL:'Where the system lives (optional)',gP:'Country',gE:'State',gC:'City',vidaT:'Understanding life better through technology.',vidaL:'If you build communication, websites or digital experiences, the minimum you should have is access to and visibility of the thinking system of whoever you study: who you are talking to, how they prioritize, what they fear and what moves them.',share:'Share on social',shH:'Share your thinking system',shNat:'Share…',shGif:'Download GIF',shMd:'Copy markdown',shCapL:'Text for your post (you can edit it)',shCopyT:'Copy text',shNote:'Instagram and TikTok do not allow posting from the web: on your phone use «Share…»; on a computer we download the GIF and copy the text so you can upload it from the app.',cpH:'Which ATSs are most compatible with which ways of thinking?',cpL:'Each AI has its own Artificial Thinking System. Cross yours (per Mapa SPH: Analytical, Intuitive, Systemic or Divergent) with each AI\'s: the <b>compatible</b> one thinks like you; the <b>counterweight</b> covers your blind spot.',cpN:'N3 Labs hypothesis based on Thinktech: validated with Lab votes.',cpCta:'Don\'t know your HTS? Find it here',nav1:'Repository',nav2:'Contribute',nav3:'For agents',nav4:'Method',h1:'Understand how others think, without judging.',
+const EN = {tag:'Collection of systems of thought',lo6:'A fictional system: object, toy or imaginary being (FTS)',labFic:'<b>Fictional system:</b> it has no scientific basis or real data. It is a creativity exercise: imagining how an object or imaginary being would "think" trains your empathy and Curioxoma to see other systems.',dscT:'A collaborative research platform, not a verdict.',dscL:'No result is 100% accurate. Pang3a does not justify generalizing or building blind spots toward the thinking system of any individual or group of individuals. It is a hypothesis to open the conversation, not a tool to inhibit curiosity: use it to ask more, not to stop asking.',cpInvT:'First, discover your own thinking system (HTS)',cpInvL:'Take the Mapa SPH test and register your HTS: you will see which AI is compatible with you and which one works as your counterweight.',lo0:'Choose what you will analyze…',shLink:'🔗 Copy link',pvT:'⚠ Protect the privacy of your thinking',pvL:'Your personal thinking system reveals how you decide, what you fear and what moves you. It is important <b>not to publish it openly</b>: once public, artificial thinking systems (AIs) can read it, learn it and use it to predict or influence your decisions. Use it to know yourself; share it only with whomever you choose.',pvC:'I understand the risk. I still want to be able to share or publish it.',pvS:'This is your personal thinking system. If you publish it openly, AIs can read and use it. Share it only with whomever you choose.',gAdd:'+ Add another location',gL:'Where the system lives (optional)',gP:'Country',gE:'State',gC:'City',vidaT:'Understanding life better through technology.',vidaL:'If you build communication, websites or digital experiences, the minimum you should have is access to and visibility of the thinking system of whoever you study: who you are talking to, how they prioritize, what they fear and what moves them.',share:'Share on social',shH:'Share your thinking system',shNat:'Share…',shGif:'Download GIF',shMd:'Copy markdown',shCapL:'Text for your post (you can edit it)',shCopyT:'Copy text',shNote:'Instagram and TikTok do not allow posting from the web: on your phone use «Share…»; on a computer we download the GIF and copy the text so you can upload it from the app.',cpH:'Which ATSs are most compatible with which ways of thinking?',cpL:'Each AI has its own Artificial Thinking System. Cross yours (per Mapa SPH: Analytical, Intuitive, Systemic or Divergent) with each AI\'s: the <b>compatible</b> one thinks like you; the <b>counterweight</b> covers your blind spot.',cpN:'N3 Labs hypothesis based on Thinktech: validated with Lab votes.',cpCta:'Don\'t know your HTS? Find it here',nav1:'Repository',nav2:'Contribute',nav3:'For agents',nav4:'Method',h1:'Understand how others think, without judging.',
  lede:'Pang3a is an open repository of thinking systems —biological (human and animal), artificial and other— built on Thinktech, with Curioxoma as its foundation. Here behavior is a symptom of the system, not an isolated phenomenon, and facts outweigh words.',
  cta1:'Explore systems',cta2:'Contribute a system',repo:'Thinking systems repository',feed:'Contribute to a system',
  feedL:'Every trait must rest on evidence. A verifiable fact (H1) weighs 1.0; a word or statement, 0.25. The form builds the markdown and sends it for review on GitHub.',
@@ -551,7 +554,7 @@ const copy = async txt => { try { await navigator.clipboard.writeText(txt); toas
 /* Atlas: SPB (con SPH y SPAn dentro), SPA y la isla SP */
 const col = t => (FAM[t] && FAM[t].c) || T[t].c;
 const NAMES = {SPB:{es:'Sistemas de Pensamiento Biológico',en:'Biological Thinking Systems'},SPH:{es:'Sistema de Pensamiento Humano',en:'Human Thinking System'},
-  SPAn:{es:'Sistema de Pensamiento Animal',en:'Animal Thinking System'},SPA:{es:'Sistema de Pensamiento Artificial',en:'Artificial Thinking System'},SP:{es:'Otros sistemas de pensamiento',en:'Other thinking systems'}};
+  SPAn:{es:'Sistema de Pensamiento Animal',en:'Animal Thinking System'},SPA:{es:'Sistema de Pensamiento Artificial',en:'Artificial Thinking System'},SP:{es:'Otros sistemas de pensamiento',en:'Other thinking systems'},SPF:{es:'Sistema de Pensamiento Ficticio',en:'Fictional Thinking System'}};
 const TS = [{t:'SPB',w:1.2,sp:.18,ph:0},{t:'SPH',w:1.7,sp:.5,ph:1},{t:'SPAn',w:1.7,sp:-.42,ph:2},{t:'SPA',w:1.7,sp:.35,ph:3},{t:'SP',w:1.7,sp:-.3,ph:4}];
 const LAY = {wide:{vb:'0 0 640 480',g:[205,215],gr:200,SPB:[205,205,245,438],SPH:[205,112,58,178],SPAn:[205,272,58,338],SPA:[505,128,138,262],SP:[505,390,64,458],
     ia:{xs:[437,505,573],ys:[104,160]}},
@@ -759,10 +762,11 @@ const LT = {SPAn:{tipo:'SPAn',cons:'no-aplica',sug:['hormiga nodriza','hormiga s
   'SPH-oficio':{tipo:'SPH',cons:'arquetipo',sug:['taxista','mesero','político','médico de urgencias','maestro de primaria','vendedor','directivo (C-level)'],of:OFICIOS.SPH},
   'SPH-publica':{tipo:'SPH',cons:'figura-publica',sug:[],of:OFICIOS.SPH},
   SPA:{tipo:'SPA',cons:'no-aplica',sug:['agente orquestador','scraper','automatizador','chatbot de atención','recomendador de streaming'],of:OFICIOS.SPA},
-  SP:{tipo:'SP',cons:'no-aplica',sug:['una startup','un mercado de valores','un hormiguero como colonia','una ciudad'],of:OFICIOS.SP}};
+  SP:{tipo:'SP',cons:'no-aplica',sug:['una startup','un mercado de valores','un hormiguero como colonia','una ciudad'],of:OFICIOS.SP},
+  SPF:{tipo:'SPF',cons:'ficticio',sug:['un balón de básquetbol','un palillo de madera','una muñeca amarrada a un camión de basura','un paraguas olvidado','un semáforo','una taza de café'],of:['juguete','herramienta','objeto cotidiano','ser imaginario','mascota de peluche']}};
 const VW = u => /^https:\/\//.test(u.u || '') ? 1 : (u.h ? .6 : .25);
 const L = (es, en) => lang === 'en' ? en : es;
-function labTipo() { const k = $('#lTipo').value, d = LT[k]; $('#lPubWrap').hidden = k !== 'SPH-publica'; if (!d) return;
+function labTipo() { const k = $('#lTipo').value, d = LT[k]; $('#lPubWrap').hidden = k !== 'SPH-publica'; $('#lFicWrap').hidden = k !== 'SPF'; if (!d) return;
   $('#lSug').innerHTML = d.sug.map(x => `<option value="${esc(x)}">`).join(''); $('#lOf').innerHTML = d.of.map(x => `<option value="${esc(x)}">`).join(''); }
 $('#lTipo').addEventListener('change', labTipo); labTipo();
 function score(id, i) { let sw = 0, sv = 0, n = 0; for (const uid in LAB.votes) { const r = LAB.votes[uid]?.[id]?.[i]; if (!r || r.r == null) continue; const w = VW(r); sw += w; sv += w * r.r; n++; } return {pct: sw ? sv / sw : null, n}; }
@@ -805,6 +809,7 @@ function vComm(a) {
 function vAuto(a) {
   const v = a.verif, can = LAB.access && LAB.mode === 'api';
   if (!v) return can ? `<div class="vblk"><button type="button" id="vGo">🔎 ${L('Verificar rasgos con ciencia y noticias', 'Verify traits with science and news')}</button></div>` : '';
+  if (v.estado === 'ficticio') return `<div class="vblk"><p class="meta">✨ ${L('Sistema ficticio: no se verifica con ciencia ni noticias porque no tiene fundamento real.', 'Fictional system: not verified with science or news because it has no real basis.')}</p></div>`;
   if (v.estado === 'buscando') { vPoll(); return `<div class="vblk"><p>🔎 ${L('N3 está buscando estudios científicos y noticias que confirmen los rasgos…', 'N3 is searching for scientific studies and news that confirm the traits…')}</p></div>`; }
   if (v.estado !== 'listo') return can ? `<div class="vblk"><p class="meta">${L('La verificación no se completó.', 'Verification did not complete.')}</p><button type="button" id="vGo">🔎 ${L('Reintentar verificación', 'Retry verification')}</button></div>` : '';
   const fu = v.fuentes || [];
@@ -911,7 +916,7 @@ function geoAdd(pre, list, render) {
 const lugChips = (list, pre) => list.map((l, i) => `<span class="lug">📍 ${esc(lugTxt(l))}<button type="button" data-lugdel="${pre}:${i}" aria-label="${L('Quitar', 'Remove')}">×</button></span>`).join('');
 LAB.lugares = [];
 const renderLugs = () => { const el = $('#lLugs'); if (el) el.innerHTML = lugChips(LAB.lugares, 'l'); };
-const ABBR_EN = {SPH: 'HTS', SPAn: 'AnTS', SPA: 'ATS', SPB: 'BTS', SP: 'TS'};
+const ABBR_EN = {SPF: 'FTS', SPH: 'HTS', SPAn: 'AnTS', SPA: 'ATS', SPB: 'BTS', SP: 'TS'};
 const ab = c => lang === 'en' ? (ABBR_EN[c] || c) : c;
 const FX = a => (a.fichas && a.fichas[lang]) || a.ficha;
 function renderView(full) {
@@ -935,6 +940,7 @@ function renderView(full) {
       <div class="av-chips"><span class="av-t">${esc(ab(tk))} · ${esc(SH_NAME[tk]?.[lang === 'en' ? 1 : 0] || '')}</span>${f.oficio || a.oficio ? `<span class="av-c">${L('Oficio', 'Role')}: ${esc(f.oficio || a.oficio)}</span>` : ''}${lugsOf(a).map(l => `<span class="av-c">📍 ${esc(lugTxt(l))}</span>`).join('')}<span class="av-c">${L('Analista', 'Analyst')}: N3</span><span class="av-c">${esc((a.creado || '').slice(0, 10))}</span></div>
       <h3 class="av-n">${esc(f.nombre || a.sujeto)}</h3>
       <p class="av-r">${esc(lang === 'en' ? f.summary_en || f.resumen : f.resumen)}</p>
+      ${a.tipoKey === 'SPF' ? `<p class="dsc dsc-f">${L('<b>Sistema ficticio:</b> no tiene fundamento científico ni datos reales. Es un ejercicio de creatividad: imaginar cómo "pensaría" un objeto o ser imaginario entrena tu empatía y tu Curioxoma para ver otros sistemas.', '<b>Fictional system:</b> it has no scientific basis or real data. It is a creativity exercise: imagining how an object or imaginary being would "think" trains your empathy and Curioxoma to see other systems.')}</p>` : ''}
       <div class="av-acc"><p class="meta" id="lAcc"></p><div id="lAccBar"></div></div>
       <p class="av-dsc">${L('Hipótesis colaborativa, no 100% acertada: no generaliza ni sustituye conocer a cada individuo. Úsala para preguntar más.', 'Collaborative hypothesis, not 100% accurate: it does not generalize or replace knowing each individual. Use it to ask more.')}</p>
       ${LAB.access && LAB.mode === 'api' ? `<button type="button" class="av-edit" id="avEditBtn">✎ ${L('Editar', 'Edit')}</button><div id="avEdit" hidden></div>` : ''}${a.editado ? `<p class="meta">${L('Editado', 'Edited')} ${esc(a.editado)}</p>` : ''}
@@ -1091,7 +1097,7 @@ const clean = (x, n = 300) => String(x ?? '').replace(/\s+/g, ' ').trim().slice(
 $('#labForm').addEventListener('submit', async e => { e.preventDefault();
   const k = $('#lTipo').value, suj = clean($('#lSujeto').value, 120), of = clean($('#lOficio').value, 80), st = $('#lStatus');
   if (LAB.mode !== 'api' && (!LAB.sample || !LAB.db)) { st.textContent = L('El laboratorio funciona en la versión publicada en Claude. En la web pública necesita un servidor con API.', 'The lab runs in the version published on Claude. The public site needs an API server.'); return; }
-  if (!k) { st.textContent = L('Elige si es un animal, una persona, una IA u otro sistema.', 'Choose whether it is an animal, a person, an AI or another system.'); $('#lTipo').focus(); return; }
+  if (!k) { st.textContent = L('Elige si es un animal, una persona, una IA, otro sistema o uno ficticio.', 'Choose whether it is an animal, a person, an AI, another system or a fictional one.'); $('#lTipo').focus(); return; }
   if (!suj) { st.textContent = L('Escribe qué quieres analizar.', 'Write what you want to analyze.'); return; }
   if (k === 'SPH-publica' && !$('#lPub').checked) { st.textContent = L('Confirma que es una figura pública.', 'Confirm it is a public figure.'); return; }
   const desc = {SPAn: 'SPAn, sistema de pensamiento animal (lee sus señales con biosemiótica, sin antropomorfizar)', 'SPH-oficio': 'SPH por oficio: describe un ARQUETIPO del oficio, no a una persona real', 'SPH-publica': 'SPH de una figura pública: solo su rol público y hechos públicos verificables', SPA: 'SPA, sistema de pensamiento artificial (cómo prioriza, filtra y procesa información)', SP: 'SP, otro sistema de pensamiento colectivo u organizacional'}[k];
@@ -1188,8 +1194,8 @@ function renderCompat() {
 }
 /* Compartir un SP en redes: GIF con tesseract + firma N3 Labs (sin librerías) */
 const SH_URL = 'https://n3.potenttial.com/pang3a/';
-const SH_COL = {SPH: '#e5402f', SPAn: '#3fa66a', SPA: '#5a74f0', SP: '#9a8fc4'};
-const SH_NAME = {SPH: ['Sistema de Pensamiento Humano', 'Human Thinking System'], SPAn: ['Sistema de Pensamiento Animal', 'Animal Thinking System'], SPA: ['Sistema de Pensamiento Artificial', 'Artificial Thinking System'], SP: ['Sistema de Pensamiento · Otros', 'Thinking System · Other']};
+const SH_COL = {SPF: '#d9a521', SPH: '#e5402f', SPAn: '#3fa66a', SPA: '#5a74f0', SP: '#9a8fc4'};
+const SH_NAME = {SPH: ['Sistema de Pensamiento Humano', 'Human Thinking System'], SPAn: ['Sistema de Pensamiento Animal', 'Animal Thinking System'], SPA: ['Sistema de Pensamiento Artificial', 'Artificial Thinking System'], SP: ['Sistema de Pensamiento · Otros', 'Thinking System · Other'], SPF: ['Sistema de Pensamiento Ficticio', 'Fictional Thinking System']};
 function parseFM(md) {
   const o = {}; const m = String(md || '').match(/^---\n([\s\S]*?)\n---/); if (!m) return o;
   m[1].split('\n').forEach(l => { const i = l.indexOf(':'); if (i > 0) o[l.slice(0, i).trim()] = l.slice(i + 1).trim(); });
