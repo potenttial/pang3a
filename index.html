@@ -180,6 +180,9 @@ footer p{margin:0;color:#9aa3ad;font-size:14px}
 .vblk{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:16px 18px}.vblk p{margin:0}
 .vfl{margin:0;padding-left:22px;display:grid;gap:10px}.vfl li{line-height:1.4}.vfl a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}.vfl small{display:block;color:var(--mute);font-size:12px}
 .vt{font-size:11px;text-transform:uppercase;letter-spacing:.08em;border-radius:999px;padding:1px 8px;margin-right:8px;border:1px solid}.vt-ciencia{color:#5a74f0}.vt-noticia{color:#e6a84a}
+.priv{border:1px solid #e5402f;border-left:4px solid #e5402f;background:rgba(229,64,47,.10);border-radius:14px;padding:14px 16px;display:grid;gap:8px}.priv b{font-weight:500}.priv p{margin:0;line-height:1.5}
+#shPriv{margin:0 0 14px;display:block}#shPriv[hidden]{display:none}
+.btn.off,a.off{opacity:.45;cursor:not-allowed}
 </style>
 </head>
 <body>
@@ -260,6 +263,9 @@ footer p{margin:0;color:#9aa3ad;font-size:14px}
   </div>
   <div id="mineStart" style="align-self:start"><button type="button" class="pri" id="mStart" style="min-height:52px;padding:0 26px;font-size:17px" data-i="mStart">Empieza por el inicio, analiza tu SPH</button></div>
   <form class="form" id="mine" novalidate hidden>
+    <div class="priv" role="alert"><b data-i="pvT">⚠ Cuida la privacidad de tu pensamiento</b>
+      <p data-i="pvL">Tu sistema de pensamiento personal revela cómo decides, qué temes y qué te mueve. Es importante <b>no publicarlo abiertamente</b>: una vez público, los sistemas de pensamiento artificial (IAs) pueden leerlo, aprenderlo y usarlo para predecir o influir en tus decisiones. Úsalo para conocerte; compártelo solo con quien elijas.</p>
+      <label class="chk"><input type="checkbox" id="pvOk"><span data-i="pvC">Entiendo el riesgo. Aun así quiero poder compartirlo o publicarlo.</span></label></div>
     <label><span data-i="mA">Alias (no uses tu nombre si no quieres)</span><input id="mAlias" placeholder="Ej. Navegante 42"></label>
     <label><span data-i="mT">Tu tipo de pensamiento según Mapa SPH</span><input id="mTipo"></label>
     <label><span data-i="mO">Oficio</span><input id="mOficio" list="ofSPH" placeholder="Ej. directivo, taxista, maestro"><datalist id="ofSPH"></datalist></label>
@@ -435,6 +441,7 @@ footer p{margin:0;color:#9aa3ad;font-size:14px}
 <dialog id="shDlg" aria-label="Compartir en redes">
   <div class="shw"><button type="button" id="shClose" aria-label="Cerrar">×</button>
     <h3 data-i="shH">Comparte tu sistema de pensamiento</h3>
+    <p class="priv" id="shPriv" hidden>⚠ <span data-i="pvS">Es tu sistema de pensamiento personal. Si lo publicas abiertamente, las IAs pueden leerlo y usarlo. Compártelo solo con quien elijas.</span></p>
     <div class="shg"><div><img id="shImg" alt="GIF Pang3a con tesseract" hidden><p class="meta" id="shSt"></p></div>
     <div><div class="shn">
       <button type="button" class="pri" data-sh="native" data-i="shNat">Compartir…</button>
@@ -461,7 +468,7 @@ const FAM = {SPB:{c:'var(--spb)',es:'Biológico',en:'Biological',tipos:['SPH','S
 const famOf = t => t === 'SPH' || t === 'SPAn' ? 'SPB' : t;
 const CONS = {SPH:['autoobservacion','consentido','figura-publica','arquetipo'],SPAn:['no-aplica'],SPA:['no-aplica'],SP:['no-aplica','consentido','figura-publica','arquetipo','autoobservacion']};
 const SOL = {'sólido':'s','sostenido':'o','hipótesis':'h'};
-const EN = {tag:'Collection of systems of thought',gAdd:'+ Add another location',gL:'Where the system lives (optional)',gP:'Country',gE:'State',gC:'City',vidaT:'Understanding life better through technology.',vidaL:'If you build communication, websites or digital experiences, the minimum you should have is access to and visibility of the thinking system of whoever you study: who you are talking to, how they prioritize, what they fear and what moves them.',share:'Share on social',shH:'Share your thinking system',shNat:'Share…',shGif:'Download GIF',shMd:'Copy markdown',shCapL:'Text for your post (you can edit it)',shCopyT:'Copy text',shNote:'Instagram and TikTok do not allow posting from the web: on your phone use «Share…»; on a computer we download the GIF and copy the text so you can upload it from the app.',cpH:'Which SPAs are most compatible with which ways of thinking?',cpL:'Each AI has its own Artificial Thinking System. Cross yours (per Mapa SPH: Analytical, Intuitive, Systemic or Divergent) with each AI\'s: the <b>compatible</b> one thinks like you; the <b>counterweight</b> covers your blind spot.',cpN:'N3 Labs hypothesis based on Thinktech: validated with Lab votes.',cpCta:'Don\'t know your SPH? Find it here',nav1:'Repository',nav2:'Contribute',nav3:'For agents',nav4:'Method',h1:'Understand how others think, without judging.',
+const EN = {tag:'Collection of systems of thought',pvT:'⚠ Protect the privacy of your thinking',pvL:'Your personal thinking system reveals how you decide, what you fear and what moves you. It is important <b>not to publish it openly</b>: once public, artificial thinking systems (AIs) can read it, learn it and use it to predict or influence your decisions. Use it to know yourself; share it only with whomever you choose.',pvC:'I understand the risk. I still want to be able to share or publish it.',pvS:'This is your personal thinking system. If you publish it openly, AIs can read and use it. Share it only with whomever you choose.',gAdd:'+ Add another location',gL:'Where the system lives (optional)',gP:'Country',gE:'State',gC:'City',vidaT:'Understanding life better through technology.',vidaL:'If you build communication, websites or digital experiences, the minimum you should have is access to and visibility of the thinking system of whoever you study: who you are talking to, how they prioritize, what they fear and what moves them.',share:'Share on social',shH:'Share your thinking system',shNat:'Share…',shGif:'Download GIF',shMd:'Copy markdown',shCapL:'Text for your post (you can edit it)',shCopyT:'Copy text',shNote:'Instagram and TikTok do not allow posting from the web: on your phone use «Share…»; on a computer we download the GIF and copy the text so you can upload it from the app.',cpH:'Which SPAs are most compatible with which ways of thinking?',cpL:'Each AI has its own Artificial Thinking System. Cross yours (per Mapa SPH: Analytical, Intuitive, Systemic or Divergent) with each AI\'s: the <b>compatible</b> one thinks like you; the <b>counterweight</b> covers your blind spot.',cpN:'N3 Labs hypothesis based on Thinktech: validated with Lab votes.',cpCta:'Don\'t know your SPH? Find it here',nav1:'Repository',nav2:'Contribute',nav3:'For agents',nav4:'Method',h1:'Understand how others think, without judging.',
  lede:'Pang3a is an open repository of thinking systems —biological (human and animal), artificial and other— built on Thinktech, with Curioxoma as its foundation. Here behavior is a symptom of the system, not an isolated phenomenon, and facts outweigh words.',
  cta1:'Explore systems',cta2:'Contribute a system',repo:'Thinking systems repository',feed:'Contribute to a system',
  feedL:'Every trait must rest on evidence. A verifiable fact (H1) weighs 1.0; a word or statement, 0.25. The form builds the markdown and sends it for review on GitHub.',
@@ -683,7 +690,9 @@ function buildMine() {
 }
 $('#mStart').onclick = () => { $('#mineStart').hidden = true; $('#mine').hidden = false; $('#mAlias').focus(); };
 $('#mine').addEventListener('input', buildMine); $('#mine').addEventListener('change', buildMine); $('#mine').addEventListener('submit', e => e.preventDefault());
-$('#mCopy').onclick = () => copy(buildMine()); $('#mGh').addEventListener('click', () => copy(buildMine()));
+const pvGate = () => { const ok = $('#pvOk').checked; $('#mShare').disabled = !ok; $('#mGh').setAttribute('aria-disabled', !ok); $('#mGh').classList.toggle('off', !ok); };
+$('#pvOk').addEventListener('change', pvGate); pvGate();
+$('#mCopy').onclick = () => copy(buildMine()); $('#mGh').addEventListener('click', e => { if (!$('#pvOk').checked) { e.preventDefault(); toast(L('Primero lee el aviso de privacidad', 'Read the privacy notice first')); $('.priv').scrollIntoView({behavior: 'smooth', block: 'center'}); return; } copy(buildMine()); });
 
 /* Laboratorio: análisis por SPA + evaluación por rasgo */
 const LAB = {mode: null, key: null, apiCodes: [], access: null, codes: {}, owner: false, sample: null, db: null, uid: null, list: [], votes: {}, mine: {}, cur: null, saving: Promise.resolve()};
@@ -1136,7 +1145,7 @@ async function openShare(md, extra) {
   SH.sp = {id: fm.id, tipo: fm.tipo, nombre: (x && fm.nombre_en) || fm.nombre, oficio: fm.oficio, md, ...(extra || {})};
   if (!SH.sp.tipo) { toast(x ? 'Fill in the system first' : 'Primero llena el sistema'); return; }
   const d = $('#shDlg'); $('#shImg').hidden = true; $('#shSt').textContent = x ? 'Creating your GIF…' : 'Creando tu GIF…';
-  $('#shCap').value = shCaption(SH.sp); $('#shDlg h3').textContent = SH.sp.invite ? L('Invita a validar este sistema', 'Invite others to validate this system') : L('Comparte tu sistema de pensamiento', 'Share your thinking system'); d.querySelectorAll('[data-sh]').forEach(b => b.disabled = true);
+  $('#shCap').value = shCaption(SH.sp); $('#shPriv').hidden = !SH.sp.personal; $('#shDlg h3').textContent = SH.sp.invite ? L('Invita a validar este sistema', 'Invite others to validate this system') : L('Comparte tu sistema de pensamiento', 'Share your thinking system'); d.querySelectorAll('[data-sh]').forEach(b => b.disabled = true);
   if (!d.open) d.showModal();
   try {
     SH.blob = await buildShareGif(SH.sp); if (SH.url) URL.revokeObjectURL(SH.url); SH.url = URL.createObjectURL(SH.blob);
@@ -1175,7 +1184,7 @@ $('#lPais')?.addEventListener('change', () => geoStates('l', false)); $('#lEdo')
 $('#lLugAdd')?.addEventListener('click', () => geoAdd('l', LAB.lugares, renderLugs));
 document.addEventListener('click', e => { const d = e.target.closest('[data-lugdel]'); if (!d) return; const [pre, i] = d.dataset.lugdel.split(':'); const list = pre === 'l' ? LAB.lugares : LAB.edit?.lugares; if (!list) return; list.splice(+i, 1); pre === 'l' ? renderLugs() : renderEditLugs(); });
 $('#gh').addEventListener('click', () => copy($('#out').textContent));
-$('#mShare').onclick = () => openShare(buildMine(), {link: SH_URL + '#mi-sph'});
+$('#mShare').onclick = () => { if (!$('#pvOk').checked) return; openShare(buildMine(), {link: SH_URL + '#mi-sph', personal: true}); };
 $('#shareD').onclick = async () => { const s = current; if (!s) return; let md = mdCache[s.id]; try { md ??= mdCache[s.id] = await (await fetch(s.md)).text(); } catch {} openShare(md || '', {id: s.id, tipo: s.tipo, nombre: (lang === 'en' && s.nombre_en) || s.nombre, oficio: s.oficio, link: SH_URL + '#' + s.id}); };
 function applyLang() {
   document.documentElement.lang = lang; $('#lang').textContent = lang === 'en' ? 'ES' : 'EN';
