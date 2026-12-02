@@ -46,9 +46,10 @@ Pang3a is built on Curioxoma (Engel Fonseca): sustained curiosity that asks the 
 - [Hormiga nodriza (SPAn)](https://n3.potenttial.com/pang3a/laboratorio/SPAn/hormiga-nodriza-4fa7d5.md)
 - [Perro Chihuahua (perrijo) (SPAn)](https://n3.potenttial.com/pang3a/laboratorio/SPAn/perro-chihuahua-perrijo-3afb23.md): community accuracy 100% · 1 ratings
 - [Claudia Sheinbaum (SPH)](https://n3.potenttial.com/pang3a/laboratorio/SPH/claudia-sheinbaum-54c0fe.md): community accuracy 96% · 2 ratings
-- [Empresario de negocio propio en México (SPH)](https://n3.potenttial.com/pang3a/laboratorio/SPH/empresario-de-negocio-propio-en-mexico-915c8b.md): community accuracy 75% · 3 ratings
+- [Empresario de negocio propio en México (SPH)](https://n3.potenttial.com/pang3a/laboratorio/SPH/empresario-de-negocio-propio-en-mexico-915c8b.md): community accuracy 72% · 4 ratings
 - [Escritora (SPH)](https://n3.potenttial.com/pang3a/laboratorio/SPH/escritora-7df0f1.md): community accuracy 92% · 2 ratings
 - [Mujer líder de negocios en Latinoamérica (SPH)](https://n3.potenttial.com/pang3a/laboratorio/SPH/mujer-lider-de-negocios-en-latinoamerica-7c9e02.md): community accuracy 92% · 1 ratings
+- [Peruano trabajando en Florida (SPH)](https://n3.potenttial.com/pang3a/laboratorio/SPH/peruano-trabajando-en-florida-fd8636.md): community accuracy 80% · 1 ratings
 - [Político Mexicano (SPH)](https://n3.potenttial.com/pang3a/laboratorio/SPH/politico-mexicano-cb14a1.md): community accuracy 100% · 1 ratings
 - [Profesionista en LinkedIn (SPH)](https://n3.potenttial.com/pang3a/laboratorio/SPH/profesionista-en-linkedin-851828.md): community accuracy 100% · 2 ratings
 - [Taquero (SPH)](https://n3.potenttial.com/pang3a/laboratorio/SPH/taquero-4f2426.md): community accuracy 50% · 1 ratings
