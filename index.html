@@ -655,9 +655,12 @@ function renderList() {
     IAS.map(m => { const v = by[m.n]; return `<tr><td><span class="sw" style="background:var(--red)"></span> ${esc(m.n)}</td><td class="n">${v ? pctTxt(v.reduce((a, b) => a + b, 0) / v.length) : '—'}</td><td class="n">${v ? v.length : (m.n === 'Claude' ? 0 : L('requiere servidor', 'needs server'))}</td></tr>`; }).join('') + '</tbody>';
 }
 $('#lList').addEventListener('click', e => { const b = e.target.closest('.lcard'); if (b) { LAB.cur = b.dataset.id; renderList(); renderView(true); } });
+const FX = a => (a.fichas && a.fichas[lang]) || a.ficha;
 function renderView(full) {
   const a = LAB.list.find(x => x.id === LAB.cur); if (!a) { $('#lView').innerHTML = ''; return; }
-  const f = a.ficha, c = acierto(a), my = LAB.mine[a.id] || {};
+  const f = FX(a), c = acierto(a), my = LAB.mine[a.id] || {};
+  if (LAB.mode === 'api' && LAB.key && !(a.fichas && a.fichas[lang]) && !a._tr) { a._tr = 1;
+    api('/traducir', {method: 'POST', body: JSON.stringify({id: a.id})}).then(({s, j}) => { if (s === 200 && j.analisis) { Object.assign(a, j.analisis); if (LAB.cur === a.id) renderView(true); } }); }
   if (!full && $('#lView [data-a]')?.dataset.a === a.id) {
     $('#lAcc').textContent = `${L('Índice de acierto', 'Accuracy index')} ${pctTxt(c.pct)} · ${c.ev} ${L('evaluaciones', 'ratings')}`; $('#lAccBar').innerHTML = bar(c.pct);
     f.rasgos.forEach((_, i) => { const s = score(a.id, i), el = document.getElementById('agg-' + i); if (el) el.innerHTML = bar(s.pct) + `<span class="meta">${pctTxt(s.pct)} · ${s.n} ${L('votos', 'votes')}</span>`; });
@@ -685,7 +688,7 @@ function renderView(full) {
 }
 const ghLink = (md, title, label) => `${REPO}/issues/new?labels=${label}&title=${encodeURIComponent('[Pang3a] ' + title)}&body=${encodeURIComponent(md.length > 6500 ? 'Pega aquí el markdown copiado.' : md)}`;
 function labMd(a) {
-  const f = a.ficha, t = LT[a.tipoKey], c = acierto(a), today = new Date().toISOString().slice(0, 10), facts = [];
+  const f = FX(a), t = LT[a.tipoKey], c = acierto(a), today = new Date().toISOString().slice(0, 10), facts = [];
   f.rasgos.forEach((_, i) => { for (const u in LAB.votes) { const r = LAB.votes[u]?.[a.id]?.[i]; if (r?.h) facts.push({i, r}); } });
   const ev = ['- **E1** [tipo:: I] Análisis generado por N3 (motor SPA ' + a.spa + ') en el Laboratorio Pang3a; índice de acierto de la comunidad ' + pctTxt(c.pct) + ' con ' + c.ev + ' evaluaciones. [fuente:: Pang3a Laboratorio] [fecha:: ' + (a.creado || '').slice(0, 10) + ']']
     .concat(facts.map((x, k) => `- **E${k + 2}** [tipo:: ${/^https:\/\//.test(x.r.u || '') ? 'H1' : 'H2'}] ${String(x.r.h).replace(/[\[\]\n]/g, ' ')} (${x.r.r >= .5 ? 'respalda' : 'contradice'} el rasgo ${x.i + 1}). [fuente:: ${/^https:\/\//.test(x.r.u || '') ? x.r.u : 'evaluación de la comunidad'}] [fecha:: ${today}]`));
@@ -710,7 +713,7 @@ $('#lView').addEventListener('click', e => { const tr = e.target.closest('.trait
   const b = e.target.closest('[data-r]'); if (b) { m.r = +b.dataset.r; tr.querySelectorAll('[data-r]').forEach(x => x.setAttribute('aria-pressed', x === b)); saveVote(a, i, m); }
   if (e.target.closest('[data-save]')) { m.h = tr.querySelector('[data-k=h]').value.trim().slice(0, 400); const u = tr.querySelector('[data-k=u]').value.trim(); m.u = /^https:\/\//.test(u) ? u.slice(0, 300) : '';
     if (m.r == null) m.r = 1; tr.querySelectorAll('[data-r]').forEach(x => x.setAttribute('aria-pressed', +x.dataset.r === m.r)); saveVote(a, i, m); toast(L('Hecho guardado', 'Fact saved')); } });
-$('#lView').addEventListener('click', e => { const a = LAB.list.find(x => x.id === LAB.cur); if (!a) return; if (e.target.id === 'lShare') openShare(labMd(a), {nombre: a.ficha?.nombre || a.sujeto, oficio: a.ficha?.oficio || a.oficio}); if (e.target.id === 'lCopy') copy(labMd(a)); if (e.target.id === 'lGh') { e.target.href = ghLink(labMd(a), 'Análisis: ' + a.sujeto, 'laboratorio'); copy(labMd(a)); } });
+$('#lView').addEventListener('click', e => { const a = LAB.list.find(x => x.id === LAB.cur); if (!a) return; if (e.target.id === 'lShare') openShare(labMd(a), {nombre: FX(a)?.nombre || a.sujeto, oficio: FX(a)?.oficio || a.oficio}); if (e.target.id === 'lCopy') copy(labMd(a)); if (e.target.id === 'lGh') { e.target.href = ghLink(labMd(a), 'Análisis: ' + a.sujeto, 'laboratorio'); copy(labMd(a)); } });
 /* Acceso por invitación: contraseña maestra (hash) o códigos que crea el dueño */
 const MASTER = 'd0b6bed567bb5b174090e77cc8dd3c46c6a8f3b2df14e6070b6af962dec2b802';
 const sha = async t => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))].map(b => b.toString(16).padStart(2, '0')).join('');
