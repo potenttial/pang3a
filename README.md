@@ -5,6 +5,8 @@
 
 Objetivo: que los humanos entiendan cómo piensan los demás **sin juzgar**, leyendo la conducta como **síntoma** del sistema y no como fenómeno aislado. Un supercontinente de mentes: una sola Pangea donde cada forma de pensar es un territorio que se puede observar.
 
+> **Pensar es tecnología, y la tecnología necesita entender más la vida para funcionar mejor.** *Thinking is technology, and technology needs to understand life better to work better.*
+>
 > **Plataforma de investigación colaborativa, no una sentencia.** Ningún resultado es 100% acertado. Pang3a no justifica generalizar ni construir puntos ciegos hacia el sistema de pensamiento de una persona o grupo de personas, y no es una herramienta para inhibir la curiosidad: úsala para preguntar más, no para dejar de preguntar.
 > *A collaborative research platform, not a verdict. No result is 100% accurate; it does not justify generalizing or building blind spots toward any individual or group, and it is not a tool to inhibit curiosity.*
 
