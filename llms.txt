@@ -41,7 +41,17 @@ Pang3a is built on Curioxoma (Engel Fonseca): sustained curiosity that asks the 
 - Premium (individual), Business (teams and organizations), API, data and certification: WhatsApp +52 55 2905 0452 with the message "Quiero Pang3a para mi negocio" (https://wa.me/525529050452?text=Quiero%20Pang3a%20para%20mi%20negocio).
 
 ## Lab hypotheses (community-rated, not 100% accurate)
-- (none yet)
+- [Carcal (SPAn)](https://n3.potenttial.com/pang3a/laboratorio/SPAn/carcal-fd47e0.md): community accuracy 92% · 1 ratings
+- [Gato doméstico (SPAn)](https://n3.potenttial.com/pang3a/laboratorio/SPAn/gato-domestico-c40988.md): community accuracy 92% · 1 ratings
+- [Hormiga nodriza (SPAn)](https://n3.potenttial.com/pang3a/laboratorio/SPAn/hormiga-nodriza-4fa7d5.md)
+- [Perro Chihuahua (perrijo) (SPAn)](https://n3.potenttial.com/pang3a/laboratorio/SPAn/perro-chihuahua-perrijo-3afb23.md): community accuracy 100% · 1 ratings
+- [Claudia Sheinbaum (SPH)](https://n3.potenttial.com/pang3a/laboratorio/SPH/claudia-sheinbaum-54c0fe.md): community accuracy 96% · 2 ratings
+- [Empresario de negocio propio en México (SPH)](https://n3.potenttial.com/pang3a/laboratorio/SPH/empresario-de-negocio-propio-en-mexico-915c8b.md): community accuracy 92% · 1 ratings
+- [Escritora (SPH)](https://n3.potenttial.com/pang3a/laboratorio/SPH/escritora-7df0f1.md): community accuracy 92% · 2 ratings
+- [Político Mexicano (SPH)](https://n3.potenttial.com/pang3a/laboratorio/SPH/politico-mexicano-cb14a1.md): community accuracy 100% · 1 ratings
+- [Profesionista en LinkedIn (SPH)](https://n3.potenttial.com/pang3a/laboratorio/SPH/profesionista-en-linkedin-851828.md): community accuracy 100% · 2 ratings
+- [Taquero (SPH)](https://n3.potenttial.com/pang3a/laboratorio/SPH/taquero-4f2426.md): community accuracy 50% · 1 ratings
+- [Taxista (SPH)](https://n3.potenttial.com/pang3a/laboratorio/SPH/taxista-dc382e.md)
 
 ## Concepts
 - [Curioxoma: the foundation of Pang3a](https://n3.potenttial.com/pang3a/conceptos/curioxoma.md): ask to understand, not to judge; behavior is a symptom of the system.
