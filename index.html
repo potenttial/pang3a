@@ -235,6 +235,22 @@ input[type=range][data-irange]::-moz-range-thumb{width:22px;height:22px;border-r
 .ing-d{margin:-2px 0 12px!important;font-size:13px!important;font-style:italic;color:var(--mute)!important;border-left:2px solid var(--ac);padding-left:8px;line-height:1.4}
 .dsc{border:1px solid var(--line);border-left:4px solid var(--red);border-radius:14px;padding:14px 18px;margin:18px 0;font-size:15px;line-height:1.5;color:var(--mute)}.dsc b{color:var(--ink);font-weight:400}
 .dsc-f{border-left-color:#d9a521;background:linear-gradient(90deg,rgba(217,165,33,.12),transparent 70%)}
+.vg{border:1px solid var(--red);border-radius:20px;padding:22px;margin:0 0 22px;background:linear-gradient(160deg,rgba(229,64,47,.14),transparent 60%)}
+.vg h3{margin:4px 0 8px;font-weight:300;font-size:clamp(22px,5vw,30px)}.vg-k{color:var(--red);font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:0}
+.vg-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:14px 0}
+.vg-g button{display:grid;gap:4px;text-align:left;padding:16px;border-radius:16px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);cursor:pointer;font:inherit}
+.vg-g button:first-child{border-color:var(--red)}.vg-g button:hover{border-color:var(--red)}.vg-g span{font-size:24px}.vg-g b{font-weight:400;font-size:17px}.vg-g small{color:var(--mute);font-size:13px}
+.vg-a3{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.vg textarea{width:100%;font-size:16px}
+.vg-p,.vb-p{height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin:8px 0 4px}.vg-p span,.vb-p span{display:block;height:100%;background:var(--red);transition:width .3s}
+.lnk{background:none;border:0;color:var(--red);text-decoration:underline;cursor:pointer;font:inherit;padding:0}
+.vg-open{display:block;width:100%;margin:0 0 14px;padding:12px 16px;border-radius:14px;border:1px dashed var(--red);background:transparent;color:var(--ink);font:inherit;cursor:pointer;text-align:left}
+.trait.vcur{outline:2px solid var(--red);outline-offset:3px;box-shadow:0 0 0 8px rgba(229,64,47,.12)}
+#vBar{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);width:min(560px,calc(100% - 20px));z-index:60;background:var(--bg);border:1px solid var(--red);border-radius:18px;padding:12px 14px;box-shadow:0 10px 40px rgba(0,0,0,.45)}
+.vb-t{margin:6px 0 2px;font-size:16px;line-height:1.35;max-height:5.4em;overflow:auto}.vb-a .y{border-color:#3fa66a}.vb-a .n{border-color:var(--red)}.vb-a [aria-pressed=true]{background:var(--red);color:#fff}
+.vb-h{display:flex;gap:10px;align-items:baseline}.vb-h span{color:var(--mute);flex:1}.vb-a{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.vb-a button{padding:12px 6px;border-radius:12px;font:inherit}
+.vb-w{display:flex;gap:8px;margin-top:8px}.vb-w input{flex:1;font-size:16px}#vBar>.lnk{margin-top:8px;font-size:13px;color:var(--mute)}
+.vmode main>section:not(#laboratorio),.vmode #laboratorio>.wrap>h2,.vmode #laboratorio>.wrap>.lede,.vmode #laboratorio>.wrap>.two,.vmode #laboratorio>.wrap>.cpt,.vmode .dsc-lab,.vmode .vida{display:none}
+.vmode #laboratorio{padding-top:20px}.vmode #lView{padding-bottom:180px}
 .av-dsc{font-size:13px;color:var(--mute);border-left:3px solid var(--red);padding-left:10px;margin:10px 0}
 .cp-inv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;text-decoration:none;color:var(--ink);border:1px solid var(--red);border-left:4px solid var(--red);background:linear-gradient(90deg,rgba(229,64,47,.12),transparent 70%);border-radius:16px;padding:16px 20px;margin-bottom:22px}
 .cp-inv b{font-weight:400;font-size:18px}.cp-inv span{grid-column:1;color:var(--mute);font-size:14px}.cp-inv i{grid-column:2;grid-row:1/3;font-style:normal;font-size:26px;color:var(--red)}
@@ -758,6 +774,7 @@ $('#mCopy').onclick = () => copy(buildMine()); $('#mGh').addEventListener('click
 
 /* Laboratorio: análisis por SPA + evaluación por rasgo */
 const LAB = {mode: null, key: null, apiCodes: [], access: null, codes: {}, owner: false, sample: null, db: null, uid: null, list: [], votes: {}, mine: {}, cur: null, saving: Promise.resolve()};
+const VAL = {on: false, step: -1, mode: '', seen: 0, done: ''};
 const LT = {SPAn:{tipo:'SPAn',cons:'no-aplica',sug:['hormiga nodriza','hormiga soldado','abeja exploradora','perro pastor','lobo','delfín','pulpo','cuervo'],of:OFICIOS.SPAn},
   'SPH-oficio':{tipo:'SPH',cons:'arquetipo',sug:['taxista','mesero','político','médico de urgencias','maestro de primaria','vendedor','directivo (C-level)'],of:OFICIOS.SPH},
   'SPH-publica':{tipo:'SPH',cons:'figura-publica',sug:[],of:OFICIOS.SPH},
@@ -935,7 +952,7 @@ function renderView(full) {
     paradigmas: ['Las creencias con las que interpretas la realidad.', 'The beliefs through which you interpret reality.'],
     tabues: ['Lo que el sistema se prohíbe pensar, decir o hacer.', 'What the system forbids itself to think, say or do.']};
   const _y = window.scrollY, _lv = $('#lView'); _lv.style.minHeight = _lv.offsetHeight + 'px';
-  $('#lView').innerHTML = `<div class="av" data-a="${esc(a.id)}" style="--ac:${col}">
+  $('#lView').innerHTML = `${VAL.on ? valGuide(a) : `<button type="button" class="vg-open" data-vg="start">🧭 ${L('¿Te invitaron? Guía para validar en 1 minuto', 'Were you invited? 1-minute validation guide')}</button>`}<div class="av" data-a="${esc(a.id)}" style="--ac:${col}">
     <div class="av-h">
       <div class="av-chips"><span class="av-t">${esc(ab(tk))} · ${esc(SH_NAME[tk]?.[lang === 'en' ? 1 : 0] || '')}</span>${f.oficio || a.oficio ? `<span class="av-c">${L('Oficio', 'Role')}: ${esc(f.oficio || a.oficio)}</span>` : ''}${lugsOf(a).map(l => `<span class="av-c">📍 ${esc(lugTxt(l))}</span>`).join('')}<span class="av-c">${L('Analista', 'Analyst')}: N3</span><span class="av-c">${esc((a.creado || '').slice(0, 10))}</span></div>
       <h3 class="av-n">${esc(f.nombre || a.sujeto)}</h3>
@@ -1022,6 +1039,77 @@ async function sugerir(a, campo, txt, extra) {
   if (s !== 200) { toast(s === 400 && campo === 'fuente' ? L('Revisa el enlace: debe empezar con https://', 'Check the link: it must start with https://') : L('No se pudo guardar', 'Could not save')); return; }
   (LAB.sug ||= {})[a.id] = j.sugeridos; renderView(true); toast(L('Aporte guardado. ¡Gracias!', 'Contribution saved. Thanks!'));
 }
+
+/* ===== Modo validación: guía para invitados ===== */
+function valOn() { VAL.on = true; VAL.step = -1; VAL.mode = ''; VAL.done = ''; document.body.classList.add('vmode'); setTimeout(() => { renderView(true); $('#laboratorio').scrollIntoView({behavior: 'smooth'}); }, 50); }
+function valOff() { VAL.on = false; VAL.step = -1; document.body.classList.remove('vmode'); $('#vBar')?.remove(); document.querySelectorAll('.trait.vcur').forEach(x => x.classList.remove('vcur')); history.replaceState(null, '', location.pathname + '#laboratorio'); renderView(true); }
+function valCount(a) { const my = LAB.mine[a.id] || {}, n = a.ficha?.rasgos?.length || 0; return {n, k: Object.values(my).filter(m => m && (m.r != null || m.x)).length}; }
+function valGuide(a) {
+  const f = FX(a), nm = esc(f.nombre || a.sujeto), {n, k} = valCount(a), pct = n ? Math.round(k / n * 100) : 0;
+  if (VAL.done) { const c = acierto(a); return `<div class="vg vg-done"><p class="vg-k">✓ ${L('Listo', 'Done')}</p><h3>${L('¡Gracias! Tu mirada ya cuenta en', 'Thank you! Your view now counts in')} «${nm}»</h3>
+    <p>${VAL.done === 'neg' ? L('Registramos que este sistema no corresponde. Tu razón ayuda a corregirlo.', 'We recorded that this system does not fit. Your reason helps correct it.') : L('Cada evaluación hace más preciso el sistema.', 'Each rating makes the system more precise.')} ${c.pct != null ? L('Acierto actual de la comunidad', 'Current community accuracy') + `: <b>${Math.round(c.pct * 100)}%</b> · ${c.ev} ${L('evaluadores', 'raters')}.` : ''}</p>
+    <div class="vg-a3"><button type="button" class="pri" data-vg="inv">📲 ${L('Invitar a alguien más', 'Invite someone else')}</button><a class="btn" href="#mi-sph" data-vg="sph">🧠 ${L('Descubre tu propio SPH', 'Discover your own HTS')}</a><button type="button" class="btn" data-vg="edit">✏️ ${L('Corregir o sumar algo', 'Correct or add something')}</button><button type="button" class="btn" data-vg="off">${L('Ver todo Pang3a', 'See all of Pang3a')}</button></div></div>`; }
+  if (VAL.mode === 'neg') return `<div class="vg"><p class="vg-k">✖ ${L('Negar este sistema', 'Reject this system')}</p><h3>${L('¿Por qué no corresponde', 'Why does it not fit')} «${nm}»?</h3>
+    <textarea id="vgWhy" rows="3" placeholder="${L('Ej. Describe a otro oficio; en la vida real este sistema prioriza…', 'E.g. It describes another role; in real life this system prioritizes…')}"></textarea>
+    <div class="vg-a3"><button type="button" class="pri" data-vg="negok">${L('Confirmar: no corresponde', 'Confirm: it does not fit')}</button><button type="button" class="btn" data-vg="back">← ${L('Volver', 'Back')}</button></div>
+    <p class="meta">${L('Se marcarán todos los rasgos como "no corresponde" con tu razón. Puedes cambiarlo después.', 'All traits will be marked "does not fit" with your reason. You can change it later.')}</p></div>`;
+  if (VAL.mode === 'ok') return `<div class="vg"><p class="vg-k">✅ ${L('Avalar', 'Endorse')}</p><h3>${L('¿Confirmas que los', 'Do you confirm that the')} ${n} ${L('rasgos de', 'traits of')} «${nm}» ${L('son acertados?', 'are accurate?')}</h3>
+    <p>${L('Si alguno no lo es del todo, mejor revísalos uno por uno.', 'If any is not fully right, better review them one by one.')}</p>
+    <div class="vg-a3"><button type="button" class="pri" data-vg="okok">${L('Sí, avalo todos', 'Yes, I endorse all')}</button><button type="button" class="btn" data-vg="rev">🔍 ${L('Revisar uno por uno', 'Review one by one')}</button><button type="button" class="btn" data-vg="back">← ${L('Volver', 'Back')}</button></div></div>`;
+  return `<div class="vg"><p class="vg-k">${L('Te invitaron a validar', 'You were invited to validate')}</p>
+    <h3>«${nm}»</h3>
+    <p>${L('Una IA propuso cómo piensa este sistema. Tu experiencia dice si acertó. Elige una opción (1 minuto, sin registro):', 'An AI proposed how this system thinks. Your experience tells whether it got it right. Pick one option (1 minute, no sign-up):')}</p>
+    <div class="vg-g">
+      <button type="button" data-vg="rev"><span>🔍</span><b>${L('Revisar rasgo por rasgo', 'Review trait by trait')}</b><small>${L('Recomendado: marca acertado, parcial o no acertado en cada uno', 'Recommended: mark accurate, partly or not accurate on each')}</small></button>
+      <button type="button" data-vg="ok"><span>✅</span><b>${L('Avalar', 'Endorse')}</b><small>${L('Así es: todo es acertado', 'That is it: everything is accurate')}</small></button>
+      <button type="button" data-vg="edit"><span>✏️</span><b>${L('Editar o complementar', 'Edit or complement')}</b><small>${L('Corrige un rasgo o suma lo que falta (marcas, música, situaciones…)', 'Correct a trait or add what is missing (brands, music, situations…)')}</small></button>
+      <button type="button" data-vg="neg"><span>✖</span><b>${L('Negar', 'Reject')}</b><small>${L('No corresponde: este no es su sistema', 'It does not fit: this is not its system')}</small></button>
+    </div>
+    <div class="vg-p"><span style="width:${pct}%"></span></div><p class="meta">${L('Has evaluado', 'You have rated')} ${k} ${L('de', 'of')} ${n} ${L('rasgos', 'traits')} · ${L('es una hipótesis colaborativa, no 100% acertada', 'a collaborative hypothesis, not 100% accurate')} · <button type="button" class="lnk" data-vg="off">${L('Ver todo Pang3a', 'See all of Pang3a')}</button></p></div>`;
+}
+function valBar(a) {
+  $('#vBar')?.remove(); document.querySelectorAll('.trait.vcur').forEach(x => x.classList.remove('vcur'));
+  const tr = a.ficha.rasgos, i = VAL.step; if (i < 0) return;
+  if (i >= tr.length) { VAL.step = -1; VAL.done = 'rev'; renderView(true); $('#lView').scrollIntoView({behavior: 'smooth'}); return; }
+  const card = document.querySelector(`.trait[data-i="${i}"]`); card?.classList.add('vcur'); card?.scrollIntoView({behavior: 'smooth', block: 'center'});
+  const m = (LAB.mine[a.id] || {})[i] || {}, b = document.createElement('div'); b.id = 'vBar';
+  b.innerHTML = `<div class="vb-h"><b>${L('Rasgo', 'Trait')} ${i + 1} ${L('de', 'of')} ${tr.length}</b><span>${L('¿Es acertado?', 'Is it accurate?')}</span><button type="button" class="lnk" data-vb="x" aria-label="${L('Cerrar', 'Close')}">✕</button></div>
+    <p class="vb-t">${esc((m.e || tr[i].rasgo))}</p>
+    <div class="vb-p"><span style="width:${Math.round(i / tr.length * 100)}%"></span></div>
+    <div class="vb-a"><button type="button" class="y" data-vb="1">${L('Acertado', 'Accurate')}</button><button type="button" class="p" data-vb="0.5">${L('Parcial', 'Partly')}</button><button type="button" class="n" data-vb="0">${L('No acertado', 'Not accurate')}</button></div>
+    <div class="vb-w" hidden><input id="vbWhy" placeholder="${L('¿Por qué? (opcional, ayuda mucho)', 'Why? (optional, helps a lot)')}" value="${esc(m.w || '')}"><button type="button" class="pri" data-vb="next">${L('Siguiente', 'Next')} →</button></div>
+    <button type="button" class="lnk" data-vb="skip">${L('Saltar', 'Skip')}</button>`;
+  document.body.appendChild(b);
+}
+document.addEventListener('click', e => {
+  const a = LAB.list.find(x => x.id === LAB.cur); if (!a) return;
+  const g = e.target.closest('[data-vg]'), v = e.target.closest('#vBar [data-vb]');
+  if (g) { const k = g.dataset.vg;
+    if (k === 'start') { valOn(); return; }
+    if (k === 'off') { valOff(); return; }
+    if (k === 'back') { VAL.mode = ''; renderView(true); return; }
+    if (k === 'ok' || k === 'neg') { VAL.mode = k; renderView(true); if (k === 'neg') setTimeout(() => $('#vgWhy')?.focus(), 60); return; }
+    if (k === 'rev') { VAL.mode = ''; VAL.done = ''; renderView(true); VAL.step = 0; valBar(a); return; }
+    if (k === 'edit') { VAL.done = ''; VAL.mode = ''; renderView(true); const t = document.querySelector('.av-new'); t?.scrollIntoView({behavior: 'smooth', block: 'center'}); setTimeout(() => $('#nTxt')?.focus({preventScroll: true}), 500);
+      toast(L('Escribe tu aporte aquí. Para corregir un rasgo, abre "Proponer otro texto" en su tarjeta.', 'Write your contribution here. To correct a trait, open "Suggest a different wording" on its card.')); return; }
+    if (k === 'inv') { $('#lInv')?.click(); return; }
+    if (k === 'sph') { valOff(); return; }
+    if (k === 'okok' || k === 'negok') { if (!LAB.uid) { toast(L('No se pudo identificar tu voto; recarga la página.', 'Could not identify your vote; reload the page.')); return; }
+      const why = (k === 'negok' ? ($('#vgWhy')?.value || '').trim() : '').slice(0, 400);
+      if (k === 'negok' && why.length < 5) { toast(L('Cuéntanos en una frase por qué no corresponde', 'Tell us in one sentence why it does not fit')); $('#vgWhy')?.focus(); return; }
+      g.disabled = true; (async () => { const my = (LAB.mine[a.id] ||= {});
+        for (let i = 0; i < a.ficha.rasgos.length; i++) { const m = (my[i] ||= {}); if (k === 'okok') { if (m.r != null || m.x) continue; m.r = 1; m.x = false; } else { m.x = true; m.r = 0; m.w = why; } await saveVote(a.id, i, m); }
+        VAL.mode = ''; VAL.done = k === 'okok' ? 'ok' : 'neg'; renderView(true); toast(L('¡Gracias! Quedó registrado.', 'Thanks! It was recorded.')); })(); return; }
+  }
+  if (v) { const k = v.dataset.vb, i = VAL.step, my = (LAB.mine[a.id] ||= {}), m = (my[i] ||= {});
+    if (k === 'x') { VAL.step = -1; $('#vBar')?.remove(); document.querySelectorAll('.trait.vcur').forEach(x => x.classList.remove('vcur')); return; }
+    if (k === 'skip') { VAL.step++; valBar(a); return; }
+    if (k === 'next') { const w = ($('#vbWhy')?.value || '').trim().slice(0, 400); if (w && w !== m.w) { m.w = w; saveVote(a.id, i, m); } VAL.step++; valBar(a); return; }
+    m.r = +k; m.x = false; saveVote(a.id, i, m).then(() => { if (VAL.step < 0) return; document.querySelector(`.trait[data-i="${i}"]`)?.classList.add('vcur'); });
+    $('#vBar [data-vb="' + k + '"]').setAttribute('aria-pressed', 'true');
+    if (m.r === 1) { VAL.step++; setTimeout(() => valBar(a), 250); } else { $('#vBar .vb-a').hidden = true; $('#vBar .vb-w').hidden = false; $('#vbWhy').focus(); } }
+});
+
 async function saveVote(aid, i, m) {
   if (LAB.mode !== 'api') return saveMine();
   const {s} = await api('/votar', {method: 'POST', body: JSON.stringify({voter: LAB.uid, analisisId: aid, idx: i, r: m.r, h: m.h || '', u: m.u || '', e: m.e || '', x: !!m.x, w: m.w || ''})});
@@ -1030,7 +1118,7 @@ async function saveVote(aid, i, m) {
 async function loadApi() { const {s, j} = await api('/estado'); if (s !== 200) return false;
   LAB.list = (j.analisis || []).filter(a => a.ficha && Array.isArray(a.ficha.rasgos) && LT[a.tipoKey]); LAB.votes = j.votos || {}; LAB.sug = j.sugeridos || {}; LAB.ing = j.ingvotos || {};
   if (LAB.votes[LAB.uid] && !Object.keys(LAB.mine).length) LAB.mine = JSON.parse(JSON.stringify(LAB.votes[LAB.uid]));
-  const dl = location.hash.match(/^#a-([a-f0-9]+)/); if (dl && LAB.list.some(x => x.id === dl[1])) { LAB.cur = dl[1]; setTimeout(() => $('#lView')?.scrollIntoView({behavior: 'smooth'}), 400); }
+  const dl = location.hash.match(/^#a-([a-f0-9]+)/); if (dl && LAB.list.some(x => x.id === dl[1]) && !VAL.seen) { VAL.seen = 1; LAB.cur = dl[1]; valOn(); }
   if (!LAB.cur && LAB.list.length) LAB.cur = LAB.list[0].id; renderList(); renderView(!$('#lView [data-a]') || $('#lView [data-a]').dataset.a !== LAB.cur); return true; }
 function saveMine() { const doc = LAB.db.doc('votos/' + LAB.uid), body = {v: JSON.parse(JSON.stringify(LAB.mine))};
   LAB.saving = LAB.saving.then(() => doc.set(body)).catch(e => { $('#lStatus').textContent = e?.code === 'invalid_argument' ? L('Tu nivel de acceso es solo lectura: pide acceso de Colaborador para evaluar.', 'Your access is read-only: ask for Contributor access to rate.') : L('No se pudo guardar tu evaluación.', 'Could not save your rating.'); }); }
@@ -1066,7 +1154,7 @@ $('#lView').addEventListener('click', e => { const a = LAB.list.find(x => x.id =
   if (e.target.id === 'mkSug') { $('#nCampo').value = 'marcas_agradan'; $('#nCapa').hidden = true; $('#nTxt').focus(); $('#nTxt').scrollIntoView({behavior: 'smooth', block: 'center'}); }
   if (e.target.id === 'mkSave') { const marcas = [...document.querySelectorAll('#mkEd .mk-r')].map(r => ({marca: r.querySelector('[data-mk=marca]').value.trim(), razon: r.querySelector('[data-mk=razon]').value.trim()})).filter(x => x.marca);
     api('/editar', {method: 'POST', body: JSON.stringify({id: a.id, lang, marcas})}).then(({s, j}) => { if (s !== 200) { toast(L('No se pudo guardar', 'Could not save')); return; } Object.assign(a, j.analisis); LAB.mkEdit = null; renderView(true); toast(L('Marcas guardadas', 'Brands saved')); }); }
-  if (e.target.id === 'avEditBtn') openEdit(a); if (e.target.id === 'vGo') api('/verificar', {method: 'POST', body: JSON.stringify({id: a.id})}).then(({s, j}) => { if (s === 200 && j.analisis) { Object.assign(a, j.analisis); renderView(true); } else toast(L('No se pudo iniciar la verificación', 'Could not start verification')); }); if (e.target.id === 'lInv') openShare(labMd(a), {nombre: FX(a)?.nombre || a.sujeto, oficio: FX(a)?.oficio || a.oficio, lugar: lugsOf(a).map(lugTxt).join(' · '), link: SH_URL + '#a-' + a.id, invite: true}); if (e.target.id === 'nGo') sugerir(a); const ig = e.target.closest('[data-ingsave]'); if (ig) { const k = ig.dataset.ingsave, v = $(`[data-ing=${k}]`).value.trim(); if (v && LAB.access && LAB.mode === 'api') { const items = ingItems(FX(a).ingredientes?.[k]).concat(v.split(/\n+/).map(x => x.trim()).filter(Boolean)); api('/editar', {method: 'POST', body: JSON.stringify({id: a.id, lang, ingredientes: {[k]: items}})}).then(({s, j}) => { if (s === 200) { Object.assign(a, j.analisis); renderView(true); toast(L('Agregado', 'Added')); } }); } else sugerir(a, 'ing:' + k, v); } if (e.target.id === 'lShare') openShare(labMd(a), {nombre: FX(a)?.nombre || a.sujeto, oficio: FX(a)?.oficio || a.oficio}); if (e.target.id === 'lCopy') copy(labMd(a)); if (e.target.id === 'lGh') { e.target.href = ghLink(labMd(a), 'Análisis: ' + a.sujeto, 'laboratorio'); copy(labMd(a)); } });
+  if (e.target.id === 'avEditBtn') openEdit(a); if (e.target.id === 'vGo') api('/verificar', {method: 'POST', body: JSON.stringify({id: a.id})}).then(({s, j}) => { if (s === 200 && j.analisis) { Object.assign(a, j.analisis); renderView(true); } else toast(L('No se pudo iniciar la verificación', 'Could not start verification')); }); if (e.target.id === 'lInv') openShare(labMd(a), {nombre: FX(a)?.nombre || a.sujeto, oficio: FX(a)?.oficio || a.oficio, lugar: lugsOf(a).map(lugTxt).join(' · '), link: SH_URL + '?validar=1#a-' + a.id, invite: true}); if (e.target.id === 'nGo') sugerir(a); const ig = e.target.closest('[data-ingsave]'); if (ig) { const k = ig.dataset.ingsave, v = $(`[data-ing=${k}]`).value.trim(); if (v && LAB.access && LAB.mode === 'api') { const items = ingItems(FX(a).ingredientes?.[k]).concat(v.split(/\n+/).map(x => x.trim()).filter(Boolean)); api('/editar', {method: 'POST', body: JSON.stringify({id: a.id, lang, ingredientes: {[k]: items}})}).then(({s, j}) => { if (s === 200) { Object.assign(a, j.analisis); renderView(true); toast(L('Agregado', 'Added')); } }); } else sugerir(a, 'ing:' + k, v); } if (e.target.id === 'lShare') openShare(labMd(a), {nombre: FX(a)?.nombre || a.sujeto, oficio: FX(a)?.oficio || a.oficio}); if (e.target.id === 'lCopy') copy(labMd(a)); if (e.target.id === 'lGh') { e.target.href = ghLink(labMd(a), 'Análisis: ' + a.sujeto, 'laboratorio'); copy(labMd(a)); } });
 /* Acceso por invitación: contraseña maestra (hash) o códigos que crea el dueño */
 const MASTER = 'd0b6bed567bb5b174090e77cc8dd3c46c6a8f3b2df14e6070b6af962dec2b802';
 const sha = async t => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))].map(b => b.toString(16).padStart(2, '0')).join('');
@@ -1301,8 +1389,8 @@ const SH = {sp: null, blob: null, url: null};
 function shCaption(sp) {
   if (sp.invite) { const x = lang === 'en', tipo = [x ? (ABBR_EN[sp.tipo] || sp.tipo) : sp.tipo, SH_NAME[sp.tipo]?.[x ? 1 : 0]].filter(Boolean).join(' · '), extra = [sp.oficio ? (x ? 'role: ' : 'oficio: ') + sp.oficio : '', sp.lugar].filter(Boolean).join(' · ');
     return x
-      ? `Is this how this thinking system works? 🤔\n«${sp.nombre}» (${tipo}${extra ? ' · ' + extra : ''})\n\nWith N3 Labs' Pang3a tool we mapped it, and now we need your eyes: open it, review each trait and mark whether it is accurate, partly accurate or does not fit. If you have a fact that backs it, add it.\n\n👉 ${sp.link}\n\nA cognitive neuroscience project with AI by N3 Labs.\n#Pang3a #Thinktech #Curioxoma #N3Labs`
-      : `¿Así es este sistema de pensamiento? 🤔\n«${sp.nombre}» (${tipo}${extra ? ' · ' + extra : ''})\n\nCon la herramienta de Pang3a de N3 Labs lo delimitamos y ahora necesitamos tu mirada: entra, revisa cada rasgo y marca si es acertado, parcial o no corresponde. Si tienes un hecho que lo respalde, súmalo.\n\n👉 ${sp.link}\n\nUn proyecto de neurociencia cognitiva con IA de N3 Labs.\n#Pang3a #Thinktech #Curioxoma #N3Labs`; }
+      ? `Is this how this thinking system works? 🤔\n«${sp.nombre}» (${tipo}${extra ? ' · ' + extra : ''})\n\nWith N3 Labs' Pang3a tool we mapped it, and now we need your eyes: open the link and choose: ✅ endorse it, 🔍 review trait by trait, ✏️ edit or complement it, or ✖ reject it. It takes 1 minute, no sign-up.\n\n👉 ${sp.link}\n\nA cognitive neuroscience project with AI by N3 Labs.\n#Pang3a #Thinktech #Curioxoma #N3Labs`
+      : `¿Así es este sistema de pensamiento? 🤔\n«${sp.nombre}» (${tipo}${extra ? ' · ' + extra : ''})\n\nCon la herramienta de Pang3a de N3 Labs lo delimitamos y ahora necesitamos tu mirada: abre la liga y elige: ✅ avalarlo, 🔍 revisarlo rasgo por rasgo, ✏️ editarlo o complementarlo, o ✖ negarlo. Toma 1 minuto y no necesitas registrarte.\n\n👉 ${sp.link}\n\nUn proyecto de neurociencia cognitiva con IA de N3 Labs.\n#Pang3a #Thinktech #Curioxoma #N3Labs`; }
   const x = lang === 'en', nm = sp.nombre || (x ? 'a thinking system' : 'un sistema de pensamiento');
   const tipo = [x ? (ABBR_EN[sp.tipo] || sp.tipo) : sp.tipo, SH_NAME[sp.tipo]?.[x ? 1 : 0]].filter(Boolean).join(' · ');
   return x
