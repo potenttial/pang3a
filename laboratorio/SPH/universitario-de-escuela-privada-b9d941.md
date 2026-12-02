@@ -12,7 +12,7 @@ estado: hipotesis-laboratorio
 analista_spa: Claude
 creado: 2026-12-02
 indice_acierto: 1.00
-evaluaciones: 1
+evaluaciones: 2
 url: https://n3.potenttial.com/pang3a/?validar=1#a-b9d941fb8415a023
 ---
 
