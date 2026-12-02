@@ -2,6 +2,22 @@
 
 > Requiere el plugin comunitario **Dataview**. Los índices se calculan en vivo aquí y se escriben en cada archivo al correr `node scripts/build.mjs`.
 
+## Laboratorio: todos los sistemas de pensamiento
+
+```dataview
+TABLE WITHOUT ID file.link AS Sistema, tipo AS Tipo, oficio AS Oficio, empresa AS Empresa, lugares AS Lugar, indice_acierto AS Acierto, evaluaciones AS Evaluaciones, creado AS Creado
+FROM "laboratorio"
+SORT creado DESC
+```
+
+## Laboratorio por tipo
+
+```dataview
+TABLE WITHOUT ID tipo AS Tipo, length(rows) AS Sistemas
+FROM "laboratorio"
+GROUP BY tipo
+```
+
 ## Sistemas por índice de hechos
 
 ```dataview
