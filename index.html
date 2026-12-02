@@ -187,7 +187,7 @@ footer p{margin:0;color:#9aa3ad;font-size:14px}
 .ir-s{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}.ir-s button{min-height:30px;padding:0;font-size:13px;border-radius:8px}.ir-s button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#fff}
 .ir-w{display:grid;gap:6px}.ir-w textarea{font:inherit;font-size:14px;border-radius:10px;padding:8px;background:var(--bg);color:var(--ink);border:1px solid var(--line)}.ir-w button{justify-self:start;min-height:34px;font-size:14px}
 .ir-a{margin:0}.ir-a b{color:var(--ink);font-weight:500}.ir-r{margin:0;font-size:13px;color:var(--mute)}.ir-r b{color:var(--ink);font-weight:400;margin-right:4px}
-.av-il{margin:0;padding-left:20px;display:grid;gap:6px;color:var(--mute);font-size:15px;line-height:1.45}.av-il li::marker{color:var(--ac)}
+.av-il{margin:0;padding-left:18px;display:grid;gap:8px;color:var(--mute);font-size:15px;line-height:1.45;list-style:disc}.av-il li{padding-left:2px}.av-il li::marker{color:var(--ac);font-size:1.1em}
 .av-why{display:grid;gap:6px}.av-why textarea{font:inherit;font-size:14px;border-radius:10px;padding:8px;background:var(--bg);color:var(--ink);border:1px solid #e6a84a}.av-why button{justify-self:start;min-height:32px;font-size:13px}
 .mk-ed{display:grid;gap:10px}.mk-r{display:grid;grid-template-columns:200px minmax(0,1fr) auto;gap:8px;align-items:start;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:10px}
 .mk-r input,.mk-r textarea{font:inherit;font-size:15px;border-radius:10px;padding:8px;background:var(--bg);color:var(--ink);border:1px solid var(--line)}.mk-r button{min-height:38px;padding:0 12px;font-size:18px}
@@ -759,8 +759,11 @@ function vPoll() { if (vTimer || LAB.mode !== 'api') return; let n = 0; vTimer =
 function ingItems(v) {
   if (Array.isArray(v)) return v.filter(Boolean);
   const t = String(v || '').trim(); if (!t) return [];
-  let p = t.split(/;\s+/); if (p.length < 2) p = t.split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡])/);
-  return p.map(x => x.trim().replace(/[.;]$/, '')).filter(x => x.length > 2);
+  let p = t.split(/;\s+|\s+·\s+|\n+/);
+  if (p.length < 2) p = t.split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡])/);
+  if (p.length < 2 && t.length > 110) { const parts = t.split(/,\s+(?:y\s+|e\s+|o\s+)?/), out = [];
+    parts.forEach(x => { if (out.length && x.length < 28) out[out.length - 1] += ', ' + x; else out.push(x); }); if (out.length > 1) p = out; }
+  return p.map(x => x.trim().replace(/[.;,]$/, '')).filter(x => x.length > 2).map(x => x[0].toUpperCase() + x.slice(1));
 }
 function ingRate(a, k) {
   const all = LAB.ing?.[a.id] || {}, my = all[LAB.uid]?.[k], vs = Object.entries(all).map(([u, v]) => [u, v[k]]).filter(x => x[1]);
@@ -851,7 +854,7 @@ function renderView(full) {
       <small>${L('Este análisis no juzga: mira la conducta como síntoma del sistema que la produce.', 'This analysis does not judge: it reads behavior as a symptom of the system that produces it.')}</small></div>
     ${vBlock(a)}
     <section class="av-s"><h4>${L('Ingredientes del pensamiento', 'Ingredients of thought')}</h4>
-      <div class="av-ing">${ingT.map(([k, es, en, ic]) => { const add = sugOf(a, 'ing:' + k); return `<div><span class="av-ic">${ic}</span><b>${L(es, en)}</b>${(it => it.length ? `<ol class="av-il">${it.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : '<p>—</p>')(ingItems(ing[k]))}${ingRate(a, k)}${add.length ? `<ul class="av-add">${add.map(x => `<li>${esc(x.texto)}</li>`).join('')}</ul>` : ''}
+      <div class="av-ing">${ingT.map(([k, es, en, ic]) => { const add = sugOf(a, 'ing:' + k); return `<div><span class="av-ic">${ic}</span><b>${L(es, en)}</b>${(it => it.length ? `<ul class="av-il">${it.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '<p>—</p>')(ingItems(ing[k]))}${ingRate(a, k)}${add.length ? `<ul class="av-add">${add.map(x => `<li>${esc(x.texto)}</li>`).join('')}</ul>` : ''}
         <details class="av-fx"><summary>${L('Editar o sumar', 'Edit or add')}</summary><div class="fact"><textarea rows="3" data-ing="${k}" placeholder="${L('Corrige el texto o agrega lo que falta', 'Correct the text or add what is missing')}"></textarea><button type="button" data-ingsave="${k}">${L('Guardar', 'Save')}</button></div></details></div>`; }).join('')}</div></section>
     <section class="av-s"><h4>${L('Rasgos del sistema', 'System traits')} <span class="meta">· ${L('evalúa cada uno', 'rate each one')}</span></h4>
       <div class="av-tr">${f.rasgos.map((r, i) => { const m = my[i] || {}, cp = CAP[r.capa] || CAP.patron; return `<article class="trait av-card" data-i="${i}">
