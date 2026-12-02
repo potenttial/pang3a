@@ -89,6 +89,8 @@ writeFileSync(join(ROOT, 'index.json'), JSON.stringify({
 
 const linea = s => `- [${s.nombre}](${s.url_md})${s.oficio ? ` · role: ${s.oficio}` : ''}: ${s.summary_en || s.resumen} (facts index ${s.indice_hechos})`;
 const grupo = t => sistemas.filter(s => s.tipo === t).map(linea).join('\n') || '- (none yet)';
+const labFiles = (() => { const out = [], walk = d => { let l = []; try { l = readdirSync(d); } catch { return; } l.forEach(n => { const f = join(d, n); if (statSync(f).isDirectory()) walk(f); else if (n.endsWith('.md')) out.push(f); }); }; walk(join(ROOT, 'laboratorio'));
+  return out.map(f => { const src = readFileSync(f, 'utf8'), g = k => (src.match(new RegExp('^' + k + ': (.*)$', 'm')) || [])[1] || ''; return {path: relative(ROOT, f).split('\\').join('/'), nombre: g('nombre'), tipo: g('tipo'), acierto: g('indice_acierto'), ev: g('evaluaciones')}; }).sort((x, y) => x.path.localeCompare(y.path)); })();
 writeFileSync(join(ROOT, 'llms.txt'), `# Pang3a
 
 > Open repository of thinking systems — biological (SPB: human SPH and animal SPAn), artificial (SPA) and other (SP, including fictional FTS systems as a creativity exercise with no scientific basis) — built on Thinktech, "technological metacognition to observe thinking systems". Each system is one markdown file. Behavior is read as a symptom of the system, never judged as an isolated phenomenon. Verifiable facts outweigh words. Thinking is technology, and technology needs to understand life better to work better. Pang3a is a collaborative research platform: no profile is 100% accurate, none justifies generalizing or building blind spots toward any individual or group, and it must never be used to inhibit curiosity.
@@ -130,6 +132,9 @@ ${grupo('SP')}
 - Free: browse the repository, Mapa SPH, self-observation, rate analyses in the Lab.
 - Lab analysis with N3: by invitation (access code via WhatsApp).
 - Premium (individual), Business (teams and organizations), API, data and certification: WhatsApp +52 55 2905 0452 with the message "Quiero Pang3a para mi negocio" (https://wa.me/525529050452?text=Quiero%20Pang3a%20para%20mi%20negocio).
+
+## Lab hypotheses (community-rated, not 100% accurate)
+${labFiles.length ? labFiles.map(x => `- [${x.nombre} (${x.tipo})](${BASE}${x.path})${x.acierto ? `: community accuracy ${Math.round(Number(x.acierto) * 100)}% · ${x.ev} ratings` : ''}`).join('\n') : '- (none yet)'}
 
 ## Concepts
 - [Curioxoma: the foundation of Pang3a](${BASE}conceptos/curioxoma.md): ask to understand, not to judge; behavior is a symptom of the system.

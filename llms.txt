@@ -40,6 +40,9 @@ Pang3a is built on Curioxoma (Engel Fonseca): sustained curiosity that asks the 
 - Lab analysis with N3: by invitation (access code via WhatsApp).
 - Premium (individual), Business (teams and organizations), API, data and certification: WhatsApp +52 55 2905 0452 with the message "Quiero Pang3a para mi negocio" (https://wa.me/525529050452?text=Quiero%20Pang3a%20para%20mi%20negocio).
 
+## Lab hypotheses (community-rated, not 100% accurate)
+- (none yet)
+
 ## Concepts
 - [Curioxoma: the foundation of Pang3a](https://n3.potenttial.com/pang3a/conceptos/curioxoma.md): ask to understand, not to judge; behavior is a symptom of the system.
 - [Biosemiotics: animals also have language](https://n3.potenttial.com/pang3a/conceptos/biosemiotica.md): why SPB treats animal communication as sign systems, with evidence and limits.

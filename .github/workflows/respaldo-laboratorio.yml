@@ -1,0 +1,34 @@
+name: Pang3a · respaldo del Laboratorio
+# Cada hora copia cada análisis del Laboratorio (n3.potenttial.com) como markdown en laboratorio/
+on:
+  schedule: [{ cron: '23 * * * *' }]
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: respaldo-lab, cancel-in-progress: false }
+jobs:
+  respaldo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Descargar análisis y escribir markdown
+        run: |
+          curl -fsS --retry 3 -A "pang3a-respaldo" https://n3.potenttial.com/api/pang3a/export -o /tmp/export.json
+          node -e '
+            const fs = require("fs"), path = require("path");
+            const j = JSON.parse(fs.readFileSync("/tmp/export.json", "utf8")), keep = new Set();
+            for (const a of j.archivos || []) {
+              if (!/^laboratorio\/[A-Za-z]+\/[a-z0-9-]+\.md$/.test(a.path)) continue;
+              keep.add(a.path); fs.mkdirSync(path.dirname(a.path), {recursive: true});
+              const old = fs.existsSync(a.path) ? fs.readFileSync(a.path, "utf8") : "";
+              if (old !== a.md) fs.writeFileSync(a.path, a.md);
+            }
+            const walk = d => fs.existsSync(d) ? fs.readdirSync(d).flatMap(n => { const f = path.join(d, n); return fs.statSync(f).isDirectory() ? walk(f) : [f]; }) : [];
+            if ((j.archivos || []).length) for (const f of walk("laboratorio")) if (f.endsWith(".md") && !keep.has(f)) fs.unlinkSync(f);
+            console.log("archivos:", keep.size);'
+      - run: node scripts/build.mjs
+      - name: Guardar respaldo
+        run: |
+          git config user.name "pang3a-bot"; git config user.email "bot@pang3a"
+          git add -A; git diff --cached --quiet || (git commit -m "respaldo: análisis del Laboratorio" && git push)
