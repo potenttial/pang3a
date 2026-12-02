@@ -232,6 +232,7 @@ input[type=range][data-irange]::-moz-range-thumb{width:22px;height:22px;border-r
  .tools{flex-wrap:wrap}.tools>*{flex:1 1 auto}
  #shDlg{width:100vw;max-width:100vw;margin:0;border-radius:18px 18px 0 0;max-height:92vh;overflow:auto}
 }
+.ing-d{margin:-2px 0 12px!important;font-size:13px!important;font-style:italic;color:var(--mute)!important;border-left:2px solid var(--ac);padding-left:8px;line-height:1.4}
 </style>
 </head>
 <body>
@@ -914,6 +915,10 @@ function renderView(full) {
     return; }
   const ing = f.ingredientes || {}, tk = LT[a.tipoKey]?.tipo || 'SP', col = SH_COL[tk] || SH_COL.SP;
   const ingT = [['miedos', 'Miedos', 'Fears', '◐'], ['sesgos', 'Sesgos', 'Biases', '◇'], ['paradigmas', 'Paradigmas', 'Paradigms', '▣'], ['tabues', 'Tabúes', 'Taboos', '⊘']];
+  const ingD = {miedos: ['Ignorancia manifestada: lo que no conoces se expresa como amenaza.', 'Manifested ignorance: what you do not know shows up as a threat.'],
+    sesgos: ['Atajos del pensamiento que inclinan el juicio sin que lo notes.', 'Shortcuts of thought that tilt judgment without you noticing.'],
+    paradigmas: ['Las creencias con las que interpretas la realidad.', 'The beliefs through which you interpret reality.'],
+    tabues: ['Lo que el sistema se prohíbe pensar, decir o hacer.', 'What the system forbids itself to think, say or do.']};
   const _y = window.scrollY, _lv = $('#lView'); _lv.style.minHeight = _lv.offsetHeight + 'px';
   $('#lView').innerHTML = `<div class="av" data-a="${esc(a.id)}" style="--ac:${col}">
     <div class="av-h">
@@ -928,7 +933,7 @@ function renderView(full) {
       <small>${L('Este análisis no juzga: mira la conducta como síntoma del sistema que la produce.', 'This analysis does not judge: it reads behavior as a symptom of the system that produces it.')}</small></div>
     ${vBlock(a)}
     <section class="av-s"><h4>${L('Ingredientes del pensamiento', 'Ingredients of thought')}</h4>
-      <div class="av-ing">${ingT.map(([k, es, en, ic]) => { const add = sugOf(a, 'ing:' + k); return `<div class="ir-blk"><span class="av-ic">${ic}</span><b>${L(es, en)}</b>${(it => it.length ? `<ul class="av-il ii-l">${it.map((x, j) => `<li class="ii"><span class="ii-t">${esc(x)}</span>${ingRate(a, k + ':' + j, '', true)}<details class="ii-ed"><summary>✎ ${LAB.access && LAB.mode === 'api' ? L('Editar', 'Edit') : L('Proponer corrección', 'Suggest a correction')}</summary><textarea rows="3" data-iedit>${esc(x)}</textarea><button type="button" data-iesave="${k}:${j}">${L('Guardar', 'Save')}</button></details></li>`).join('')}</ul>` : '<p>—</p>')(ingItems(ing[k]))}${add.length ? `<ul class="av-add">${add.map(x => `<li>${esc(x.texto)}</li>`).join('')}</ul>` : ''}
+      <div class="av-ing">${ingT.map(([k, es, en, ic]) => { const add = sugOf(a, 'ing:' + k); return `<div class="ir-blk"><span class="av-ic">${ic}</span><b>${L(es, en)}</b><p class="ing-d">${L(ingD[k][0], ingD[k][1])}</p>${(it => it.length ? `<ul class="av-il ii-l">${it.map((x, j) => `<li class="ii"><span class="ii-t">${esc(x)}</span>${ingRate(a, k + ':' + j, '', true)}<details class="ii-ed"><summary>✎ ${LAB.access && LAB.mode === 'api' ? L('Editar', 'Edit') : L('Proponer corrección', 'Suggest a correction')}</summary><textarea rows="3" data-iedit>${esc(x)}</textarea><button type="button" data-iesave="${k}:${j}">${L('Guardar', 'Save')}</button></details></li>`).join('')}</ul>` : '<p>—</p>')(ingItems(ing[k]))}${add.length ? `<ul class="av-add">${add.map(x => `<li>${esc(x.texto)}</li>`).join('')}</ul>` : ''}
         ${irOk(L(es, en))}
         <details class="av-fx"><summary>${L('Editar o sumar', 'Edit or add')}</summary><div class="fact"><textarea rows="3" data-ing="${k}" placeholder="${L('Corrige el texto o agrega lo que falta', 'Correct the text or add what is missing')}"></textarea><button type="button" data-ingsave="${k}">${L('Guardar', 'Save')}</button></div></details></div>`; }).join('')}</div></section>
     ${pfBlock(a)}
