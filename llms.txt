@@ -1,6 +1,6 @@
 # Pang3a
 
-> Open repository of thinking systems — biological (SPB: human SPH and animal SPAn), artificial (SPA) and other (SP) — built on Thinktech, "technological metacognition to observe thinking systems". Each system is one markdown file. Behavior is read as a symptom of the system, never judged as an isolated phenomenon. Verifiable facts outweigh words. Pang3a is a collaborative research platform: no profile is 100% accurate, none justifies generalizing or building blind spots toward any individual or group, and it must never be used to inhibit curiosity.
+> Open repository of thinking systems — biological (SPB: human SPH and animal SPAn), artificial (SPA) and other (SP, including fictional FTS systems as a creativity exercise with no scientific basis) — built on Thinktech, "technological metacognition to observe thinking systems". Each system is one markdown file. Behavior is read as a symptom of the system, never judged as an isolated phenomenon. Verifiable facts outweigh words. Pang3a is a collaborative research platform: no profile is 100% accurate, none justifies generalizing or building blind spots toward any individual or group, and it must never be used to inhibit curiosity.
 
 Repositorio abierto de sistemas de pensamiento basado en Thinktech: SPB (SPH humanos y SPAn animales), SPA (artificiales) y SP (otros). La conducta es síntoma, no fenómeno. Los hechos pesan más que las palabras.
 

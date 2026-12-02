@@ -12,7 +12,8 @@ Objetivo: que los humanos entiendan cómo piensan los demás **sin juzgar**, ley
 ```
 sistemas/SPB/SPH|SPAn/*.md   biológicos: humanos y animales
 sistemas/SPA/*.md            artificiales
-sistemas/SP/*.md             otros
+sistemas/SP/*.md             otros (incluye SPF: ficticios — objetos, juguetes, seres imaginarios;
+                             EN: FTS, Fictional Thinking System. Sin fundamento científico: ejercicio de creatividad)
                              un sistema = un archivo markdown (la fuente de verdad)
 _plantillas/sistema.md       plantilla Thinktech de 5 pasos
 _pang3a/Panel.md             panel Dataview (Obsidian)
