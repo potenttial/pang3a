@@ -5,6 +5,7 @@ tipo_lab: SPH-oficio
 nombre: Taquero
 nombre_en: Taquero
 oficio: Taquero: preparador y vendedor de tacos, en puesto callejero, local o taquería e
+tags: [pang3a, laboratorio, SPH]
 estado: hipotesis-laboratorio
 analista_spa: Claude
 creado: 2026-12-02
@@ -14,6 +15,8 @@ url: https://n3.potenttial.com/pang3a/?validar=1#a-4f24268dac6616cc
 ---
 
 # Taquero
+
+Mapa: [[SPH]] · [[Laboratorio]] · [[Thinktech]]
 
 > Hipótesis colaborativa del Laboratorio Pang3a (N3 Labs · Thinktech), no 100% acertada: no justifica generalizar ni construir puntos ciegos hacia ninguna persona o grupo. Pensar es tecnología, y la tecnología necesita entender más la vida para funcionar mejor.
 

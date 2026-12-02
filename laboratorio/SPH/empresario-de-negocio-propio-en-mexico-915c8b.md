@@ -7,6 +7,7 @@ nombre_en: Self-employed business owner in Mexico
 oficio: Empresario
 empresa: Propia
 lugares: México
+tags: [pang3a, laboratorio, SPH]
 estado: hipotesis-laboratorio
 analista_spa: Claude
 creado: 2026-12-02
@@ -16,6 +17,8 @@ url: https://n3.potenttial.com/pang3a/?validar=1#a-915c8bdf951fc483
 ---
 
 # Empresario de negocio propio en México
+
+Mapa: [[SPH]] · [[Laboratorio]] · [[Thinktech]] · [[Propia]]
 
 > Hipótesis colaborativa del Laboratorio Pang3a (N3 Labs · Thinktech), no 100% acertada: no justifica generalizar ni construir puntos ciegos hacia ninguna persona o grupo. Pensar es tecnología, y la tecnología necesita entender más la vida para funcionar mejor.
 

@@ -6,6 +6,7 @@ nombre: Taxista ( chofer de Uber, Didi, etc )
 nombre_en: Taxi Driver
 oficio: taxista
 lugares: Guadalajara, Jalisco, México
+tags: [pang3a, laboratorio, SPH]
 estado: hipotesis-laboratorio
 analista_spa: Claude
 creado: 2026-12-02
@@ -15,6 +16,8 @@ url: https://n3.potenttial.com/pang3a/?validar=1#a-dc382ee0dfdc7824
 ---
 
 # Taxista ( chofer de Uber, Didi, etc )
+
+Mapa: [[SPH]] · [[Laboratorio]] · [[Thinktech]]
 
 > Hipótesis colaborativa del Laboratorio Pang3a (N3 Labs · Thinktech), no 100% acertada: no justifica generalizar ni construir puntos ciegos hacia ninguna persona o grupo. Pensar es tecnología, y la tecnología necesita entender más la vida para funcionar mejor.
 

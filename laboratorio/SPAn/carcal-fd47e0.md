@@ -5,6 +5,7 @@ tipo_lab: SPAn
 nombre: Carcal
 nombre_en: Caracal (caracal, Caracal caracal)
 oficio: Felino mediano solitario, depredador de emboscada y salto, activo sobre todo al
+tags: [pang3a, laboratorio, SPAn]
 estado: hipotesis-laboratorio
 analista_spa: Claude
 creado: 2026-12-02
@@ -14,6 +15,8 @@ url: https://n3.potenttial.com/pang3a/?validar=1#a-fd47e0f517846e31
 ---
 
 # Carcal
+
+Mapa: [[SPAn]] · [[Laboratorio]] · [[Thinktech]]
 
 > Hipótesis colaborativa del Laboratorio Pang3a (N3 Labs · Thinktech), no 100% acertada: no justifica generalizar ni construir puntos ciegos hacia ninguna persona o grupo. Pensar es tecnología, y la tecnología necesita entender más la vida para funcionar mejor.
 

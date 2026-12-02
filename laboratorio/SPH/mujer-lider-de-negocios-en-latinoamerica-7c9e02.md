@@ -7,6 +7,7 @@ nombre_en: Women business leader in Latin America
 oficio: Directiva, fundadora o gerente de empresa en Latinoamérica
 empresa: propia o de terceros
 perfil_arquetipo: genero=mujer
+tags: [pang3a, laboratorio, SPH]
 estado: hipotesis-laboratorio
 analista_spa: Claude
 creado: 2026-12-02
@@ -16,6 +17,8 @@ url: https://n3.potenttial.com/pang3a/?validar=1#a-7c9e0298124e5577
 ---
 
 # Mujer líder de negocios en Latinoamérica
+
+Mapa: [[SPH]] · [[Laboratorio]] · [[Thinktech]] · [[propia o de terceros]]
 
 > Hipótesis colaborativa del Laboratorio Pang3a (N3 Labs · Thinktech), no 100% acertada: no justifica generalizar ni construir puntos ciegos hacia ninguna persona o grupo. Pensar es tecnología, y la tecnología necesita entender más la vida para funcionar mejor.
 

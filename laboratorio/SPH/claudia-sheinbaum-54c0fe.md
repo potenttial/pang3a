@@ -6,6 +6,7 @@ nombre: Claudia Sheinbaum
 nombre_en: Claudia Sheinbaum
 oficio: Presidenta de México
 lugares: México
+tags: [pang3a, laboratorio, SPH]
 estado: hipotesis-laboratorio
 analista_spa: Claude
 creado: 2026-12-02
@@ -15,6 +16,8 @@ url: https://n3.potenttial.com/pang3a/?validar=1#a-54c0fe00fb9a5f01
 ---
 
 # Claudia Sheinbaum
+
+Mapa: [[SPH]] · [[Laboratorio]] · [[Thinktech]]
 
 > Hipótesis colaborativa del Laboratorio Pang3a (N3 Labs · Thinktech), no 100% acertada: no justifica generalizar ni construir puntos ciegos hacia ninguna persona o grupo. Pensar es tecnología, y la tecnología necesita entender más la vida para funcionar mejor.
 
