@@ -266,6 +266,7 @@ input[type=range][data-irange]::-moz-range-thumb{width:22px;height:22px;border-r
 .gh{display:block;font-style:normal;font-size:12px;margin-top:4px}.gh.ok{color:#3fa66a}.gh.no{color:var(--red)}#lResp{margin:0 0 8px}
 .ir-ai{display:block;color:var(--mute);font-size:12px;margin:2px 0 4px}
 .pdf-dlg{max-width:460px;border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--ink);padding:22px}.pdf-dlg::backdrop{background:rgba(0,0,0,.55)}
+.vg-anon{font-size:14px;color:var(--ink);background:rgba(63,166,106,.12);border-left:3px solid #3fa66a;border-radius:8px;padding:8px 12px;margin:4px 0 10px}
 .av-dsc{font-size:13px;color:var(--mute);border-left:3px solid var(--red);padding-left:10px;margin:10px 0}
 .cp-inv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;text-decoration:none;color:var(--ink);border:1px solid var(--red);border-left:4px solid var(--red);background:linear-gradient(90deg,rgba(229,64,47,.12),transparent 70%);border-radius:16px;padding:16px 20px;margin-bottom:22px}
 .cp-inv b{font-weight:400;font-size:18px}.cp-inv span{grid-column:1;color:var(--mute);font-size:14px}.cp-inv i{grid-column:2;grid-row:1/3;font-style:normal;font-size:26px;color:var(--red)}
@@ -1125,13 +1126,14 @@ function valGuide(a) {
   return `<div class="vg"><p class="vg-k">${L('Te invitaron a validar', 'You were invited to validate')}</p>
     <h3>«${nm}»</h3>
     <p class="pt-m">${L('Pensar es tecnología, y la tecnología necesita entender más la vida para funcionar mejor.', 'Thinking is technology, and technology needs to understand life better to work better.')}</p>
-    <p>${L('Una IA propuso cómo piensa este sistema; tu experiencia de vida es lo que le falta para acertar. Elige una opción (1 minuto, sin registro):', 'An AI proposed how this system thinks; your life experience is what it needs to get it right. Pick one option (1 minute, no sign-up):')}</p>
+    <p>${L('Una IA propuso cómo piensa este sistema; tu experiencia de vida es lo que le falta para acertar. Elige una opción (1 minuto, anónimo y sin registro):', 'An AI proposed how this system thinks; your life experience is what it needs to get it right. Pick one option (1 minute, anonymous and no sign-up):')}</p>
     <div class="vg-g">
       <button type="button" data-vg="rev"><span>🔍</span><b>${L('Revisar rasgo por rasgo', 'Review trait by trait')}</b><small>${L('Recomendado: marca acertado, parcial o no acertado en cada uno', 'Recommended: mark accurate, partly or not accurate on each')}</small></button>
       <button type="button" data-vg="ok"><span>✅</span><b>${L('Avalar', 'Endorse')}</b><small>${L('Así es: todo es acertado', 'That is it: everything is accurate')}</small></button>
       <button type="button" data-vg="edit"><span>✏️</span><b>${L('Editar o complementar', 'Edit or complement')}</b><small>${L('Corrige un rasgo o suma lo que falta (marcas, música, situaciones…)', 'Correct a trait or add what is missing (brands, music, situations…)')}</small></button>
       <button type="button" data-vg="neg"><span>✖</span><b>${L('Negar', 'Reject')}</b><small>${L('No corresponde: este no es su sistema', 'It does not fit: this is not its system')}</small></button>
     </div>
+    <p class="vg-anon">🔒 ${L('Tu participación es anónima: no pedimos nombre, correo ni registro. Si escribes una nota, se publica sin tu nombre.', 'Your participation is anonymous: no name, email or sign-up. If you write a note, it is published without your name.')}</p>
     <div class="vg-p"><span style="width:${pct}%"></span></div><p class="meta">${L('Has evaluado', 'You have rated')} ${k} ${L('de', 'of')} ${n} ${L('rasgos', 'traits')} · ${L('es una hipótesis colaborativa, no 100% acertada', 'a collaborative hypothesis, not 100% accurate')} · <button type="button" class="lnk" data-vg="off">${L('Ver todo Pang3a', 'See all of Pang3a')}</button></p></div>`;
 }
 function valBar(a) {
@@ -1541,7 +1543,7 @@ async function buildShareGif(sp) {
         if (h <= bottom - top) break; } }
     c.fillStyle = '#ffffff'; c.font = F(lay.ns); let y = lay.y0; lay.nl.forEach(l => { c.fillText(l, cx, y); y += lay.ns + 4; });
     if (lay.ol.length) { let yo = lay.y0 + (lay.nl.length - 1) * (lay.ns + 4) + 8 + lay.os; c.fillStyle = '#c9d1d9'; c.font = F(lay.os); lay.ol.forEach(l => { c.fillText(l, cx, yo); yo += lay.os + 4; }); }
-    c.fillStyle = '#e5402f'; c.font = F(13, 400); c.fillText(sp.invite ? (x ? 'Is this the system? Help validate it →' : '¿Así es este sistema? Ayuda a validarlo →') : (x ? 'Add your system to Pang3a →' : 'Aporta tu sistema a Pang3a →'), cx, 428);
+    c.fillStyle = '#e5402f'; c.font = F(13, 400); c.fillText(sp.invite ? (x ? 'Is this the system? Validate it anonymously →' : '¿Así es este sistema? Valídalo de forma anónima →') : (x ? 'Add your system to Pang3a →' : 'Aporta tu sistema a Pang3a →'), cx, 428);
     c.fillStyle = '#c9d1d9'; c.font = F(11); c.fillText('n3.potenttial.com/pang3a', cx, 444);
     c.strokeStyle = '#2a313a'; c.globalAlpha = 1; c.lineWidth = 1; c.beginPath(); c.moveTo(24, 458); c.lineTo(W - 24, 458); c.stroke();
     let tx = 24; if (logo) { const lh = 22, lw = logo.width * lh / logo.height; c.drawImage(logo, 24, 466, lw, lh); tx = 24 + lw + 10; }
@@ -1559,8 +1561,8 @@ const SH = {sp: null, blob: null, url: null};
 function shCaption(sp) {
   if (sp.invite) { const x = lang === 'en', tipo = [x ? (ABBR_EN[sp.tipo] || sp.tipo) : sp.tipo, SH_NAME[sp.tipo]?.[x ? 1 : 0]].filter(Boolean).join(' · '), extra = [sp.oficio ? (x ? 'role: ' : 'oficio: ') + sp.oficio : '', sp.lugar].filter(Boolean).join(' · ');
     return x
-      ? `Is this how this thinking system works? 🤔\n«${sp.nombre}» (${tipo}${extra ? ' · ' + extra : ''})\n\nThinking is technology, and technology needs to understand life better to work better. With N3 Labs' Pang3a an AI mapped it, and now it needs your life experience: open the link and choose: ✅ endorse it, 🔍 review trait by trait, ✏️ edit or complement it, or ✖ reject it. It takes 1 minute, no sign-up.\n\n👉 ${sp.link}\n\nA cognitive neuroscience project with AI by N3 Labs.\n#Pang3a #Thinktech #Curioxoma #N3Labs`
-      : `¿Así es este sistema de pensamiento? 🤔\n«${sp.nombre}» (${tipo}${extra ? ' · ' + extra : ''})\n\nPensar es tecnología, y la tecnología necesita entender más la vida para funcionar mejor. Con Pang3a de N3 Labs una IA lo delimitó y ahora necesita tu experiencia de vida: abre la liga y elige: ✅ avalarlo, 🔍 revisarlo rasgo por rasgo, ✏️ editarlo o complementarlo, o ✖ negarlo. Toma 1 minuto y no necesitas registrarte.\n\n👉 ${sp.link}\n\nUn proyecto de neurociencia cognitiva con IA de N3 Labs.\n#Pang3a #Thinktech #Curioxoma #N3Labs`; }
+      ? `Is this how this thinking system works? 🤔\n«${sp.nombre}» (${tipo}${extra ? ' · ' + extra : ''})\n\nThinking is technology, and technology needs to understand life better to work better. With N3 Labs' Pang3a an AI mapped it, and now it needs your life experience: open the link and choose: ✅ endorse it, 🔍 review trait by trait, ✏️ edit or complement it, or ✖ reject it. Your participation is anonymous: no name, email or sign-up needed, and it takes 1 minute.\n\n👉 ${sp.link}\n\nA cognitive neuroscience project with AI by N3 Labs.\n#Pang3a #Thinktech #Curioxoma #N3Labs`
+      : `¿Así es este sistema de pensamiento? 🤔\n«${sp.nombre}» (${tipo}${extra ? ' · ' + extra : ''})\n\nPensar es tecnología, y la tecnología necesita entender más la vida para funcionar mejor. Con Pang3a de N3 Labs una IA lo delimitó y ahora necesita tu experiencia de vida: abre la liga y elige: ✅ avalarlo, 🔍 revisarlo rasgo por rasgo, ✏️ editarlo o complementarlo, o ✖ negarlo. Tu participación es anónima: no pedimos nombre, correo ni registro, y toma 1 minuto.\n\n👉 ${sp.link}\n\nUn proyecto de neurociencia cognitiva con IA de N3 Labs.\n#Pang3a #Thinktech #Curioxoma #N3Labs`; }
   const x = lang === 'en', nm = sp.nombre || (x ? 'a thinking system' : 'un sistema de pensamiento');
   const tipo = [x ? (ABBR_EN[sp.tipo] || sp.tipo) : sp.tipo, SH_NAME[sp.tipo]?.[x ? 1 : 0]].filter(Boolean).join(' · ');
   return x
