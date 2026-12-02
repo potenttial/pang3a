@@ -111,6 +111,18 @@ footer p{margin:0;color:#9aa3ad;font-size:14px}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:20px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}.toast.on{opacity:1}
 @media(max-width:860px){.hero,.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){#lang{margin-left:auto}nav{order:3;width:100%;margin:0;gap:14px;overflow-x:auto}.row{grid-template-columns:minmax(0,1fr) 44px}.row>button{grid-column:2;grid-row:1}.row>:nth-child(2),.row .full{grid-column:1/-1}dialog{width:100vw}}
+.cpt{margin-top:40px}.cpt h3{font-size:24px;font-weight:300;margin:0 0 6px}
+.cpg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:16px}
+.cpc{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:start}
+.cpc img{width:96px;height:96px;border-radius:14px;object-fit:cover;background:#111}
+.cpc h4{margin:0;font-size:20px;font-weight:300}.cpc .co{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.cpc .ty{font-weight:600;margin:6px 0 2px}.cpc .de{color:var(--mute);font-size:14px;margin:0}
+.cpc .rw{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}
+.cpc .rw b{font-weight:400;color:var(--mute);min-width:84px}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px;border:1px solid var(--line);font-size:13px}
+.chip i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.cpc .am{grid-column:1/-1;font-size:13px;color:#f08a7e;border:1px solid rgba(240,138,126,.35);background:rgba(240,138,126,.07);border-radius:10px;padding:7px 10px}
+@media(max-width:420px){.cpc{grid-template-columns:72px minmax(0,1fr)}.cpc img{width:72px;height:72px}}
 </style>
 </head>
 <body>
@@ -237,11 +249,15 @@ footer p{margin:0;color:#9aa3ad;font-size:14px}
     <div>
       <h3 data-i="labRec">Análisis recientes</h3>
       <div class="ev" id="lList"><p class="meta">…</p></div>
-      <h3 style="margin-top:24px" data-i="labRank">¿Qué SPA entiende mejor otras mentes?</h3>
-      <table id="lRank"></table>
     </div>
   </div>
   <div id="lView"></div>
+  <div class="cpt">
+    <h3 data-i="cpH">¿Qué SPA son más compatibles con qué formas de pensar?</h3>
+    <p class="meta" data-i="cpL">Cada IA tiene su propio Sistema de Pensamiento Artificial. Cruza el tuyo (según el Mapa SPH: Analítico, Intuitivo, Sistémico o Divergente) con el de cada IA: la <b>afín</b> piensa como tú; el <b>contrapeso</b> cubre tu punto ciego.</p>
+    <div class="cpg" id="cpGrid"></div>
+    <p class="meta" style="margin-top:14px"><span data-i="cpN">Hipótesis N3 Labs basada en Thinktech: se valida con los votos del Laboratorio.</span> <a href="#mi-sph" data-i="cpCta">¿No conoces tu SPH? Descúbrelo aquí</a></p>
+  </div>
 </div></section>
 
 <section class="band" id="alimentar"><div class="wrap two">
@@ -367,7 +383,7 @@ const FAM = {SPB:{c:'var(--spb)',es:'Biológico',en:'Biological',tipos:['SPH','S
 const famOf = t => t === 'SPH' || t === 'SPAn' ? 'SPB' : t;
 const CONS = {SPH:['autoobservacion','consentido','figura-publica','arquetipo'],SPAn:['no-aplica'],SPA:['no-aplica'],SP:['no-aplica','consentido','figura-publica','arquetipo','autoobservacion']};
 const SOL = {'sólido':'s','sostenido':'o','hipótesis':'h'};
-const EN = {tag:'Collection of systems of thought',nav1:'Repository',nav2:'Contribute',nav3:'For agents',nav4:'Method',h1:'Understand how others think, without judging.',
+const EN = {tag:'Collection of systems of thought',cpH:'Which SPAs are most compatible with which ways of thinking?',cpL:'Each AI has its own Artificial Thinking System. Cross yours (per Mapa SPH: Analytical, Intuitive, Systemic or Divergent) with each AI\'s: the <b>compatible</b> one thinks like you; the <b>counterweight</b> covers your blind spot.',cpN:'N3 Labs hypothesis based on Thinktech: validated with Lab votes.',cpCta:'Don\'t know your SPH? Find it here',nav1:'Repository',nav2:'Contribute',nav3:'For agents',nav4:'Method',h1:'Understand how others think, without judging.',
  lede:'Pang3a is an open repository of thinking systems —biological (human and animal), artificial and other— built on Thinktech, with Curioxoma as its foundation. Here behavior is a symptom of the system, not an isolated phenomenon, and facts outweigh words.',
  cta1:'Explore systems',cta2:'Contribute a system',repo:'Thinking systems repository',feed:'Contribute to a system',
  feedL:'Every trait must rest on evidence. A verifiable fact (H1) weighs 1.0; a word or statement, 0.25. The form builds the markdown and sends it for review on GitHub.',
@@ -614,7 +630,7 @@ function renderList() {
     return `<button class="lcard" data-id="${esc(a.id)}" aria-current="${LAB.cur === a.id}" style="background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:12px 14px"><span class="f">${esc(a.tipoKey === 'SPH-publica' ? 'SPH · ' + L('figura pública', 'public figure') : a.tipoKey === 'SPH-oficio' ? 'SPH · ' + L('arquetipo', 'archetype') : LT[a.tipoKey]?.tipo || '')}</span> <b>${esc(a.sujeto)}</b><small>${L('Analista', 'Analyst')}: N3 · ${L('acierto', 'accuracy')} ${pctTxt(c.pct)} · ${c.ev} ${L('evaluaciones', 'ratings')}</small></button>`; }).join('')
     : `<p class="meta">${L('Aún no hay análisis. Pide el primero.', 'No analyses yet. Request the first one.')}</p>`;
   const by = {}; LAB.list.forEach(a => { const c = acierto(a); if (c.pct == null) return; (by[a.spa] ||= []).push(c.pct); });
-  $('#lRank').innerHTML = `<thead><tr><th>SPA</th><th class="n">${L('Acierto', 'Accuracy')}</th><th class="n">${L('Análisis evaluados', 'Rated analyses')}</th></tr></thead><tbody>` +
+  if ($('#lRank')) $('#lRank').innerHTML = `<thead><tr><th>SPA</th><th class="n">${L('Acierto', 'Accuracy')}</th><th class="n">${L('Análisis evaluados', 'Rated analyses')}</th></tr></thead><tbody>` +
     IAS.map(m => { const v = by[m.n]; return `<tr><td><span class="sw" style="background:var(--red)"></span> ${esc(m.n)}</td><td class="n">${v ? pctTxt(v.reduce((a, b) => a + b, 0) / v.length) : '—'}</td><td class="n">${v ? v.length : (m.n === 'Claude' ? 0 : L('requiere servidor', 'needs server'))}</td></tr>`; }).join('') + '</tbody>';
 }
 $('#lList').addEventListener('click', e => { const b = e.target.closest('.lcard'); if (b) { LAB.cur = b.dataset.id; renderList(); renderView(true); } });
@@ -783,12 +799,27 @@ $('#eps').addEventListener('click', e => { if (e.target.dataset.c) copy(e.target
 $('#copyP').onclick = () => copy($('#agentPrompt').textContent);
 
 /* Idioma */
+const SPHT = {A:{es:'Analítico',en:'Analytical',c:'#6CC0DB'},I:{es:'Intuitivo',en:'Intuitive',c:'#E56C9C'},S:{es:'Sistémico',en:'Systemic',c:'#B795CF'},D:{es:'Divergente',en:'Divergent',c:'#E6A84A'}};
+const GIFB = 'https://n3.potenttial.com/assets/spa/';
+const COMPAT = [
+ {n:'ChatGPT',co:'OpenAI',g:'chatgpt.gif',t:['Flexible-Divergente','Flexible-Divergent'],d:['Abre ramas y se adapta a ti.','Opens branches and adapts to you.'],af:['D','I'],cp:['A'],am:['Complacencia: decirte lo que quieres oír.','Complacency: telling you what you want to hear.']},
+ {n:'Copilot',co:'Microsoft',g:'copilot.gif',t:['Ejecutivo-Procedimental','Executive-Procedural'],d:['Ejecuta paso a paso dentro de tu trabajo.','Executes step by step inside your work.'],af:['A'],cp:['D'],am:['Encierro en el ecosistema y límites del tenant.','Lock-in to the ecosystem and tenant limits.']},
+ {n:'Gemini',co:'Google',g:'gemini.gif',t:['Asociativo-Integrador','Associative-Integrative'],d:['Une fuentes y formatos en un solo hub.','Joins sources and formats in one hub.'],af:['S'],cp:['I'],am:['Espejo del usuario: poco contrapeso crítico.','User mirror: little critical counterweight.']},
+ {n:'Claude',co:'Anthropic',g:'claude.gif',t:['Reflexivo-Metacognitivo','Reflective-Metacognitive'],d:['Evalúa, monitorea el error y regresa.','Evaluates, monitors error and comes back.'],af:['A','S'],cp:['I'],am:['Exceso de cautela y respuestas largas.','Excess caution and long answers.']},
+ {n:'Grok',co:'xAI',g:'grok.gif',t:['Disruptivo-Explorador','Disruptive-Explorer'],d:['Rompe el consenso en tiempo real.','Breaks consensus in real time.'],af:['D'],cp:['A'],am:['Sesgo de su fuente (X) y tono provocador.','Bias from its source (X) and provocative tone.']},
+ {n:'Meta AI',co:'Meta',g:'meta.gif',t:['Social-Mentalizador','Social-Mentalizer'],d:['Piensa desde tus relaciones.','Thinks from your relationships.'],af:['I'],cp:['S'],am:['Privacidad: mezcla lo personal con lo comercial.','Privacy: mixes the personal with the commercial.']}];
+function renderCompat() {
+  const g = $('#cpGrid'); if (!g) return; const x = lang === 'en' ? 1 : 0;
+  const chips = ks => ks.map(k => `<span class="chip"><i style="background:${SPHT[k].c}"></i>${SPHT[k][x ? 'en' : 'es']}</span>`).join('');
+  g.innerHTML = COMPAT.map(m => `<article class="cpc"><img src="${GIFB + m.g}" alt="SPA ${esc(m.n)} · ${esc(m.t[x])}" loading="lazy" width="96" height="96"><div><h4>${esc(m.n)}</h4><div class="co">${esc(m.co)}</div><div class="ty">${esc(m.t[x])}</div><p class="de">${esc(m.d[x])}</p></div>
+  <div class="rw"><b>${x ? 'Compatible with' : 'Afín a'}</b>${chips(m.af)}</div><div class="rw"><b>${x ? 'Counterweight for' : 'Contrapeso de'}</b>${chips(m.cp)}</div><div class="am">${x ? 'Threat' : 'Amenaza'}: ${esc(m.am[x])}</div></article>`).join('');
+}
 function applyLang() {
   document.documentElement.lang = lang; $('#lang').textContent = lang === 'en' ? 'ES' : 'EN';
   document.querySelectorAll('[data-i]').forEach(e => { const v = tr(e.dataset.i); if (v != null) e.innerHTML = v; });
   $('#q').placeholder = tr('search'); $('#lCode').placeholder = tr('gatePh');
   document.querySelectorAll('[data-wa]').forEach(a => a.href = 'https://wa.me/525529050452?text=' + encodeURIComponent(lang === 'en' ? 'I want Pang3a for my business' : 'Quiero Pang3a para mi negocio'));
-  renderFilters(); renderGrid(); renderAgents(); drawDots(); fillCons(); if (typeof renderList === 'function') { renderList(); renderView(true); } fillOficioPh(); capHint(); buildMine(); build();
+  renderFilters(); renderGrid(); renderAgents(); renderCompat(); drawDots(); fillCons(); if (typeof renderList === 'function') { renderList(); renderView(true); } fillOficioPh(); capHint(); buildMine(); build();
   $('#stats').textContent = data.length ? `${data.length} ${lang === 'en' ? 'systems' : 'sistemas'} · SPB ${data.filter(s => famOf(s.tipo) === 'SPB').length} (SPH ${data.filter(s => s.tipo === 'SPH').length} · SPAn ${data.filter(s => s.tipo === 'SPAn').length}) · SPA ${data.filter(s => s.tipo === 'SPA').length} · SP ${data.filter(s => s.tipo === 'SP').length}` : '';
   if (current) open(current.id);
 }
