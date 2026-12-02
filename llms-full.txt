@@ -1,6 +1,6 @@
-# Pang3a — all thinking systems (2026-12-02T01:34:15.894Z)
+# Pang3a — all thinking systems (2026-12-02T02:02:30.439Z)
 
-<!-- https://potenttial.github.io/pang3a/sistemas/SPB/SPH/sph-arquetipo-decision-pospuesta.md -->
+<!-- https://n3.potenttial.com/pang3a/sistemas/SPB/SPH/sph-arquetipo-decision-pospuesta.md -->
 ---
 id: sph-arquetipo-decision-pospuesta
 tipo: SPH
@@ -93,7 +93,7 @@ Una puerta pesada de metal frío, entreabierta. Color gris acero. Sonido: un rel
 
 ---
 
-<!-- https://potenttial.github.io/pang3a/sistemas/SPB/SPAn/span-apis-mellifera.md -->
+<!-- https://n3.potenttial.com/pang3a/sistemas/SPB/SPAn/span-apis-mellifera.md -->
 ---
 id: span-apis-mellifera
 tipo: SPAn
@@ -182,7 +182,7 @@ Un panal hexagonal color ámbar que vibra en un solo tono grave. Pesa poco por c
 
 ---
 
-<!-- https://potenttial.github.io/pang3a/sistemas/SPA/spa-llm-transformer.md -->
+<!-- https://n3.potenttial.com/pang3a/sistemas/SPA/spa-llm-transformer.md -->
 ---
 id: spa-llm-transformer
 tipo: SPA

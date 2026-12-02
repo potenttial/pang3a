@@ -6,7 +6,7 @@ import { join, relative, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const BASE = (process.env.PANG3A_BASE || 'https://potenttial.github.io/pang3a/').replace(/\/?$/, '/');
+const BASE = (process.env.PANG3A_BASE || 'https://n3.potenttial.com/pang3a/').replace(/\/?$/, '/');
 const PESOS = { H1: 1, H2: 0.6, P: 0.25, I: 0.1 };
 const TIPOS = { SPH: 'Sistema de Pensamiento Humano', SPAn: 'Sistema de Pensamiento Animal', SPA: 'Sistema de Pensamiento Artificial', SP: 'Otros sistemas de pensamiento' };
 const FAMILIA = { SPH: 'SPB', SPAn: 'SPB', SPA: 'SPA', SP: 'SP' };

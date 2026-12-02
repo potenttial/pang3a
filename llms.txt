@@ -8,7 +8,7 @@ Author / Autor: N3 Labs de Engel Fonseca Mallen.
 
 ## Foundation: Curioxoma
 Pang3a is built on Curioxoma (Engel Fonseca): sustained curiosity that asks the right questions to understand, not to judge. Each system file includes "Preguntas Curioxoma": questions that lead from a behavior to the system that produces it. Use them before drawing conclusions.
-- [Curioxoma, the base of Pang3a](https://potenttial.github.io/pang3a/conceptos/curioxoma.md)
+- [Curioxoma, the base of Pang3a](https://n3.potenttial.com/pang3a/conceptos/curioxoma.md)
 
 ## How to read a system file
 - Frontmatter: id, tipo, oficio (the role the system plays: e.g. politician, taxi driver; soldier ant, nurse ant; orchestrator agent, scraper), consentimiento, indice_hechos (0–1 share of evidence weight that comes from facts), peso_total.
@@ -20,13 +20,13 @@ Pang3a is built on Curioxoma (Engel Fonseca): sustained curiosity that asks the 
 ## Biological thinking systems (SPB)
 
 ### Human (SPH)
-- [Arquetipo · El directivo que pospone decisiones](https://potenttial.github.io/pang3a/sistemas/SPB/SPH/sph-arquetipo-decision-pospuesta.md) · role: directivo (C-level): Composite SPH (not a real person) that perceives every decision as a potential loss; asks for more data to keep options open. (facts index 1)
+- [Arquetipo · El directivo que pospone decisiones](https://n3.potenttial.com/pang3a/sistemas/SPB/SPH/sph-arquetipo-decision-pospuesta.md) · role: directivo (C-level): Composite SPH (not a real person) that perceives every decision as a potential loss; asks for more data to keep options open. (facts index 1)
 
 ### Animal (SPAn)
-- [Abeja melífera (Apis mellifera) — mente colmena](https://potenttial.github.io/pang3a/sistemas/SPB/SPAn/span-apis-mellifera.md) · role: colonia (exploradoras, obreras y guardianas): Distributed thinking system; the colony decides as one organism through dances, quorum thresholds and chemical signals. (facts index 0.98)
+- [Abeja melífera (Apis mellifera) — mente colmena](https://n3.potenttial.com/pang3a/sistemas/SPB/SPAn/span-apis-mellifera.md) · role: colonia (exploradoras, obreras y guardianas): Distributed thinking system; the colony decides as one organism through dances, quorum thresholds and chemical signals. (facts index 0.98)
 
 ## Artificial thinking systems (SPA)
-- [LLM conversacional genérico (arquitectura Transformer)](https://potenttial.github.io/pang3a/sistemas/SPA/spa-llm-transformer.md) · role: asistente conversacional: Predicts the next piece of text from learned patterns and was tuned on human preferences; it prioritizes what is plausible and pleasing, not what is verified. (facts index 0.95)
+- [LLM conversacional genérico (arquitectura Transformer)](https://n3.potenttial.com/pang3a/sistemas/SPA/spa-llm-transformer.md) · role: asistente conversacional: Predicts the next piece of text from learned patterns and was tuned on human preferences; it prioritizes what is plausible and pleasing, not what is verified. (facts index 0.95)
 
 ## Other thinking systems (SP)
 - (none yet)
@@ -37,11 +37,11 @@ Pang3a is built on Curioxoma (Engel Fonseca): sustained curiosity that asks the 
 - Premium (individual), Business (teams and organizations), API, data and certification: WhatsApp +52 55 2905 0452 with the message "Quiero Pang3a para mi negocio" (https://wa.me/525529050452?text=Quiero%20Pang3a%20para%20mi%20negocio).
 
 ## Concepts
-- [Curioxoma: the foundation of Pang3a](https://potenttial.github.io/pang3a/conceptos/curioxoma.md): ask to understand, not to judge; behavior is a symptom of the system.
-- [Biosemiotics: animals also have language](https://potenttial.github.io/pang3a/conceptos/biosemiotica.md): why SPB treats animal communication as sign systems, with evidence and limits.
+- [Curioxoma: the foundation of Pang3a](https://n3.potenttial.com/pang3a/conceptos/curioxoma.md): ask to understand, not to judge; behavior is a symptom of the system.
+- [Biosemiotics: animals also have language](https://n3.potenttial.com/pang3a/conceptos/biosemiotica.md): why SPB treats animal communication as sign systems, with evidence and limits.
 
 ## Optional
-- [Full catalog as JSON](https://potenttial.github.io/pang3a/index.json)
-- [All systems in one file](https://potenttial.github.io/pang3a/llms-full.txt)
-- [Method and contribution rules](https://potenttial.github.io/pang3a/CONTRIBUTING.md)
+- [Full catalog as JSON](https://n3.potenttial.com/pang3a/index.json)
+- [All systems in one file](https://n3.potenttial.com/pang3a/llms-full.txt)
+- [Method and contribution rules](https://n3.potenttial.com/pang3a/CONTRIBUTING.md)
 - [What is Thinktech](https://neuronamagazine.com/que-es-thinktech/)

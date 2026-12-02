@@ -15,8 +15,8 @@
     ]
   },
   "description_en": "Open repository of thinking systems based on Thinktech: SPB (biological: SPH human, SPAn animal), SPA (artificial) and SP (other).",
-  "base": "https://potenttial.github.io/pang3a/",
-  "generado": "2026-12-02T01:34:15.894Z",
+  "base": "https://n3.potenttial.com/pang3a/",
+  "generado": "2026-12-02T02:02:30.439Z",
   "pesos": {
     "H1": 1,
     "H2": 0.6,
@@ -110,7 +110,7 @@
         "span-apis-mellifera"
       ],
       "md": "sistemas/SPB/SPH/sph-arquetipo-decision-pospuesta.md",
-      "url_md": "https://potenttial.github.io/pang3a/sistemas/SPB/SPH/sph-arquetipo-decision-pospuesta.md"
+      "url_md": "https://n3.potenttial.com/pang3a/sistemas/SPB/SPH/sph-arquetipo-decision-pospuesta.md"
     },
     {
       "id": "span-apis-mellifera",
@@ -195,7 +195,7 @@
         "sph-arquetipo-decision-pospuesta"
       ],
       "md": "sistemas/SPB/SPAn/span-apis-mellifera.md",
-      "url_md": "https://potenttial.github.io/pang3a/sistemas/SPB/SPAn/span-apis-mellifera.md"
+      "url_md": "https://n3.potenttial.com/pang3a/sistemas/SPB/SPAn/span-apis-mellifera.md"
     },
     {
       "id": "spa-llm-transformer",
@@ -297,7 +297,7 @@
         "sph-arquetipo-decision-pospuesta"
       ],
       "md": "sistemas/SPA/spa-llm-transformer.md",
-      "url_md": "https://potenttial.github.io/pang3a/sistemas/SPA/spa-llm-transformer.md"
+      "url_md": "https://n3.potenttial.com/pang3a/sistemas/SPA/spa-llm-transformer.md"
     }
   ]
 }
