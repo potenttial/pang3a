@@ -1,36 +1,15 @@
 {
  "colorGroups": [
-  {
-   "query": "path:sistemas/SPB/SPH",
-   "color": {
-    "a": 1,
-    "rgb": 15024175
-   }
-  },
-  {
-   "query": "path:sistemas/SPB/SPAn",
-   "color": {
-    "a": 1,
-    "rgb": 4171370
-   }
-  },
-  {
-   "query": "path:sistemas/SPA",
-   "color": {
-    "a": 1,
-    "rgb": 5928176
-   }
-  },
-  {
-   "query": "path:sistemas/SP/",
-   "color": {
-    "a": 1,
-    "rgb": 10129348
-   }
-  }
+  {"query": "path:sistemas/SPB/SPH OR path:laboratorio/SPH", "color": {"a": 1, "rgb": 15024175}},
+  {"query": "path:sistemas/SPB/SPAn OR path:laboratorio/SPAn", "color": {"a": 1, "rgb": 4171370}},
+  {"query": "path:sistemas/SPA OR path:laboratorio/SPA", "color": {"a": 1, "rgb": 5928176}},
+  {"query": "path:laboratorio/SPF", "color": {"a": 1, "rgb": 14263585}},
+  {"query": "path:sistemas/SP/ OR path:laboratorio/SP/", "color": {"a": 1, "rgb": 10129348}},
+  {"query": "path:_pang3a", "color": {"a": 1, "rgb": 16777215}}
  ],
- "search": "path:sistemas",
+ "search": "-path:scripts -path:geo -path:assets -path:_plantillas",
  "showTags": false,
  "showAttachments": false,
- "hideUnresolved": true
+ "hideUnresolved": false,
+ "showOrphans": true
 }
