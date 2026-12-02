@@ -1,0 +1,28 @@
+name: Aviso por WhatsApp de nuevas propuestas
+on:
+  issues:
+    types: [opened]
+permissions:
+  contents: read
+jobs:
+  avisar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Enviar WhatsApp (CallMeBot)
+        env:
+          KEY: ${{ secrets.CALLMEBOT_KEY }}
+          PHONE: ${{ secrets.WA_PHONE }}
+          TITLE: ${{ github.event.issue.title }}
+          URL: ${{ github.event.issue.html_url }}
+          AUTHOR: ${{ github.event.issue.user.login }}
+          LABELS: ${{ join(github.event.issue.labels.*.name, ', ') }}
+        run: |
+          if [ -z "$KEY" ] || [ -z "$PHONE" ]; then echo "Falta CALLMEBOT_KEY o WA_PHONE"; exit 0; fi
+          MSG="🧠 Pang3a · nueva propuesta
+          ${TITLE}
+          Tipo: ${LABELS:-sin etiqueta} · de @${AUTHOR}
+          Revisar: ${URL}"
+          curl -sS -G "https://api.callmebot.com/whatsapp.php" \
+            --data-urlencode "phone=${PHONE}" \
+            --data-urlencode "text=${MSG}" \
+            --data-urlencode "apikey=${KEY}" -o /dev/null -w "CallMeBot HTTP %{http_code}\n"
