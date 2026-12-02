@@ -264,6 +264,8 @@ input[type=range][data-irange]::-moz-range-thumb{width:22px;height:22px;border-r
 .demo{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.demo legend{padding:0 6px;color:var(--mute)}.demo .meta,.demo .dm-o{grid-column:1/-1;margin:0}
 #lList{max-height:min(560px,70vh);overflow-y:auto;overscroll-behavior:contain;padding-right:4px;scrollbar-width:thin}.ll-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .gh{display:block;font-style:normal;font-size:12px;margin-top:4px}.gh.ok{color:#3fa66a}.gh.no{color:var(--red)}#lResp{margin:0 0 8px}
+.ir-ai{display:block;color:var(--mute);font-size:12px;margin:2px 0 4px}
+.pdf-dlg{max-width:460px;border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--ink);padding:22px}.pdf-dlg::backdrop{background:rgba(0,0,0,.55)}
 .av-dsc{font-size:13px;color:var(--mute);border-left:3px solid var(--red);padding-left:10px;margin:10px 0}
 .cp-inv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;text-decoration:none;color:var(--ink);border:1px solid var(--red);border-left:4px solid var(--red);background:linear-gradient(90deg,rgba(229,64,47,.12),transparent 70%);border-radius:16px;padding:16px 20px;margin-bottom:22px}
 .cp-inv b{font-weight:400;font-size:18px}.cp-inv span{grid-column:1;color:var(--mute);font-size:14px}.cp-inv i{grid-column:2;grid-row:1/3;font-style:normal;font-size:26px;color:var(--red)}
@@ -849,7 +851,7 @@ function renderList() {
 }
 $('#lFind').addEventListener('input', () => renderList());
 $('#lResp').addEventListener('click', e => { if (e.target.id === 'lRespOnly') { LAB.resp.only = !LAB.resp.only; respUI(); renderList(); } if (e.target.id === 'lRespRe') respLoad(); });
-async function respLoad() { if (!(LAB.access === 'master' && LAB.mode === 'api')) { LAB.resp = null; $('#lResp').hidden = true; return; } const {s, j} = await api('/respaldo'); if (s !== 200) return;
+async function respLoad() { if (!(LAB.access === 'master' && LAB.mode === 'api')) { LAB.resp = null; $('#lResp').hidden = true; return; } const {s, j} = await api('/respaldo'); if (s !== 200 || !Array.isArray(j.items)) return;
   LAB.resp = {map: Object.fromEntries(j.items.map(x => [x.id, x.github])), items: j.items, err: j.error, at: j.revisado, only: LAB.resp?.only || false}; respUI(); renderList(); }
 function respUI() { const R = LAB.resp, el = $('#lResp'); if (!R) { el.hidden = true; return; } el.hidden = false; const ok = R.items.filter(x => x.github === true).length, no = R.items.filter(x => x.github === false).length;
   el.innerHTML = R.err ? `⚠ ${L('No se pudo revisar GitHub ahora', 'Could not check GitHub now')} (${esc(R.err)}). <button type="button" class="lnk" id="lRespRe">${L('Reintentar', 'Retry')}</button>` : `<b>${L('Respaldo en GitHub', 'GitHub backup')}:</b> ${ok} ${L('de', 'of')} ${R.items.length}${no ? ` · <span class="gh no">⚠ ${no} ${L('sin respaldo', 'not backed up')}</span>` : ' ✓'} · ${L('se respaldan solos cada hora', 'backed up automatically every hour')} · <button type="button" class="lnk" id="lRespOnly">${R.only ? L('Ver todos', 'Show all') : L('Ver solo sin respaldo', 'Show only not backed up')}</button> · <button type="button" class="lnk" id="lRespRe">${L('Revisar de nuevo', 'Check again')}</button>`; }
@@ -897,14 +899,22 @@ function ingItems(v) {
   return p.map(x => x.trim().replace(/[.;,]$/, '')).filter(x => x.length > 2).map(x => x[0].toUpperCase() + x.slice(1));
 }
 const irOk = name => `<div class="ir-okw"><button type="button" class="pri ir-ok" data-irok>✓ ${L('Confirmar evaluación de', 'Confirm rating of')} ${esc(String(name).toLowerCase())}</button><span class="meta">${L('Mueve las barras que quieras y confirma todo el bloque.', 'Move the sliders you want and confirm the whole block.')}</span></div>`;
+function iaN(a, k) { const nv = a.niveles || {}, [b, i] = k.split(':');
+  if (i != null) return (b === 'marca' ? nv.marcas : nv[b])?.[+i] || null;
+  if (['estres', 'manejo', 'metacog'].includes(k)) return a.perfil?.[k]?.n || null;
+  return nv.perfil?.[k] || null; }
+function nivReq(a) { if (!(LAB.access && LAB.mode === 'api') || a.niveles || a._nivReq) return; a._nivReq = 1;
+  api('/niveles', {method: 'POST', body: JSON.stringify({id: a.id})}).then(() => { let n = 0; const tick = async () => { n++; const {s, j} = await api('/estado'); const x = s === 200 && (j.analisis || []).find(y => y.id === a.id);
+    if (x && x.niveles) { a.niveles = x.niveles; if (LAB.cur === a.id && !document.querySelector('#lView [data-irange][data-t="1"]')) renderView(true); return; } if (n < 6) setTimeout(tick, 10000); }; setTimeout(tick, 12000); }); }
 function ingRate(a, k, q, mini) {
+  const ai = iaN(a, k);
   const all = LAB.ing?.[a.id] || {}, my = all[LAB.uid]?.[k], vs = Object.entries(all).map(([u, v]) => [u, v[k]]).filter(x => x[1]);
   const avg = vs.length ? vs.reduce((s, x) => s + x[1].n, 0) / vs.length : null, rz = vs.filter(x => x[0] !== LAB.uid && x[1].razon).slice(-2);
-  if (mini) return `<div class="ir ir-mini" data-ik="${k}"><div class="ir-sl"><span>1</span><input type="range" min="1" max="10" step="1" value="${my?.n || 5}" data-irange aria-label="${L('¿Qué tan real es? 1 a 10', 'How real is it? 1 to 10')}"><span>10</span><output class="ir-v${my ? '' : ' ir-v0'}">${my?.n || 5}</output></div>
+  if (mini) return `<div class="ir ir-mini" data-ik="${k}"><div class="ir-sl"><span>1</span><input type="range" min="1" max="10" step="1" value="${my?.n || ai || 5}"${!my && ai ? ' data-t="ai"' : ''} data-irange aria-label="${L('¿Qué tan real es? 1 a 10', 'How real is it? 1 to 10')}"><span>10</span><output class="ir-v${my || ai ? '' : ' ir-v0'}">${my?.n || ai || 5}</output></div>${ai ? `<small class="ir-ai" title="${L('Nivel propuesto por la IA; muévelo si no estás de acuerdo', 'Level proposed by the AI; move it if you disagree')}">🤖 IA ${ai}/10</small>` : ''}
     <div class="ir-w ir-wm"><input data-ir value="${esc(my?.razon || '')}" placeholder="${L('¿Por qué? (opcional)', 'Why? (optional)')}"></div>
     <p class="meta ir-a">${avg == null ? L('¿Qué tan real es? Desliza y evalúa', 'How real is it? Slide and rate') : `${L('Promedio', 'Average')} <b>${avg.toFixed(1)}/10</b> · ${vs.length}`}</p>${rz.slice(-1).map(x => `<p class="ir-r"><b>${x[1].n}/10</b> ${esc(x[1].razon)}</p>`).join('')}</div>`;
   return `<div class="ir" data-ik="${k}"><p class="ir-q">${q || L('¿Qué tan real es? Evalúa del 1 al 10', 'How real is it? Rate 1 to 10')}</p>
-    <div class="ir-sl"><span>1</span><input type="range" min="1" max="10" step="1" value="${my?.n || 5}" data-irange aria-label="${L('Evaluación del 1 al 10', 'Rating from 1 to 10')}"><span>10</span><output class="ir-v${my ? '' : ' ir-v0'}">${my?.n || 5}</output></div>
+    <div class="ir-sl"><span>1</span><input type="range" min="1" max="10" step="1" value="${my?.n || ai || 5}"${!my && ai ? ' data-t="ai"' : ''} data-irange aria-label="${L('Evaluación del 1 al 10', 'Rating from 1 to 10')}"><span>10</span><output class="ir-v${my || ai ? '' : ' ir-v0'}">${my?.n || ai || 5}</output></div>${ai ? `<small class="ir-ai">🤖 ${L('Nivel propuesto por la IA', 'Level proposed by the AI')}: ${ai}/10 · ${L('corrígelo si no coincide', 'correct it if it does not match')}</small>` : ''}
     <div class="ir-w"><textarea data-ir rows="2" placeholder="${L('¿Por qué? Escribe tu razón', 'Why? Write your reason')}">${esc(my?.razon || '')}</textarea></div>
     <p class="meta ir-a">${avg == null ? L('Aún sin evaluaciones', 'No ratings yet') : `${L('Promedio', 'Average')} <b>${avg.toFixed(1)}/10</b> · ${vs.length} ${L(vs.length === 1 ? 'evaluación' : 'evaluaciones', vs.length === 1 ? 'rating' : 'ratings')}`}</p>
     ${rz.map(x => `<p class="ir-r"><b>${x[1].n}/10</b> ${esc(x[1].razon)}</p>`).join('')}</div>`;
@@ -991,7 +1001,7 @@ const ab = c => lang === 'en' ? (ABBR_EN[c] || c) : c;
 const FX = a => (a.fichas && a.fichas[lang]) || a.ficha;
 function renderView(full) {
   const a = LAB.list.find(x => x.id === LAB.cur); if (!a) { $('#lView').innerHTML = ''; return; }
-  const f = FX(a), c = acierto(a), my = LAB.mine[a.id] || {};
+  const f = FX(a), c = acierto(a), my = LAB.mine[a.id] || {}; nivReq(a);
   if (LAB.mode === 'api' && LAB.key && !(a.fichas && a.fichas[lang]) && !a._tr) { a._tr = 1;
     api('/traducir', {method: 'POST', body: JSON.stringify({id: a.id})}).then(({s, j}) => { if (s === 200 && j.analisis) { Object.assign(a, j.analisis); if (LAB.cur === a.id) renderView(true); } }); }
   if (!full && $('#lView [data-a]')?.dataset.a === a.id) {
@@ -1048,7 +1058,7 @@ function renderView(full) {
       ${(f.preguntas || []).length ? `<section class="av-s"><h4>${L('Preguntas Curioxoma', 'Curioxoma Questions')}</h4><div class="av-q">${f.preguntas.map(x => `<p>${esc(x)}</p>`).join('')}</div></section>` : ''}
       <section class="av-s"><h4>${L('Cómo interactuar sin juzgar', 'How to interact without judging')}</h4><ul class="av-ok">${(f.interactuar || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></section>
     </div>
-    <div class="tools"><button type="button" class="pri" id="lCopy">${L('Copiar markdown para Pang3a', 'Copy markdown for Pang3a')}</button><a class="btn" id="lGh" href="#" target="_blank" rel="noopener">${L('Proponer en GitHub', 'Propose on GitHub')}</a><button type="button" class="btn shb" id="lShare">${L('Compartir en redes', 'Share on social')}</button><button type="button" class="btn pri" id="lInv">${L('Invitar a validar: ¿así es este sistema?', 'Invite others to validate: is this the system?')}</button></div></div>`;
+    <div class="tools"><button type="button" class="pri" id="lCopy">${L('Copiar markdown para Pang3a', 'Copy markdown for Pang3a')}</button><a class="btn" id="lGh" href="#" target="_blank" rel="noopener">${L('Proponer en GitHub', 'Propose on GitHub')}</a><button type="button" class="btn shb" id="lShare">${L('Compartir en redes', 'Share on social')}</button><button type="button" class="btn" id="lPdf">📄 ${LAB.access === 'master' ? L('Descargar PDF resumen', 'Download PDF summary') : L('PDF resumen', 'PDF summary')}</button><a class="btn" href="${esc(labMdUrl(a))}" target="_blank" rel="noopener">⬇ Markdown</a><button type="button" class="btn pri" id="lInv">${L('Invitar a validar: ¿así es este sistema?', 'Invite others to validate: is this the system?')}</button></div></div>`;
   window.scrollTo({top: _y, behavior: 'instant'}); requestAnimationFrame(() => { window.scrollTo({top: _y, behavior: 'instant'}); _lv.style.minHeight = ''; });
   renderView(false); $('#lGh').href = ghLink(labMd(a), 'Análisis: ' + a.sujeto, 'laboratorio');
 }
@@ -1206,6 +1216,50 @@ $('#lRadar').addEventListener('click', async e => {
   const g = e.target.closest('[data-rdgo]'); if (g && RD.data?.rec) { const x = RD.data.rec.recs[+g.dataset.rdgo]; $('#lTipo').value = x.tipo; labTipo(); $('#lSujeto').value = x.sujeto; $('#labForm').scrollIntoView({behavior: 'smooth'}); setTimeout(() => $('#lSujeto').focus({preventScroll: true}), 500); toast(L('Listo: revisa y da clic en «Analizar con N3»', 'Ready: review and click «Analyze with N3»')); }
 });
 
+
+/* ===== PDF resumen (solo dueño) y markdown público ===== */
+const labMdUrl = a => { const es = a.fichas?.es || a.ficha || {}, dir = {SPAn: 'SPAn', 'SPH-oficio': 'SPH', 'SPH-publica': 'SPH', SPA: 'SPA', SP: 'SP', SPF: 'SPF'}[a.tipoKey] || 'SP';
+  return `${SH_URL}laboratorio/${dir}/${slug(es.nombre || a.sujeto) || 'sistema'}-${String(a.id).slice(0, 6)}.md`; };
+function pdfAsk(a) { const f = FX(a), nm = f.nombre || a.sujeto, wa = 'https://wa.me/525529050452?text=' + encodeURIComponent(L(`Quiero el PDF resumen del sistema de pensamiento «${nm}» de Pang3a`, `I want the PDF summary of the thinking system «${nm}» from Pang3a`));
+  const d = document.createElement('dialog'); d.className = 'pdf-dlg';
+  d.innerHTML = `<h3>📄 ${L('PDF resumen', 'PDF summary')}</h3><p>${L('El PDF resumen con diseño se entrega bajo solicitud. Escríbenos y te lo enviamos.', 'The designed PDF summary is delivered on request. Message us and we will send it.')}</p>
+    <p class="meta">${L('Toda la información de este sistema ya es pública en su markdown: puedes leerlo, descargarlo o dárselo a tu IA.', 'All the information of this system is already public in its markdown: you can read it, download it or give it to your AI.')}</p>
+    <div class="tools"><a class="btn wa pri" href="${esc(wa)}" target="_blank" rel="noopener">WhatsApp</a><a class="btn" href="${esc(labMdUrl(a))}" target="_blank" rel="noopener">⬇ ${L('Ver markdown público', 'View public markdown')}</a><button type="button" class="btn" data-close>${L('Cerrar', 'Close')}</button></div>`;
+  d.addEventListener('click', e => { if (e.target.closest('[data-close]') || e.target === d) d.close(); }); d.addEventListener('close', () => d.remove()); document.body.appendChild(d); d.showModal(); }
+function pdfOpen(a) {
+  const f = FX(a), c = acierto(a), x = lang === 'en', ing = f.ingredientes || {}, A = v => Array.isArray(v) ? v : v ? String(v).split(/\n+|\s*;\s*/).filter(Boolean) : [];
+  const avg = k => { const vs = Object.values(LAB.ing?.[a.id] || {}).map(v => v[k]).filter(Boolean); return vs.length ? (vs.reduce((t, v) => t + v.n, 0) / vs.length).toFixed(1) : null; };
+  const lv = k => { const ia = iaN(a, k), cm = avg(k); return [ia ? `IA ${ia}/10` : '', cm ? `${L('Comunidad', 'Community')} ${cm}/10` : ''].filter(Boolean).join(' · '); };
+  const tk = LT[a.tipoKey]?.tipo || 'SP', chips = [`${ab(tk)} · ${SH_NAME[tk]?.[x ? 1 : 0] || ''}`, f.oficio || a.oficio ? L('Oficio', 'Role') + ': ' + (f.oficio || a.oficio) : '', a.empresa ? '🏢 ' + a.empresa : '', ...lugsOf(a).map(l => '📍 ' + lugTxt(l))].filter(Boolean);
+  const demo = document.createElement('div'); demo.innerHTML = demoChips(a); const dm = [...demo.querySelectorAll('.av-c')].map(e => e.textContent);
+  const IN = [['miedos', 'Miedos', 'Fears'], ['sesgos', 'Sesgos', 'Biases'], ['paradigmas', 'Paradigmas', 'Paradigms'], ['tabues', 'Tabúes', 'Taboos']];
+  const pf = a.perfil?.estado === 'listo' ? a.perfil : null, B = o => o ? (x ? o.en || o.es : o.es || o.en) || '' : '';
+  const h = `<!DOCTYPE html><html lang="${lang}"><head><meta charset="utf-8"><title>Pang3a · ${esc(f.nombre || a.sujeto)}</title><style>
+@page{size:letter;margin:16mm 15mm}*{box-sizing:border-box}body{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:300;color:#14181f;font-size:11pt;line-height:1.45;margin:0}
+h1{font-weight:300;font-size:26pt;margin:6px 0 4px}h2{font-weight:400;font-size:13pt;margin:18px 0 6px;color:#e5402f;border-bottom:1px solid #e3e6ea;padding-bottom:4px;break-after:avoid}
+.lg{font-size:18pt;letter-spacing:2px;font-weight:400}.lg span:nth-child(odd){color:#e5402f}.ch{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.ch span{border:1px solid #d5d9de;border-radius:20px;padding:2px 9px;font-size:9pt}
+.ds{border-left:3px solid #e5402f;padding:6px 10px;background:#fbf1f0;font-size:9.5pt;margin:10px 0}.g{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px}.it{break-inside:avoid}.it b{font-weight:400}.lv{color:#6b7480;font-size:8.5pt}
+table{width:100%;border-collapse:collapse;font-size:10pt}td,th{border-bottom:1px solid #e3e6ea;padding:5px 4px;text-align:left;vertical-align:top}th{font-weight:400;color:#6b7480}
+.ft{margin-top:22px;border-top:1px solid #e3e6ea;padding-top:8px;font-size:8.5pt;color:#6b7480;display:flex;justify-content:space-between;gap:10px}.ft img{height:22px}ul{margin:4px 0;padding-left:18px}
+</style></head><body>
+<div class="lg">${'PANG3A'.split('').map(ch => `<span>${ch}</span>`).join('')}</div><p class="lv">${L('Pensar es tecnología, y la tecnología necesita entender más la vida para funcionar mejor.', 'Thinking is technology, and technology needs to understand life better to work better.')}</p>
+<h1>${esc(f.nombre || a.sujeto)}</h1><div class="ch">${[...chips, ...dm].map(t => `<span>${esc(t)}</span>`).join('')}</div>
+<p>${esc(x ? f.summary_en || f.resumen : f.resumen)}</p>
+<p class="lv">${L('Acierto de la comunidad', 'Community accuracy')}: <b>${pctTxt(c.pct)}</b> · ${c.ev} ${L('evaluaciones', 'ratings')} · ${L('Analista', 'Analyst')}: N3 (${esc(a.spa || 'Claude')}) · ${esc((a.creado || '').slice(0, 10))}</p>
+<div class="ds">${L('Hipótesis colaborativa, no 100% acertada: no justifica generalizar ni construir puntos ciegos hacia ninguna persona o grupo. No es una herramienta para inhibir la curiosidad.', 'Collaborative hypothesis, not 100% accurate: it does not justify generalizing or building blind spots toward any person or group. It is not a tool to inhibit curiosity.')}${a.tipoKey === 'SPF' ? ' ' + L('Sistema ficticio: ejercicio de creatividad sin fundamento científico.', 'Fictional system: a creativity exercise with no scientific basis.') : ''}</div>
+<h2>${L('Ingredientes del pensamiento', 'Ingredients of thought')}</h2><div class="g">${IN.map(([k, es, en]) => { const l = A(ing[k]); return l.length ? `<div class="it"><b>${L(es, en)}</b><ul>${l.map((t, j) => `<li>${esc(typeof t === 'string' ? t : t.texto || JSON.stringify(t))}${lv(k + ':' + j) ? ` <span class="lv">(${lv(k + ':' + j)})</span>` : ''}</li>`).join('')}</ul></div>` : ''; }).join('')}</div>
+<h2>${L('Rasgos del sistema', 'System traits')}</h2><table><tr><th>#</th><th>${L('Capa', 'Layer')}</th><th>${L('Rasgo', 'Trait')}</th><th>${L('Acierto', 'Accuracy')}</th></tr>${(f.rasgos || []).map((r, i) => `<tr><td>${i + 1}</td><td>${esc(L(...(CAP[r.capa] || CAP.patron).slice(0, 2)))}</td><td>${esc(r.rasgo)}</td><td>${pctTxt(score(a.id, i).pct)}</td></tr>`).join('')}</table>
+${A(f.conductas).length ? `<h2>${L('Conductas como síntoma', 'Behaviors as symptoms')}</h2><ul>${A(f.conductas).map(k => `<li><b>${esc(k.conducta)}</b> → ${esc(k.sintoma_de)}</li>`).join('')}</ul>` : ''}
+${pf ? `<h2>${L('Perfil del sistema', 'System profile')}</h2><div class="g">${[['estres', 'Estrés', 'Stress'], ['manejo', 'Manejo del estrés', 'Stress management'], ['metacog', 'Metacognición', 'Metacognition']].map(([k, es, en]) => pf[k]?.n ? `<div class="it"><b>${L(es, en)}: ${pf[k].n}/10</b>${avg(k) ? ` <span class="lv">(${L('Comunidad', 'Community')} ${avg(k)}/10)</span>` : ''}<br><span class="lv">${esc(B(pf[k].razon))}</span></div>` : '').join('')}
+${[['psico', 'Perfil psicológico funcional', 'Functional psychological profile'], ['socio', 'Influencia socioeconómica', 'Socioeconomic influence'], ['cultura', 'Asociación cultural', 'Cultural association']].map(([k, es, en]) => B(pf[k]) ? `<div class="it"><b>${L(es, en)}</b><br>${esc(B(pf[k]))}</div>` : '').join('')}${pf.jung?.arquetipo ? `<div class="it"><b>${L('Arquetipo de Jung', 'Jung archetype')}: ${esc(B(pf.jung.arquetipo))}</b><br><span class="lv">${esc(B(pf.jung.razon))}</span></div>` : ''}</div>` : ''}
+${A(f.marcas).length ? `<h2>${L(a.tipoKey === 'SPAn' ? 'Marcas afines' : 'Marcas de interés', a.tipoKey === 'SPAn' ? 'Related brands' : 'Brands of interest')}</h2><ul>${A(f.marcas).map((m, i) => `<li><b>${esc(m.marca || m.nombre || m)}</b>${m.razon ? ': ' + esc(m.razon) : ''}${lv('marca:' + i) ? ` <span class="lv">(${lv('marca:' + i)})</span>` : ''}</li>`).join('')}</ul>` : ''}
+${A(f.preguntas).length ? `<h2>${L('Preguntas Curioxoma', 'Curioxoma questions')}</h2><ul>${A(f.preguntas).map(q => `<li>${esc(q)}</li>`).join('')}</ul>` : ''}
+${A(f.interactuar).length ? `<h2>${L('Cómo interactuar', 'How to interact')}</h2><ul>${A(f.interactuar).map(q => `<li>${esc(q)}</li>`).join('')}</ul>` : ''}
+${a.verif?.estado === 'listo' && a.verif.fuentes?.length ? `<h2>${L('Fuentes verificadas', 'Verified sources')}</h2><ol>${a.verif.fuentes.map(s => `<li>${esc(s.titulo)} · <span class="lv">${esc(s.url)}</span></li>`).join('')}</ol>` : ''}
+<div class="ft"><span>${L('Pang3a · Un proyecto de neurociencia cognitiva con IA de N3 Labs · Thinktech', 'Pang3a · A cognitive neuroscience project with AI by N3 Labs · Thinktech')}<br>${esc(labMdUrl(a))}</span><img src="${esc(document.querySelector('footer .n3 img')?.src || '')}" alt="N3 Labs" style="filter:invert(1)"></div>
+<script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`;
+  const w = window.open('', '_blank'); if (!w) { toast(L('Permite ventanas emergentes para descargar el PDF', 'Allow pop-ups to download the PDF')); return; } w.document.open(); w.document.write(h); w.document.close(); }
+
 async function saveVote(aid, i, m) {
   if (LAB.mode !== 'api') return saveMine();
   const {s} = await api('/votar', {method: 'POST', body: JSON.stringify({voter: LAB.uid, analisisId: aid, idx: i, r: m.r, h: m.h || '', u: m.u || '', e: m.e || '', x: !!m.x, w: m.w || ''})});
@@ -1250,6 +1304,7 @@ $('#lView').addEventListener('click', e => { const a = LAB.list.find(x => x.id =
   if (e.target.id === 'mkSug') { $('#nCampo').value = 'marcas_agradan'; $('#nCapa').hidden = true; $('#nTxt').focus(); $('#nTxt').scrollIntoView({behavior: 'smooth', block: 'center'}); }
   if (e.target.id === 'mkSave') { const marcas = [...document.querySelectorAll('#mkEd .mk-r')].map(r => ({marca: r.querySelector('[data-mk=marca]').value.trim(), razon: r.querySelector('[data-mk=razon]').value.trim()})).filter(x => x.marca);
     api('/editar', {method: 'POST', body: JSON.stringify({id: a.id, lang, marcas})}).then(({s, j}) => { if (s !== 200) { toast(L('No se pudo guardar', 'Could not save')); return; } Object.assign(a, j.analisis); LAB.mkEdit = null; renderView(true); toast(L('Marcas guardadas', 'Brands saved')); }); }
+  if (e.target.closest('#lPdf')) { if (LAB.access === 'master' && LAB.mode === 'api') pdfOpen(a); else pdfAsk(a); return; }
   if (e.target.id === 'avDelBtn') { const bt = e.target;
     if (!(DELP.id === a.id && Date.now() - DELP.t < 15000)) { DELP.id = a.id; DELP.t = Date.now(); bt.textContent = '⚠ ' + L('Clic otra vez para confirmar: borrar «', 'Click again to confirm: delete «') + (FX(a)?.nombre || a.sujeto) + L('» y sus votos', '» and its votes'); bt.classList.add('on'); return; }
     DELP.id = null;
