@@ -192,6 +192,7 @@ footer p{margin:0;color:#9aa3ad;font-size:14px}
 .mk-ed{display:grid;gap:10px}.mk-r{display:grid;grid-template-columns:200px minmax(0,1fr) auto;gap:8px;align-items:start;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:10px}
 .mk-r input,.mk-r textarea{font:inherit;font-size:15px;border-radius:10px;padding:8px;background:var(--bg);color:var(--ink);border:1px solid var(--line)}.mk-r button{min-height:38px;padding:0 12px;font-size:18px}
 @media(max-width:700px){.mk-r{grid-template-columns:minmax(0,1fr) auto}.mk-r textarea{grid-column:1/-1;grid-row:2}}
+.shtip{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:rgba(37,211,102,.12);border:1px solid rgba(37,211,102,.5);font-size:14px;line-height:1.45}
 </style>
 </head>
 <body>
@@ -454,9 +455,10 @@ footer p{margin:0;color:#9aa3ad;font-size:14px}
     <div class="shg"><div><img id="shImg" alt="GIF Pang3a con tesseract" hidden><p class="meta" id="shSt"></p></div>
     <div><div class="shn">
       <button type="button" class="pri" data-sh="native" data-i="shNat">Compartir…</button>
-      <button type="button" data-sh="whatsapp">WhatsApp</button><button type="button" data-sh="linkedin">LinkedIn</button><button type="button" data-sh="instagram">Instagram</button>
+      <button type="button" class="wa" data-sh="whatsapp">WhatsApp + GIF</button><button type="button" data-sh="linkedin">LinkedIn</button><button type="button" data-sh="instagram">Instagram</button>
       <button type="button" data-sh="tiktok">TikTok</button><button type="button" data-sh="reddit">Reddit</button>
       <button type="button" data-sh="gif" data-i="shGif">Descargar GIF</button><button type="button" data-sh="md" data-i="shMd">Copiar markdown</button></div>
+      <p class="shtip" id="shTip" hidden></p>
       <label class="meta" for="shCap" data-i="shCapL">Texto para tu publicación (puedes editarlo)</label>
       <textarea id="shCap" rows="9"></textarea><button type="button" data-sh="cap" data-i="shCopyT">Copiar texto</button>
       <p class="meta" data-i="shNote">Instagram y TikTok no permiten publicar desde la web: en el celular usa «Compartir…»; en computadora descargamos el GIF y copiamos el texto para que lo subas desde la app.</p></div></div>
@@ -1190,7 +1192,7 @@ async function openShare(md, extra) {
   SH.sp = {id: fm.id, tipo: fm.tipo, nombre: (x && fm.nombre_en) || fm.nombre, oficio: fm.oficio, md, ...(extra || {})};
   if (!SH.sp.tipo) { toast(x ? 'Fill in the system first' : 'Primero llena el sistema'); return; }
   const d = $('#shDlg'); $('#shImg').hidden = true; $('#shSt').textContent = x ? 'Creating your GIF…' : 'Creando tu GIF…';
-  $('#shCap').value = shCaption(SH.sp); $('#shPriv').hidden = !SH.sp.personal; $('#shDlg h3').textContent = SH.sp.invite ? L('Invita a validar este sistema', 'Invite others to validate this system') : L('Comparte tu sistema de pensamiento', 'Share your thinking system'); d.querySelectorAll('[data-sh]').forEach(b => b.disabled = true);
+  $('#shCap').value = shCaption(SH.sp); $('#shPriv').hidden = !SH.sp.personal; $('#shTip').hidden = true; $('#shDlg h3').textContent = SH.sp.invite ? L('Invita a validar este sistema', 'Invite others to validate this system') : L('Comparte tu sistema de pensamiento', 'Share your thinking system'); d.querySelectorAll('[data-sh]').forEach(b => b.disabled = true);
   if (!d.open) d.showModal();
   try {
     SH.blob = await buildShareGif(SH.sp); if (SH.url) URL.revokeObjectURL(SH.url); SH.url = URL.createObjectURL(SH.blob);
@@ -1210,7 +1212,13 @@ async function shDo(net) {
   if (net === 'cap') return copy(cap);
   if (net === 'md') return copy(SH.sp.md || '');
   if (net === 'native') { if (!(await shNative())) { shDownload(); copy(cap); } return; }
-  if (net === 'whatsapp') { const mobile = matchMedia('(pointer:coarse)').matches; if (mobile && (await shNative())) return; shDownload(); open_(`https://wa.me/?text=${encodeURIComponent(cap)}`); return; }
+  if (net === 'whatsapp') {
+    try { await navigator.clipboard.writeText(cap); } catch {}
+    const f = shFile();
+    if (navigator.canShare && navigator.canShare({files: [f]})) { try { await navigator.share({files: [f], text: cap}); $('#shTip').hidden = false; $('#shTip').textContent = x ? 'Choose WhatsApp: the animated GIF goes attached. The text is also copied, paste it if WhatsApp drops it.' : 'Elige WhatsApp: el GIF animado va adjunto. El texto también quedó copiado; pégalo si WhatsApp no lo incluye.'; return; } catch (e) { if (e.name === 'AbortError') return; } }
+    shDownload(); open_(`https://wa.me/?text=${encodeURIComponent(cap)}`);
+    $('#shTip').hidden = false; $('#shTip').textContent = x ? 'The animated GIF was downloaded and the text is already in WhatsApp. Drag the GIF into the chat (or attach it with 📎) and send.' : 'Descargamos el GIF animado y el texto ya está en WhatsApp. Arrastra el GIF al chat (o adjúntalo con 📎) y envía.';
+    return; }
   if (net === 'linkedin') { shDownload(); try { await navigator.clipboard.writeText(cap); } catch {} open_(`https://www.linkedin.com/feed/?shareActive=true&text=${encodeURIComponent(cap)}`); toast(x ? 'GIF downloaded: attach it in LinkedIn' : 'GIF descargado: adjúntalo en LinkedIn'); return; }
   if (net === 'reddit') { shDownload(); try { await navigator.clipboard.writeText(cap); } catch {} open_(`https://www.reddit.com/submit?url=${encodeURIComponent(link)}&title=${encodeURIComponent('Pang3a · ' + (SH.sp.nombre || 'Sistema de pensamiento'))}`); return; }
   if (net === 'instagram' || net === 'tiktok') {
