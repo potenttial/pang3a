@@ -213,6 +213,8 @@ footer p{margin:0;color:#9aa3ad;font-size:14px}
 .mk-add{display:grid;grid-template-columns:180px minmax(0,1fr) auto;gap:8px;margin-top:12px}.mk-add input,.fu-f input,.fu-f select{font:inherit;font-size:14px;border-radius:10px;padding:8px;background:var(--bg);color:var(--ink);border:1px solid var(--line);min-height:38px}
 .fu-f{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 200px auto;gap:8px;margin-top:12px}
 @media(max-width:800px){.mk-add,.fu-f{grid-template-columns:minmax(0,1fr)}}
+.ir-okw{display:grid;gap:4px;margin-top:10px}.ir-ok{justify-self:start;min-height:36px;font-size:14px}.ir-okw .meta{font-size:12px;margin:0}
+.ir-wm{grid-template-columns:minmax(0,1fr)!important}
 </style>
 </head>
 <body>
@@ -793,15 +795,16 @@ function ingItems(v) {
     parts.forEach(x => { if (out.length && x.length < 28) out[out.length - 1] += ', ' + x; else out.push(x); }); if (out.length > 1) p = out; }
   return p.map(x => x.trim().replace(/[.;,]$/, '')).filter(x => x.length > 2).map(x => x[0].toUpperCase() + x.slice(1));
 }
+const irOk = name => `<div class="ir-okw"><button type="button" class="pri ir-ok" data-irok>✓ ${L('Confirmar evaluación de', 'Confirm rating of')} ${esc(String(name).toLowerCase())}</button><span class="meta">${L('Mueve las barras que quieras y confirma todo el bloque.', 'Move the sliders you want and confirm the whole block.')}</span></div>`;
 function ingRate(a, k, q, mini) {
   const all = LAB.ing?.[a.id] || {}, my = all[LAB.uid]?.[k], vs = Object.entries(all).map(([u, v]) => [u, v[k]]).filter(x => x[1]);
   const avg = vs.length ? vs.reduce((s, x) => s + x[1].n, 0) / vs.length : null, rz = vs.filter(x => x[0] !== LAB.uid && x[1].razon).slice(-2);
   if (mini) return `<div class="ir ir-mini" data-ik="${k}"><div class="ir-sl"><span>1</span><input type="range" min="1" max="10" step="1" value="${my?.n || 5}" data-irange aria-label="${L('¿Qué tan real es? 1 a 10', 'How real is it? 1 to 10')}"><span>10</span><output class="ir-v${my ? '' : ' ir-v0'}">${my?.n || 5}</output></div>
-    <div class="ir-w ir-wm"><input data-ir value="${esc(my?.razon || '')}" placeholder="${L('¿Por qué? (opcional)', 'Why? (optional)')}"><button type="button" data-isave>${L('Evaluar', 'Rate')}</button></div>
+    <div class="ir-w ir-wm"><input data-ir value="${esc(my?.razon || '')}" placeholder="${L('¿Por qué? (opcional)', 'Why? (optional)')}"></div>
     <p class="meta ir-a">${avg == null ? L('¿Qué tan real es? Desliza y evalúa', 'How real is it? Slide and rate') : `${L('Promedio', 'Average')} <b>${avg.toFixed(1)}/10</b> · ${vs.length}`}</p>${rz.slice(-1).map(x => `<p class="ir-r"><b>${x[1].n}/10</b> ${esc(x[1].razon)}</p>`).join('')}</div>`;
   return `<div class="ir" data-ik="${k}"><p class="ir-q">${q || L('¿Qué tan real es? Evalúa del 1 al 10', 'How real is it? Rate 1 to 10')}</p>
     <div class="ir-sl"><span>1</span><input type="range" min="1" max="10" step="1" value="${my?.n || 5}" data-irange aria-label="${L('Evaluación del 1 al 10', 'Rating from 1 to 10')}"><span>10</span><output class="ir-v${my ? '' : ' ir-v0'}">${my?.n || 5}</output></div>
-    <div class="ir-w"><textarea data-ir rows="2" placeholder="${L('¿Por qué? Escribe tu razón', 'Why? Write your reason')}">${esc(my?.razon || '')}</textarea><button type="button" data-isave>${L('Guardar evaluación', 'Save rating')}</button></div>
+    <div class="ir-w"><textarea data-ir rows="2" placeholder="${L('¿Por qué? Escribe tu razón', 'Why? Write your reason')}">${esc(my?.razon || '')}</textarea></div>
     <p class="meta ir-a">${avg == null ? L('Aún sin evaluaciones', 'No ratings yet') : `${L('Promedio', 'Average')} <b>${avg.toFixed(1)}/10</b> · ${vs.length} ${L(vs.length === 1 ? 'evaluación' : 'evaluaciones', vs.length === 1 ? 'rating' : 'ratings')}`}</p>
     ${rz.map(x => `<p class="ir-r"><b>${x[1].n}/10</b> ${esc(x[1].razon)}</p>`).join('')}</div>`;
 }
@@ -809,9 +812,10 @@ function mkBlock(a, f) {
   const mk = f.marcas || [], can = LAB.access && LAB.mode === 'api', sph = /^SPH/.test(a.tipoKey || '');
   if (!mk.length && !can && !sph) return '';
   const ed = LAB.mkEdit === a.id;
-  return `<section class="av-s"><h4>${L('Marcas de interés', 'Brands of interest')} <span class="meta">· ${L('hipótesis de afinidad, no consumo real', 'affinity hypothesis, not actual consumption')}</span></h4>
+  return `<section class="av-s ir-blk"><h4>${L('Marcas de interés', 'Brands of interest')} <span class="meta">· ${L('hipótesis de afinidad, no consumo real', 'affinity hypothesis, not actual consumption')}</span></h4>
     ${ed ? `<div class="mk-ed" id="mkEd">${mk.map(x => mkRow(x)).join('')}</div><div class="tools"><button type="button" id="mkAdd">+ ${L('Agregar marca', 'Add brand')}</button><button type="button" class="pri" id="mkSave">${L('Guardar marcas', 'Save brands')}</button><button type="button" id="mkCancel">${L('Cancelar', 'Cancel')}</button></div>`
       : `<div class="av-mk">${mk.map((x, i) => `<div>${can ? `<button type="button" class="mk-x" data-mkx="${i}" aria-label="${L('Quitar marca', 'Remove brand')}">×</button>` : ''}<b>${esc(x.marca)}</b><p>${esc(x.razon)}</p>${ingRate(a, 'marca:' + i, '', true)}</div>`).join('') || `<p class="meta">${L('Aún no hay marcas.', 'No brands yet.')}</p>`}</div>
+    ${mk.length && !ed ? irOk(L('marcas', 'brands')) : ''}
     ${can ? `<div class="mk-add"><input id="mkN" placeholder="${L('Nueva marca', 'New brand')}"><input id="mkR" placeholder="${L('¿Por qué conecta con este sistema?', 'Why does it connect with this system?')}"><button type="button" id="mkPlus">+ ${L('Sumar marca', 'Add brand')}</button></div>` : ''}
     <div class="tools" style="margin-top:10px">${can ? `<button type="button" id="mkEdit">✎ ${L('Editar, quitar o agregar marcas', 'Edit, remove or add brands')}</button>` : `<button type="button" id="mkSug">+ ${L('Proponer una marca', 'Suggest a brand')}</button>`}</div>`}</section>`;
 }
@@ -825,7 +829,7 @@ function pfBlock(a) {
   const sc = (k, es, en, q) => { const v = p[k] || {}; return `<div class="pf-sc"><div class="pf-h"><b>${L(es, en)}</b><span class="pf-n">${v.n ?? '—'}<small>/10</small></span></div><div class="pf-bar"><i style="width:${(v.n || 0) * 10}%"></i></div><p>${esc(BL(v.razon))}</p>${ingRate(a, k, q)}</div>`; };
   const AQ = L('¿Qué tan acertado es? Evalúa del 1 al 10', 'How accurate is it? Rate 1 to 10');
   const card = (t, body, k) => body ? `<div class="pf-c"><b>${t}</b>${body}${k ? ingRate(a, k, AQ) : ''}</div>` : '';
-  return `<section class="av-s"><h4>${L('Perfil del sistema', 'System profile')} <span class="meta">· ${L('funcional, no clínico', 'functional, not clinical')}</span></h4>
+  return `<section class="av-s ir-blk"><h4>${L('Perfil del sistema', 'System profile')} <span class="meta">· ${L('funcional, no clínico', 'functional, not clinical')}</span></h4>
     ${p.psico ? `<div class="pf-g">
       ${card(L('Perfil psicológico', 'Psychological profile'), `<p>${esc(BL(p.psico))}</p>`, 'psico')}
       ${card(L('Arquetipo de Carl Jung', 'Carl Jung archetype'), `<p class="pf-j">${esc(BL(p.jung?.arquetipo))}</p><p>${esc(BL(p.jung?.razon))}</p>`, 'jung')}
@@ -833,7 +837,7 @@ function pfBlock(a) {
       ${card(L('Asociación con su cultura', 'Cultural association'), `<p>${esc(BL(p.cultura))}</p>`, 'cultura')}
       ${(p.admira || []).length ? card(L('Admira a', 'Admires'), `<ul class="av-il">${p.admira.map(x => `<li><b>${esc(x.nombre)}</b> · ${esc(BL(x.razon))}</li>`).join('')}</ul>`, 'admira') : ''}
     </div>` : ''}
-    <div class="pf-s">${sc('estres', 'Nivel de estrés', 'Stress level', L('¿Estás de acuerdo? Tu evaluación del 1 al 10', 'Do you agree? Your rating 1 to 10'))}${sc('manejo', 'Capacidad de administrar su estrés', 'Ability to manage stress', L('¿Estás de acuerdo? Tu evaluación del 1 al 10', 'Do you agree? Your rating 1 to 10'))}${sc('metacog', 'Capacidad de observar su mente (metacognición)', 'Ability to observe its own mind (metacognition)', L('¿Estás de acuerdo? Tu evaluación del 1 al 10', 'Do you agree? Your rating 1 to 10'))}</div></section>`;
+    <div class="pf-s">${sc('estres', 'Nivel de estrés', 'Stress level', L('¿Estás de acuerdo? Tu evaluación del 1 al 10', 'Do you agree? Your rating 1 to 10'))}${sc('manejo', 'Capacidad de administrar su estrés', 'Ability to manage stress', L('¿Estás de acuerdo? Tu evaluación del 1 al 10', 'Do you agree? Your rating 1 to 10'))}${sc('metacog', 'Capacidad de observar su mente (metacognición)', 'Ability to observe its own mind (metacognition)', L('¿Estás de acuerdo? Tu evaluación del 1 al 10', 'Do you agree? Your rating 1 to 10'))}</div>${irOk(L('perfil', 'profile'))}</section>`;
 }
 function comm(a, i) {
   let nx = 0; const eds = [], ws = [];
@@ -905,7 +909,8 @@ function renderView(full) {
       <small>${L('Este análisis no juzga: mira la conducta como síntoma del sistema que la produce.', 'This analysis does not judge: it reads behavior as a symptom of the system that produces it.')}</small></div>
     ${vBlock(a)}
     <section class="av-s"><h4>${L('Ingredientes del pensamiento', 'Ingredients of thought')}</h4>
-      <div class="av-ing">${ingT.map(([k, es, en, ic]) => { const add = sugOf(a, 'ing:' + k); return `<div><span class="av-ic">${ic}</span><b>${L(es, en)}</b>${(it => it.length ? `<ul class="av-il ii-l">${it.map((x, j) => `<li class="ii"><span class="ii-t">${esc(x)}</span>${ingRate(a, k + ':' + j, '', true)}<details class="ii-ed"><summary>✎ ${LAB.access && LAB.mode === 'api' ? L('Editar', 'Edit') : L('Proponer corrección', 'Suggest a correction')}</summary><textarea rows="3" data-iedit>${esc(x)}</textarea><button type="button" data-iesave="${k}:${j}">${L('Guardar', 'Save')}</button></details></li>`).join('')}</ul>` : '<p>—</p>')(ingItems(ing[k]))}${add.length ? `<ul class="av-add">${add.map(x => `<li>${esc(x.texto)}</li>`).join('')}</ul>` : ''}
+      <div class="av-ing">${ingT.map(([k, es, en, ic]) => { const add = sugOf(a, 'ing:' + k); return `<div class="ir-blk"><span class="av-ic">${ic}</span><b>${L(es, en)}</b>${(it => it.length ? `<ul class="av-il ii-l">${it.map((x, j) => `<li class="ii"><span class="ii-t">${esc(x)}</span>${ingRate(a, k + ':' + j, '', true)}<details class="ii-ed"><summary>✎ ${LAB.access && LAB.mode === 'api' ? L('Editar', 'Edit') : L('Proponer corrección', 'Suggest a correction')}</summary><textarea rows="3" data-iedit>${esc(x)}</textarea><button type="button" data-iesave="${k}:${j}">${L('Guardar', 'Save')}</button></details></li>`).join('')}</ul>` : '<p>—</p>')(ingItems(ing[k]))}${add.length ? `<ul class="av-add">${add.map(x => `<li>${esc(x.texto)}</li>`).join('')}</ul>` : ''}
+        ${irOk(L(es, en))}
         <details class="av-fx"><summary>${L('Editar o sumar', 'Edit or add')}</summary><div class="fact"><textarea rows="3" data-ing="${k}" placeholder="${L('Corrige el texto o agrega lo que falta', 'Correct the text or add what is missing')}"></textarea><button type="button" data-ingsave="${k}">${L('Guardar', 'Save')}</button></div></details></div>`; }).join('')}</div></section>
     ${pfBlock(a)}
     <section class="av-s"><h4>${L('Rasgos del sistema', 'System traits')} <span class="meta">· ${L('evalúa cada uno', 'rate each one')}</span></h4>
@@ -995,8 +1000,14 @@ $('#lView').addEventListener('click', e => { const tr = e.target.closest('.trait
   if (e.target.closest('[data-save]')) { m.h = tr.querySelector('[data-k=h]').value.trim().slice(0, 400); const u = tr.querySelector('[data-k=u]').value.trim(); m.u = /^https:\/\//.test(u) ? u.slice(0, 300) : '';
     if (m.r == null) m.r = 1; tr.querySelectorAll('[data-r]').forEach(x => x.setAttribute('aria-pressed', +x.dataset.r === m.r)); saveVote(a, i, m); toast(L('Hecho guardado', 'Fact saved')); } });
 $('#lView').addEventListener('click', e => { const a = LAB.list.find(x => x.id === LAB.cur); if (!a) return; const inb = e.target.closest('[data-in]'); if (inb) { const box = inb.closest('.ir'); box.querySelectorAll('[data-in]').forEach(x => x.setAttribute('aria-pressed', x === inb)); box.querySelector('.ir-w').hidden = false; box.querySelector('[data-ir]').focus(); }
-  const isv = e.target.closest('[data-isave]'); if (isv) { const box = isv.closest('.ir'), sel = {dataset: {in: box.querySelector('[data-irange]').value}}; if (false) {} else if (LAB.mode !== 'api' || !LAB.uid) { toast(L('Disponible en n3.potenttial.com', 'Available on n3.potenttial.com')); } else { const k = box.dataset.ik, n = +sel.dataset.in, razon = box.querySelector('[data-ir]').value.trim();
-    api('/ingvoto', {method: 'POST', body: JSON.stringify({voter: LAB.uid, analisisId: a.id, k, n, razon})}).then(({s}) => { if (s !== 200) { toast(L('No se pudo guardar', 'Could not save')); return; } (((LAB.ing ||= {})[a.id] ||= {})[LAB.uid] ||= {})[k] = {n, razon}; renderView(true); toast(L('Evaluación guardada', 'Rating saved')); }); } }
+  const iok = e.target.closest('[data-irok]'); if (iok) { if (LAB.mode !== 'api' || !LAB.uid) { toast(L('Disponible en n3.potenttial.com', 'Available on n3.potenttial.com')); } else {
+    const blk = iok.closest('.ir-blk'), mine = LAB.ing?.[a.id]?.[LAB.uid] || {};
+    const boxes = [...blk.querySelectorAll('.ir')].filter(b => { const r = b.querySelector('[data-irange]'), z = b.querySelector('[data-ir]'); return r.dataset.t || (z && z.value.trim() !== ((mine[b.dataset.ik] || {}).razon || '')); });
+    if (!boxes.length) { toast(L('Mueve al menos una barra', 'Move at least one slider')); return; }
+    iok.disabled = true;
+    (async () => { let ok = 0; for (const b of boxes) { const k = b.dataset.ik, n = +b.querySelector('[data-irange]').value, razon = (b.querySelector('[data-ir]')?.value || '').trim();
+        const {s} = await api('/ingvoto', {method: 'POST', body: JSON.stringify({voter: LAB.uid, analisisId: a.id, k, n, razon})}); if (s === 200) { ok++; (((LAB.ing ||= {})[a.id] ||= {})[LAB.uid] ||= {})[k] = {n, razon}; } }
+      renderView(true); toast(ok === boxes.length ? L(`Bloque confirmado: ${ok} evaluaciones`, `Block confirmed: ${ok} ratings`) : L('Algunas evaluaciones no se guardaron', 'Some ratings were not saved')); })(); } }
   const ies = e.target.closest('[data-iesave]'); if (ies) { const [k, j] = ies.dataset.iesave.split(':'), nv = ies.parentElement.querySelector('[data-iedit]').value.trim(); if (!nv) return;
     const items = ingItems(FX(a).ingredientes?.[k]); const old = items[+j];
     if (LAB.access && LAB.mode === 'api') { items[+j] = nv; api('/editar', {method: 'POST', body: JSON.stringify({id: a.id, lang, ingredientes: {[k]: items}})}).then(({s, j: r}) => { if (s !== 200) { toast(L('No se pudo guardar', 'Could not save')); return; } Object.assign(a, r.analisis); renderView(true); toast(L('Elemento actualizado', 'Item updated')); }); }
@@ -1300,7 +1311,7 @@ const open_ = u => window.open(u, '_blank', 'noopener');
 $('#shDlg').addEventListener('click', e => { const b = e.target.closest('[data-sh]'); if (b) shDo(b.dataset.sh); if (e.target.id === 'shClose') $('#shDlg').close(); });
 
 $('#fShare').onclick = () => openShare($('#out').textContent);
-$('#lView').addEventListener('input', e => { const r = e.target.closest('[data-irange]'); if (r) { const o = r.parentElement.querySelector('.ir-v'); o.textContent = r.value; o.classList.remove('ir-v0'); } });
+$('#lView').addEventListener('input', e => { const r = e.target.closest('[data-irange]'); if (r) { r.dataset.t = '1'; const o = r.parentElement.querySelector('.ir-v'); o.textContent = r.value; o.classList.remove('ir-v0'); } });
 $('#lView').addEventListener('change', e => { if (e.target.id === 'nCampo') $('#nCapa').hidden = e.target.value !== 'rasgo'; });
 $('#lPais')?.addEventListener('change', () => geoStates('l', false)); $('#lEdo')?.addEventListener('change', () => geoCities('l', false));
 $('#lLugAdd')?.addEventListener('click', () => geoAdd('l', LAB.lugares, renderLugs));
