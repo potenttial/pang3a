@@ -52,7 +52,7 @@ Pang3a is built on Curioxoma (Engel Fonseca): sustained curiosity that asks the 
 - [Político Mexicano (SPH)](https://n3.potenttial.com/pang3a/laboratorio/SPH/politico-mexicano-cb14a1.md): community accuracy 100% · 1 ratings
 - [Profesionista en LinkedIn (SPH)](https://n3.potenttial.com/pang3a/laboratorio/SPH/profesionista-en-linkedin-851828.md): community accuracy 100% · 2 ratings
 - [Taquero (SPH)](https://n3.potenttial.com/pang3a/laboratorio/SPH/taquero-4f2426.md): community accuracy 50% · 1 ratings
-- [Taxista (SPH)](https://n3.potenttial.com/pang3a/laboratorio/SPH/taxista-dc382e.md)
+- [Taxista ( chofer de Uber, Didi, etc ) (SPH)](https://n3.potenttial.com/pang3a/laboratorio/SPH/taxista-chofer-de-uber-didi-etc-dc382e.md)
 - [Universitario de escuela privada (SPH)](https://n3.potenttial.com/pang3a/laboratorio/SPH/universitario-de-escuela-privada-b9d941.md): community accuracy 100% · 1 ratings
 
 ## Concepts

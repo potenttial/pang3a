@@ -2,7 +2,7 @@
 id: lab-dc382ee0dfdc7824
 tipo: SPH
 tipo_lab: SPH-oficio
-nombre: Taxista
+nombre: Taxista ( chofer de Uber, Didi, etc )
 nombre_en: Taxi Driver
 oficio: taxista
 lugares: Guadalajara, Jalisco, México
@@ -14,7 +14,7 @@ evaluaciones: 0
 url: https://n3.potenttial.com/pang3a/?validar=1#a-dc382ee0dfdc7824
 ---
 
-# Taxista
+# Taxista ( chofer de Uber, Didi, etc )
 
 > Hipótesis colaborativa del Laboratorio Pang3a (N3 Labs · Thinktech), no 100% acertada: no justifica generalizar ni construir puntos ciegos hacia ninguna persona o grupo. Pensar es tecnología, y la tecnología necesita entender más la vida para funcionar mejor.
 
