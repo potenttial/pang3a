@@ -159,6 +159,20 @@ footer p{margin:0;color:#9aa3ad;font-size:14px}
 .av-q{display:grid;gap:10px}.av-q p{margin:0;padding:14px 16px 14px 44px;border-radius:14px;background:var(--bg2);border:1px solid var(--line);position:relative;line-height:1.45}.av-q p::before{content:"?";position:absolute;left:14px;top:12px;width:20px;height:20px;border-radius:50%;background:var(--red);color:#fff;font-size:13px;display:grid;place-items:center}
 .av-ok{list-style:none;margin:0;padding:0;display:grid;gap:10px}.av-ok li{padding:14px 16px 14px 44px;border-radius:14px;background:var(--bg2);border:1px solid var(--line);position:relative;line-height:1.45}.av-ok li::before{content:"✓";position:absolute;left:16px;top:13px;color:var(--span)}
 @media(max-width:600px){.av-cd>div{grid-template-columns:minmax(0,1fr)}.av-cd>div>*{grid-column:1!important;grid-row:auto!important}.av-cd .av-ar{transform:rotate(90deg);justify-self:start}}
+.geo{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0}.geo legend{padding:0 6px;color:var(--mute);font-size:14px}.geo select:disabled{opacity:.5}
+@media(max-width:600px){.geo{grid-template-columns:minmax(0,1fr)}}
+.av-mod{display:flex;gap:8px}.av-x{min-height:32px;font-size:13px;padding:0 12px;border-radius:999px}.av-x[aria-pressed=true]{background:#7a1f17;border-color:#e5402f;color:#fff}
+.av-com{font-size:13px;color:var(--mute);border-left:2px solid var(--line);padding-left:10px}.av-com p{margin:2px 0}
+.av-fx textarea{width:100%;font:inherit;font-size:15px;border-radius:10px;padding:8px;background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.av-new{margin-top:14px;background:var(--bg2);border:1px dashed var(--line);border-radius:16px;padding:16px}.av-new h5{margin:0 0 10px;font-size:16px;font-weight:400}
+.av-nf{display:grid;grid-template-columns:minmax(0,1fr) 170px auto;gap:8px;align-items:start}.av-nf textarea{font:inherit;font-size:15px;border-radius:10px;padding:8px;background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+@media(max-width:700px){.av-nf{grid-template-columns:minmax(0,1fr)}}
+.av-sl{margin-top:12px;display:grid;gap:8px}.av-sl p{margin:0;line-height:1.5}
+.av-mk{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.av-mk>div{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:16px;border-top:3px solid var(--ac)}.av-mk b{font-size:18px;font-weight:400}.av-mk p{margin:6px 0 0;color:var(--mute);font-size:15px;line-height:1.5}
+.av-add{margin:8px 0 0;padding-left:18px;font-size:14px;color:var(--ink)}.av-add li{margin:2px 0}
+.av-nf{grid-template-columns:200px 150px minmax(0,1fr) auto!important}.av-nf select[hidden]{display:none}
+@media(max-width:800px){.av-nf{grid-template-columns:minmax(0,1fr)!important}}
+.av-grp{margin-top:12px}.av-grp p{margin:4px 0;line-height:1.5}.av-grp .av-k{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
 </style>
 </head>
 <body>
@@ -268,6 +282,10 @@ footer p{margin:0;color:#9aa3ad;font-size:14px}
         <option value="SP" data-i="lo5">Otro sistema: organización, mercado… (SP)</option></select></label>
       <label><span data-i="labS">Sujeto</span><input id="lSujeto" list="lSug" autocomplete="off"><datalist id="lSug"></datalist></label>
       <label><span data-i="labO">Oficio o rol (opcional)</span><input id="lOficio" list="lOf" autocomplete="off"><datalist id="lOf"></datalist></label>
+      <fieldset class="geo"><legend data-i="gL">Dónde vive el sistema (opcional)</legend>
+        <label><span data-i="gP">País</span><select id="lPais"></select></label>
+        <label><span data-i="gE">Estado</span><select id="lEdo" disabled></select></label>
+        <label><span data-i="gC">Ciudad</span><select id="lCd" disabled></select></label></fieldset>
       <label class="chk" id="lPubWrap" hidden><input type="checkbox" id="lPub"><span data-i="labPub">Confirmo que es una figura pública y que solo se analizará su rol público con hechos públicos, sin salud ni vida privada.</span></label>
       <p class="meta" data-i="labPriv">No se analiza a personas privadas por su nombre. Para eso está "Identifica tu SPH" (autoobservación).</p>
       <div id="lGate" class="form" style="gap:10px">
@@ -435,7 +453,7 @@ const FAM = {SPB:{c:'var(--spb)',es:'Biológico',en:'Biological',tipos:['SPH','S
 const famOf = t => t === 'SPH' || t === 'SPAn' ? 'SPB' : t;
 const CONS = {SPH:['autoobservacion','consentido','figura-publica','arquetipo'],SPAn:['no-aplica'],SPA:['no-aplica'],SP:['no-aplica','consentido','figura-publica','arquetipo','autoobservacion']};
 const SOL = {'sólido':'s','sostenido':'o','hipótesis':'h'};
-const EN = {tag:'Collection of systems of thought',vidaT:'Understanding life better through technology.',vidaL:'If you build communication, websites or digital experiences, the minimum you should have is access to and visibility of the thinking system of whoever you study: who you are talking to, how they prioritize, what they fear and what moves them.',share:'Share on social',shH:'Share your thinking system',shNat:'Share…',shGif:'Download GIF',shMd:'Copy markdown',shCapL:'Text for your post (you can edit it)',shCopyT:'Copy text',shNote:'Instagram and TikTok do not allow posting from the web: on your phone use «Share…»; on a computer we download the GIF and copy the text so you can upload it from the app.',cpH:'Which SPAs are most compatible with which ways of thinking?',cpL:'Each AI has its own Artificial Thinking System. Cross yours (per Mapa SPH: Analytical, Intuitive, Systemic or Divergent) with each AI\'s: the <b>compatible</b> one thinks like you; the <b>counterweight</b> covers your blind spot.',cpN:'N3 Labs hypothesis based on Thinktech: validated with Lab votes.',cpCta:'Don\'t know your SPH? Find it here',nav1:'Repository',nav2:'Contribute',nav3:'For agents',nav4:'Method',h1:'Understand how others think, without judging.',
+const EN = {tag:'Collection of systems of thought',gL:'Where the system lives (optional)',gP:'Country',gE:'State',gC:'City',vidaT:'Understanding life better through technology.',vidaL:'If you build communication, websites or digital experiences, the minimum you should have is access to and visibility of the thinking system of whoever you study: who you are talking to, how they prioritize, what they fear and what moves them.',share:'Share on social',shH:'Share your thinking system',shNat:'Share…',shGif:'Download GIF',shMd:'Copy markdown',shCapL:'Text for your post (you can edit it)',shCopyT:'Copy text',shNote:'Instagram and TikTok do not allow posting from the web: on your phone use «Share…»; on a computer we download the GIF and copy the text so you can upload it from the app.',cpH:'Which SPAs are most compatible with which ways of thinking?',cpL:'Each AI has its own Artificial Thinking System. Cross yours (per Mapa SPH: Analytical, Intuitive, Systemic or Divergent) with each AI\'s: the <b>compatible</b> one thinks like you; the <b>counterweight</b> covers your blind spot.',cpN:'N3 Labs hypothesis based on Thinktech: validated with Lab votes.',cpCta:'Don\'t know your SPH? Find it here',nav1:'Repository',nav2:'Contribute',nav3:'For agents',nav4:'Method',h1:'Understand how others think, without judging.',
  lede:'Pang3a is an open repository of thinking systems —biological (human and animal), artificial and other— built on Thinktech, with Curioxoma as its foundation. Here behavior is a symptom of the system, not an isolated phenomenon, and facts outweigh words.',
  cta1:'Explore systems',cta2:'Contribute a system',repo:'Thinking systems repository',feed:'Contribute to a system',
  feedL:'Every trait must rest on evidence. A verifiable fact (H1) weighs 1.0; a word or statement, 0.25. The form builds the markdown and sends it for review on GitHub.',
@@ -691,6 +709,42 @@ function ghLink(md, title, label) {
   const b = encodeURIComponent(md || ''), body = b.length < 5500 ? b : encodeURIComponent(short);
   return `${REPO}/issues/new?labels=${label}&title=${encodeURIComponent('[Pang3a] ' + title)}&body=${body}`;
 }
+const CAP = {principio: ['Principio', 'Principle', '#e5402f'], filtro: ['Filtro', 'Filter', '#5a74f0'], patron: ['Patrón', 'Pattern', '#3fa66a'], disparador: ['Disparador', 'Trigger', '#e6a84a']};
+const APO = [['rasgo', 'Rasgo nuevo', 'New trait'], ['musica', 'Música que le gusta', 'Music it likes'], ['identidades_rechaza', 'Identidades que rechaza', 'Identities it rejects'], ['marcas_agradan', 'Marcas que le agradan', 'Brands it likes'], ['situaciones', 'Situaciones de interés', 'Situations of interest'], ['perfiles_rechaza', 'Perfiles de personas que rechaza', 'Profiles of people it rejects']];
+const sugOf = (a, campo) => (LAB.sug?.[a.id] || []).filter(x => (x.campo || 'rasgo') === campo);
+function comm(a, i) {
+  let nx = 0; const eds = [];
+  for (const u in LAB.votes) { const r = LAB.votes[u]?.[a.id]?.[i]; if (!r) continue; if (r.x) nx++; if (r.e && u !== LAB.uid) eds.push(r.e); }
+  if (!nx && !eds.length) return '';
+  return `<div class="av-com">${nx ? `<p>⚠ ${nx} ${L(nx === 1 ? 'persona dice que no corresponde al SP' : 'personas dicen que no corresponde al SP', nx === 1 ? 'person says it does not fit' : 'people say it does not fit')}</p>` : ''}${eds.slice(-2).map(e => `<p>✎ ${esc(e)}</p>`).join('')}</div>`;
+}
+const GEO = {paises: null, cache: {}};
+const geoName = c => { try { return new Intl.DisplayNames([lang], {type: 'region'}).of(c); } catch { return c; } };
+const geoOpt = (v, t) => `<option value="${esc(v)}">${esc(t)}</option>`;
+async function geoInit() {
+  if (!$('#lPais')) return;
+  try { GEO.paises ??= await (await fetch('geo/paises.json')).json(); } catch { GEO.paises = []; }
+  const top = ['MX', 'US', 'ES', 'CO', 'AR', 'CL', 'PE'], sel = $('#lPais').value;
+  const all = GEO.paises.map(([c, n, k]) => ({c, n: geoName(c) || n, k})).sort((x, y) => x.n.localeCompare(y.n, lang));
+  $('#lPais').innerHTML = geoOpt('', L('Sin delimitar', 'Not specified')) + all.filter(x => top.includes(x.c)).sort((x, y) => top.indexOf(x.c) - top.indexOf(y.c)).map(x => geoOpt(x.c, x.n)).join('') + '<option disabled>──────</option>' + all.filter(x => !top.includes(x.c)).map(x => geoOpt(x.c, x.n)).join('');
+  $('#lPais').value = sel; await geoStates(true);
+}
+async function geoStates(keep) {
+  const c = $('#lPais').value, e = $('#lEdo'), prev = keep ? e.value : '';
+  const meta = (GEO.paises || []).find(x => x[0] === c);
+  if (!c || !meta || meta[2] < 0) { e.innerHTML = geoOpt('', L('Sin delimitar', 'Not specified')); e.disabled = true; return geoCities(); }
+  if (!GEO.cache[c]) { try { const ch = await (await fetch('geo/g' + meta[2] + '.json')).json(); Object.assign(GEO.cache, ch); } catch {} GEO.cache[c] ||= []; }
+  e.innerHTML = geoOpt('', L('Sin delimitar', 'Not specified')) + GEO.cache[c].map((s, i) => geoOpt(String(i), s[1])).join(''); e.disabled = false; e.value = prev; geoCities(keep);
+}
+function geoCities(keep) {
+  const c = $('#lPais').value, i = $('#lEdo').value, d = $('#lCd'), prev = keep ? d.value : '';
+  const cities = c && i !== '' ? (GEO.cache[c]?.[+i]?.[2] || []) : [];
+  d.innerHTML = geoOpt('', L('Sin delimitar', 'Not specified')) + cities.map(x => geoOpt(x, x)).join(''); d.disabled = !cities.length; d.value = prev;
+}
+function geoVal() {
+  const c = $('#lPais')?.value, i = $('#lEdo')?.value, st = c && i !== '' ? GEO.cache[c]?.[+i] : null;
+  return {pais: c ? geoName(c) : '', estado: st ? st[1] : '', ciudad: $('#lCd')?.value || ''};
+}
 const FX = a => (a.fichas && a.fichas[lang]) || a.ficha;
 function renderView(full) {
   const a = LAB.list.find(x => x.id === LAB.cur); if (!a) { $('#lView').innerHTML = ''; return; }
@@ -702,11 +756,10 @@ function renderView(full) {
     f.rasgos.forEach((_, i) => { const s = score(a.id, i), el = document.getElementById('agg-' + i); if (el) el.innerHTML = bar(s.pct) + `<span class="meta">${pctTxt(s.pct)} · ${s.n} ${L('votos', 'votes')}</span>`; });
     return; }
   const ing = f.ingredientes || {}, tk = LT[a.tipoKey]?.tipo || 'SP', col = SH_COL[tk] || SH_COL.SP;
-  const CAP = {principio: ['Principio', 'Principle', '#e5402f'], filtro: ['Filtro', 'Filter', '#5a74f0'], patron: ['Patrón', 'Pattern', '#3fa66a'], disparador: ['Disparador', 'Trigger', '#e6a84a']};
   const ingT = [['miedos', 'Miedos', 'Fears', '◐'], ['sesgos', 'Sesgos', 'Biases', '◇'], ['paradigmas', 'Paradigmas', 'Paradigms', '▣'], ['tabues', 'Tabúes', 'Taboos', '⊘']];
   $('#lView').innerHTML = `<div class="av" data-a="${esc(a.id)}" style="--ac:${col}">
     <div class="av-h">
-      <div class="av-chips"><span class="av-t">${esc(tk)} · ${esc(SH_NAME[tk]?.[lang === 'en' ? 1 : 0] || '')}</span>${f.oficio || a.oficio ? `<span class="av-c">${L('Oficio', 'Role')}: ${esc(f.oficio || a.oficio)}</span>` : ''}<span class="av-c">${L('Analista', 'Analyst')}: N3</span><span class="av-c">${esc((a.creado || '').slice(0, 10))}</span></div>
+      <div class="av-chips"><span class="av-t">${esc(tk)} · ${esc(SH_NAME[tk]?.[lang === 'en' ? 1 : 0] || '')}</span>${f.oficio || a.oficio ? `<span class="av-c">${L('Oficio', 'Role')}: ${esc(f.oficio || a.oficio)}</span>` : ''}${a.lugar && (a.lugar.pais || a.lugar.estado || a.lugar.ciudad) ? `<span class="av-c">📍 ${esc([a.lugar.ciudad, a.lugar.estado, a.lugar.pais].filter(Boolean).join(', '))}</span>` : ''}<span class="av-c">${L('Analista', 'Analyst')}: N3</span><span class="av-c">${esc((a.creado || '').slice(0, 10))}</span></div>
       <h3 class="av-n">${esc(f.nombre || a.sujeto)}</h3>
       <p class="av-r">${esc(lang === 'en' ? f.summary_en || f.resumen : f.resumen)}</p>
       <div class="av-acc"><p class="meta" id="lAcc"></p><div id="lAccBar"></div></div>
@@ -715,17 +768,28 @@ function renderView(full) {
       <ol><li>${L('Objetivar', 'Objectify')}</li><li>${L('Observar', 'Observe')}</li><li>${L('Provocar Curioxoma', 'Spark Curioxoma')}</li><li>${L('Ver la estructura', 'See the structure')}</li></ol>
       <small>${L('Este análisis no juzga: mira la conducta como síntoma del sistema que la produce.', 'This analysis does not judge: it reads behavior as a symptom of the system that produces it.')}</small></div>
     <section class="av-s"><h4>${L('Ingredientes del pensamiento', 'Ingredients of thought')}</h4>
-      <div class="av-ing">${ingT.map(([k, es, en, ic]) => `<div><span class="av-ic">${ic}</span><b>${L(es, en)}</b><p>${esc(ing[k] || '—')}</p></div>`).join('')}</div></section>
+      <div class="av-ing">${ingT.map(([k, es, en, ic]) => { const add = sugOf(a, 'ing:' + k); return `<div><span class="av-ic">${ic}</span><b>${L(es, en)}</b><p>${esc(ing[k] || '—')}</p>${add.length ? `<ul class="av-add">${add.map(x => `<li>${esc(x.texto)}</li>`).join('')}</ul>` : ''}
+        <details class="av-fx"><summary>${L('Editar o sumar', 'Edit or add')}</summary><div class="fact"><textarea rows="3" data-ing="${k}" placeholder="${L('Corrige el texto o agrega lo que falta', 'Correct the text or add what is missing')}"></textarea><button type="button" data-ingsave="${k}">${L('Guardar', 'Save')}</button></div></details></div>`; }).join('')}</div></section>
     <section class="av-s"><h4>${L('Rasgos del sistema', 'System traits')} <span class="meta">· ${L('evalúa cada uno', 'rate each one')}</span></h4>
       <div class="av-tr">${f.rasgos.map((r, i) => { const m = my[i] || {}, cp = CAP[r.capa] || CAP.patron; return `<article class="trait av-card" data-i="${i}">
         <div class="av-top"><span class="av-num">${i + 1}</span><span class="av-cap" style="--cc:${cp[2]}">${L(cp[0], cp[1])}</span></div>
         <p class="av-txt">${esc(r.rasgo)}</p>${r.fuente ? `<p class="meta av-src">${L('Fuente sugerida por la IA (verifícala)', 'Source suggested by the AI (verify it)')}: ${esc(r.fuente)}</p>` : ''}
         <div class="vote"><button type="button" class="y" data-r="1" aria-pressed="${m.r === 1}">${L('Acertado', 'Accurate')}</button><button type="button" class="p" data-r="0.5" aria-pressed="${m.r === .5}">${L('Parcial', 'Partly')}</button><button type="button" class="n" data-r="0" aria-pressed="${m.r === 0}">${L('No acertado', 'Not accurate')}</button></div>
-        <div id="agg-${i}" class="av-agg"></div>
+        <div class="av-mod"><button type="button" class="av-x" data-x aria-pressed="${!!m.x}">${L('No corresponde al SP', 'Does not fit this SP')}</button></div>
+        <div id="agg-${i}" class="av-agg"></div>${comm(a, i)}
+        <details class="av-fx"${m.e ? ' open' : ''}><summary>${L('Proponer otro texto para este rasgo', 'Suggest a different wording')}</summary><div class="fact"><textarea data-k="e" rows="3">${esc(m.e || r.rasgo)}</textarea><button type="button" data-edit>${L('Guardar mi versión', 'Save my version')}</button></div></details>
         <details class="av-fx"${m.h ? ' open' : ''}><summary>${L('Aportar un hecho', 'Add a fact')}</summary><div class="fact"><input data-k="h" value="${esc(m.h || '')}" placeholder="${L('Hecho que lo respalda o lo contradice', 'Fact that supports or contradicts it')}"><input data-k="u" value="${esc(m.u || '')}" placeholder="https://fuente"><button type="button" data-save>${L('Guardar', 'Save')}</button></div></details></article>`; }).join('')}</div>
-      <p class="meta">${L('Un voto sin hecho pesa 0.25; con hecho, 0.6; con hecho y fuente https, 1.0.', 'A vote without a fact weighs 0.25; with a fact, 0.6; with a fact and https source, 1.0.')}</p></section>
+      <p class="meta">${L('Un voto sin hecho pesa 0.25; con hecho, 0.6; con hecho y fuente https, 1.0.', 'A vote without a fact weighs 0.25; with a fact, 0.6; with a fact and https source, 1.0.')}</p>
+      <div class="av-new"><h5>${L('Aporta al sistema', 'Contribute to the system')}</h5>
+        <div class="av-nf"><select id="nCampo">${APO.map(([k, es, en]) => `<option value="${k}">${L(es, en)}</option>`).join('')}</select>
+        <select id="nCapa">${Object.entries(CAP).map(([k, v]) => `<option value="${k}">${L(v[0], v[1])}</option>`).join('')}</select>
+        <textarea id="nTxt" rows="2" placeholder="${L('Escribe tu aporte y, si puedes, el hecho que lo muestra', 'Write your contribution and, if you can, the fact that shows it')}"></textarea><button type="button" id="nGo">${L('Aportar', 'Contribute')}</button></div>
+        ${APO.map(([k, es, en]) => { const l = sugOf(a, k); return l.length ? `<div class="av-grp"><p class="av-k">${L(es, en)}</p>${l.map(x => `<p>${k === 'rasgo' ? `<span class="av-cap" style="--cc:${(CAP[x.capa] || CAP.patron)[2]}">${L((CAP[x.capa] || CAP.patron)[0], (CAP[x.capa] || CAP.patron)[1])}</span> ` : ''}${esc(x.texto)}</p>`).join('')}</div>` : ''; }).join('')}
+        <p class="meta">${L('Los aportes de la comunidad entran como hipótesis hasta que se respaldan con hechos.', 'Community contributions are hypotheses until backed by facts.')}</p></div></section>
     <section class="av-s"><h4>${L('Conductas como síntoma', 'Behaviors as symptoms')}</h4>
       <div class="av-cd">${(f.conductas || []).map(x => `<div><p class="av-k">${L('Conducta', 'Behavior')}</p><p>${esc(x.conducta)}</p><span class="av-ar" aria-hidden="true">→</span><p class="av-k">${L('Síntoma de', 'Symptom of')}</p><p>${esc(x.sintoma_de)}</p></div>`).join('')}</div></section>
+    ${(f.marcas || []).length ? `<section class="av-s"><h4>${L('Marcas de interés', 'Brands of interest')} <span class="meta">· ${L('hipótesis de afinidad, no consumo real', 'affinity hypothesis, not actual consumption')}</span></h4>
+      <div class="av-mk">${f.marcas.map(x => `<div><b>${esc(x.marca)}</b><p>${esc(x.razon)}</p></div>`).join('')}</div></section>` : ''}
     <div class="av-2">
       ${(f.preguntas || []).length ? `<section class="av-s"><h4>${L('Preguntas Curioxoma', 'Curioxoma Questions')}</h4><div class="av-q">${f.preguntas.map(x => `<p>${esc(x)}</p>`).join('')}</div></section>` : ''}
       <section class="av-s"><h4>${L('Cómo interactuar sin juzgar', 'How to interact without judging')}</h4><ul class="av-ok">${(f.interactuar || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></section>
@@ -741,26 +805,35 @@ function labMd(a) {
     .concat(facts.map((x, k) => `- **E${k + 2}** [tipo:: ${/^https:\/\//.test(x.r.u || '') ? 'H1' : 'H2'}] ${String(x.r.h).replace(/[\[\]\n]/g, ' ')} (${x.r.r >= .5 ? 'respalda' : 'contradice'} el rasgo ${x.i + 1}). [fuente:: ${/^https:\/\//.test(x.r.u || '') ? x.r.u : 'evaluación de la comunidad'}] [fecha:: ${today}]`));
   const evFor = i => ['E1'].concat(facts.map((x, k) => x.i === i && x.r.r >= .5 ? 'E' + (k + 2) : null).filter(Boolean)).join(', ');
   const id = `${t.tipo.toLowerCase()}-${slug(f.nombre || a.sujeto)}`;
-  return `---\nid: ${id}\ntipo: ${t.tipo}\nnombre: ${f.nombre || a.sujeto}\nnombre_en: ${f.nombre_en || ''}\noficio: ${f.oficio || a.oficio || ''}\nconsentimiento: ${t.cons}\nanalista_spa: ${a.spa}\nindice_acierto: ${c.pct == null ? '' : Math.round(c.pct * 100) / 100}\nautores: N3 Labs de Engel Fonseca Mallen\ncontribuyente: Pang3a Laboratorio\nversion: 0.1\nestado: borrador\ncreado: ${today}\nactualizado: ${today}\nresumen: ${f.resumen || ''}\nsummary_en: ${f.summary_en || ''}\n---\n\n# ${f.nombre || a.sujeto}\n\n> **Pang3a · Thinktech.** Este archivo describe un sistema de pensamiento, no juzga a nadie. Toda conducta se lee como **síntoma** del sistema, no como fenómeno aislado. Los **hechos** pesan más que las **palabras**.\n\nAnálisis propuesto por N3 (motor SPA ${a.spa}) y evaluado por la comunidad, con Curioxoma como base. Lo que no tiene hechos sigue siendo hipótesis.\n\n## Resumen para agentes (EN)\n\n${f.summary_en || ''}\n\n## 3. Ingredientes del pensamiento\n\n- **Miedos:** ${f.ingredientes?.miedos || ''}\n- **Sesgos:** ${f.ingredientes?.sesgos || ''}\n- **Paradigmas:** ${f.ingredientes?.paradigmas || ''}\n- **Tabúes:** ${f.ingredientes?.tabues || ''}\n\n## 4. Arquitectura del sistema\n\n${f.rasgos.map((r, i) => `- [rasgo:: ${String(r.rasgo).replace(/[\[\]]/g, '')}] [capa:: ${r.capa}] [evidencia:: ${evFor(i)}]`).join('\n')}\n\n## 5. Conductas como síntoma\n\n${(f.conductas || []).map(x => `- [conducta:: ${String(x.conducta).replace(/[\[\]]/g, '')}] [sintoma_de:: ${String(x.sintoma_de).replace(/[\[\]]/g, '')}] [evidencia:: E1]`).join('\n')}\n\n## Evidencia\n\n${ev.join('\n')}\n\n## Evaluación de la comunidad\n\n${f.rasgos.map((r, i) => { const s = score(a.id, i); return `- Rasgo ${i + 1}: acierto ${pctTxt(s.pct)} (${s.n} votos)`; }).join('\n')}\n\n## Preguntas Curioxoma\n\n${(f.preguntas || []).map(x => '- ' + x).join('\n')}\n\n## Cómo interactuar sin juzgar\n\n${(f.interactuar || []).map(x => '- ' + x).join('\n')}\n`;
+  return `---\nid: ${id}\ntipo: ${t.tipo}\nnombre: ${f.nombre || a.sujeto}\nnombre_en: ${f.nombre_en || ''}\noficio: ${f.oficio || a.oficio || ''}\nconsentimiento: ${t.cons}\nlugar: ${[a.lugar?.ciudad, a.lugar?.estado, a.lugar?.pais].filter(Boolean).join(', ')}\nanalista_spa: ${a.spa}\nindice_acierto: ${c.pct == null ? '' : Math.round(c.pct * 100) / 100}\nautores: N3 Labs de Engel Fonseca Mallen\ncontribuyente: Pang3a Laboratorio\nversion: 0.1\nestado: borrador\ncreado: ${today}\nactualizado: ${today}\nresumen: ${f.resumen || ''}\nsummary_en: ${f.summary_en || ''}\n---\n\n# ${f.nombre || a.sujeto}\n\n> **Pang3a · Thinktech.** Este archivo describe un sistema de pensamiento, no juzga a nadie. Toda conducta se lee como **síntoma** del sistema, no como fenómeno aislado. Los **hechos** pesan más que las **palabras**.\n\nAnálisis propuesto por N3 (motor SPA ${a.spa}) y evaluado por la comunidad, con Curioxoma como base. Lo que no tiene hechos sigue siendo hipótesis.\n\n## Resumen para agentes (EN)\n\n${f.summary_en || ''}\n\n## 3. Ingredientes del pensamiento\n\n- **Miedos:** ${f.ingredientes?.miedos || ''}\n- **Sesgos:** ${f.ingredientes?.sesgos || ''}\n- **Paradigmas:** ${f.ingredientes?.paradigmas || ''}\n- **Tabúes:** ${f.ingredientes?.tabues || ''}\n\n## 4. Arquitectura del sistema\n\n${f.rasgos.map((r, i) => `- [rasgo:: ${String(r.rasgo).replace(/[\[\]]/g, '')}] [capa:: ${r.capa}] [evidencia:: ${evFor(i)}]`).join('\n')}\n\n## 5. Conductas como síntoma\n\n${(f.conductas || []).map(x => `- [conducta:: ${String(x.conducta).replace(/[\[\]]/g, '')}] [sintoma_de:: ${String(x.sintoma_de).replace(/[\[\]]/g, '')}] [evidencia:: E1]`).join('\n')}\n\n## Evidencia\n\n${ev.join('\n')}\n\n## Evaluación de la comunidad\n\n${f.rasgos.map((r, i) => { const s = score(a.id, i); return `- Rasgo ${i + 1}: acierto ${pctTxt(s.pct)} (${s.n} votos)`; }).join('\n')}\n\n${(LAB.sug?.[a.id] || []).length ? `## Aportes de la comunidad (hipótesis)\n\n${APO.concat([['ing:miedos', 'Miedos'], ['ing:sesgos', 'Sesgos'], ['ing:paradigmas', 'Paradigmas'], ['ing:tabues', 'Tabúes']]).map(([k, es]) => { const l = sugOf(a, k); return l.length ? `### ${es}\n\n${l.map(x => k === 'rasgo' ? `- [rasgo:: ${String(x.texto).replace(/[\[\]]/g, '')}] [capa:: ${x.capa || 'patron'}] [evidencia:: I]` : '- ' + x.texto).join('\n')}\n\n` : ''; }).join('')}` : ''}${(f.marcas || []).length ? `## Marcas de interés (hipótesis de afinidad)\n\n${f.marcas.map(x => `- **${x.marca}:** ${x.razon}`).join('\n')}\n\n` : ''}## Preguntas Curioxoma\n\n${(f.preguntas || []).map(x => '- ' + x).join('\n')}\n\n## Cómo interactuar sin juzgar\n\n${(f.interactuar || []).map(x => '- ' + x).join('\n')}\n`;
 }
 /* Modo servidor (n3.potenttial.com): la misma página habla con /api/pang3a */
 const api = (p, o = {}) => fetch('/api/pang3a' + p, {...o, headers: {'content-type': 'application/json', ...(LAB.key ? {'x-pang3a-key': LAB.key} : {})}}).then(async r => ({s: r.status, j: await r.json().catch(() => ({}))}));
+async function sugerir(a, campo, txt) {
+  campo ||= $('#nCampo').value; const t = (txt ?? $('#nTxt').value).trim(); if (t.length < 3) { toast(L('Escribe tu aporte', 'Write your contribution')); return; }
+  if (LAB.mode !== 'api') { toast(L('Disponible en n3.potenttial.com', 'Available on n3.potenttial.com')); return; }
+  const {s, j} = await api('/sugerir', {method: 'POST', body: JSON.stringify({voter: LAB.uid, analisisId: a.id, campo, texto: t, capa: $('#nCapa')?.value})});
+  if (s !== 200) { toast(L('No se pudo guardar', 'Could not save')); return; }
+  (LAB.sug ||= {})[a.id] = j.sugeridos; renderView(true); toast(L('Aporte guardado. ¡Gracias!', 'Contribution saved. Thanks!'));
+}
 async function saveVote(aid, i, m) {
   if (LAB.mode !== 'api') return saveMine();
-  const {s} = await api('/votar', {method: 'POST', body: JSON.stringify({voter: LAB.uid, analisisId: aid, idx: i, r: m.r, h: m.h || '', u: m.u || ''})});
+  const {s} = await api('/votar', {method: 'POST', body: JSON.stringify({voter: LAB.uid, analisisId: aid, idx: i, r: m.r, h: m.h || '', u: m.u || '', e: m.e || '', x: !!m.x})});
   if (s !== 200) { $('#lStatus').textContent = L('No se pudo guardar tu evaluación.', 'Could not save your rating.'); return; }
   ((LAB.votes[LAB.uid] ||= {})[aid] ||= {})[i] = {...m}; renderList(); renderView(false); }
 async function loadApi() { const {s, j} = await api('/estado'); if (s !== 200) return false;
-  LAB.list = (j.analisis || []).filter(a => a.ficha && Array.isArray(a.ficha.rasgos) && LT[a.tipoKey]); LAB.votes = j.votos || {};
+  LAB.list = (j.analisis || []).filter(a => a.ficha && Array.isArray(a.ficha.rasgos) && LT[a.tipoKey]); LAB.votes = j.votos || {}; LAB.sug = j.sugeridos || {};
   if (LAB.votes[LAB.uid] && !Object.keys(LAB.mine).length) LAB.mine = JSON.parse(JSON.stringify(LAB.votes[LAB.uid]));
   if (!LAB.cur && LAB.list.length) LAB.cur = LAB.list[0].id; renderList(); renderView(!$('#lView [data-a]') || $('#lView [data-a]').dataset.a !== LAB.cur); return true; }
 function saveMine() { const doc = LAB.db.doc('votos/' + LAB.uid), body = {v: JSON.parse(JSON.stringify(LAB.mine))};
   LAB.saving = LAB.saving.then(() => doc.set(body)).catch(e => { $('#lStatus').textContent = e?.code === 'invalid_argument' ? L('Tu nivel de acceso es solo lectura: pide acceso de Colaborador para evaluar.', 'Your access is read-only: ask for Contributor access to rate.') : L('No se pudo guardar tu evaluación.', 'Could not save your rating.'); }); }
 $('#lView').addEventListener('click', e => { const tr = e.target.closest('.trait'), a = LAB.cur; if (!tr || !a || !LAB.uid) return; const i = +tr.dataset.i, m = ((LAB.mine[a] ||= {})[i] ||= {});
-  const b = e.target.closest('[data-r]'); if (b) { m.r = +b.dataset.r; tr.querySelectorAll('[data-r]').forEach(x => x.setAttribute('aria-pressed', x === b)); saveVote(a, i, m); }
+  const b = e.target.closest('[data-r]'); if (b) { m.r = +b.dataset.r; m.x = false; tr.querySelectorAll('[data-r]').forEach(x => x.setAttribute('aria-pressed', x === b)); saveVote(a, i, m); }
+  if (e.target.closest('[data-x]')) { m.x = !m.x; if (m.x) m.r = 0; else if (m.r == null) m.r = 0.5; saveVote(a, i, m).then(() => renderView(true)); toast(m.x ? L('Marcado: no corresponde', 'Marked: does not fit') : L('Marca retirada', 'Mark removed')); }
+  if (e.target.closest('[data-edit]')) { m.e = tr.querySelector('[data-k=e]').value.trim().slice(0, 300); if (m.r == null) m.r = 0.5; saveVote(a, i, m); toast(L('Tu versión quedó guardada', 'Your version was saved')); }
   if (e.target.closest('[data-save]')) { m.h = tr.querySelector('[data-k=h]').value.trim().slice(0, 400); const u = tr.querySelector('[data-k=u]').value.trim(); m.u = /^https:\/\//.test(u) ? u.slice(0, 300) : '';
     if (m.r == null) m.r = 1; tr.querySelectorAll('[data-r]').forEach(x => x.setAttribute('aria-pressed', +x.dataset.r === m.r)); saveVote(a, i, m); toast(L('Hecho guardado', 'Fact saved')); } });
-$('#lView').addEventListener('click', e => { const a = LAB.list.find(x => x.id === LAB.cur); if (!a) return; if (e.target.id === 'lShare') openShare(labMd(a), {nombre: FX(a)?.nombre || a.sujeto, oficio: FX(a)?.oficio || a.oficio}); if (e.target.id === 'lCopy') copy(labMd(a)); if (e.target.id === 'lGh') { e.target.href = ghLink(labMd(a), 'Análisis: ' + a.sujeto, 'laboratorio'); copy(labMd(a)); } });
+$('#lView').addEventListener('click', e => { const a = LAB.list.find(x => x.id === LAB.cur); if (!a) return; if (e.target.id === 'nGo') sugerir(a); const ig = e.target.closest('[data-ingsave]'); if (ig) sugerir(a, 'ing:' + ig.dataset.ingsave, $(`[data-ing=${ig.dataset.ingsave}]`).value); if (e.target.id === 'lShare') openShare(labMd(a), {nombre: FX(a)?.nombre || a.sujeto, oficio: FX(a)?.oficio || a.oficio}); if (e.target.id === 'lCopy') copy(labMd(a)); if (e.target.id === 'lGh') { e.target.href = ghLink(labMd(a), 'Análisis: ' + a.sujeto, 'laboratorio'); copy(labMd(a)); } });
 /* Acceso por invitación: contraseña maestra (hash) o códigos que crea el dueño */
 const MASTER = 'd0b6bed567bb5b174090e77cc8dd3c46c6a8f3b2df14e6070b6af962dec2b802';
 const sha = async t => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))].map(b => b.toString(16).padStart(2, '0')).join('');
@@ -809,7 +882,7 @@ Responde SOLO con JSON con esta forma:
 Entre 4 y 6 rasgos, 2 o 3 conductas, 3 "preguntas" Curioxoma (preguntas que lleven de la conducta al sistema, sin juzgar; Curioxoma es la base de Pang3a) y 2 o 3 consejos en "interactuar". Si no debes analizarlo, llena "rechazo" con el motivo y deja lo demás vacío.`;
   $('#lGo').disabled = true; st.textContent = L('N3 está analizando el sistema…', 'N3 is analyzing the system…');
   try {
-    if (LAB.mode === 'api') { const {s, j} = await api('/analizar', {method: 'POST', body: JSON.stringify({tipoKey: k, sujeto: suj, oficio: of, lang})});
+    if (LAB.mode === 'api') { const {s, j} = await api('/analizar', {method: 'POST', body: JSON.stringify({tipoKey: k, sujeto: suj, oficio: of, lang, lugar: geoVal()})});
       if (s === 403) { LAB.access = null; gateUI(); throw {code: 'gate'}; } if (s === 429) throw {code: 'rate_limited'}; if (s !== 200) throw {code: 'api'};
       if (j.rechazo) { st.textContent = L('No se analizó: ', 'Not analyzed: ') + clean(j.rechazo); return; }
       LAB.list.unshift(j.analisis); LAB.cur = j.analisis.id; renderList(); renderView(true);
@@ -1032,6 +1105,8 @@ const open_ = u => window.open(u, '_blank', 'noopener');
 $('#shDlg').addEventListener('click', e => { const b = e.target.closest('[data-sh]'); if (b) shDo(b.dataset.sh); if (e.target.id === 'shClose') $('#shDlg').close(); });
 
 $('#fShare').onclick = () => openShare($('#out').textContent);
+$('#lView').addEventListener('change', e => { if (e.target.id === 'nCampo') $('#nCapa').hidden = e.target.value !== 'rasgo'; });
+$('#lPais')?.addEventListener('change', () => geoStates(false)); $('#lEdo')?.addEventListener('change', () => geoCities(false));
 $('#gh').addEventListener('click', () => copy($('#out').textContent));
 $('#mShare').onclick = () => openShare(buildMine(), {link: SH_URL + '#mi-sph'});
 $('#shareD').onclick = async () => { const s = current; if (!s) return; let md = mdCache[s.id]; try { md ??= mdCache[s.id] = await (await fetch(s.md)).text(); } catch {} openShare(md || '', {id: s.id, tipo: s.tipo, nombre: (lang === 'en' && s.nombre_en) || s.nombre, oficio: s.oficio, link: SH_URL + '#' + s.id}); };
@@ -1040,7 +1115,7 @@ function applyLang() {
   document.querySelectorAll('[data-i]').forEach(e => { const v = tr(e.dataset.i); if (v != null) e.innerHTML = v; });
   $('#q').placeholder = tr('search'); $('#lCode').placeholder = tr('gatePh');
   document.querySelectorAll('[data-wa]').forEach(a => a.href = 'https://wa.me/525529050452?text=' + encodeURIComponent(lang === 'en' ? 'I want Pang3a for my business' : 'Quiero Pang3a para mi negocio'));
-  renderFilters(); renderGrid(); renderAgents(); renderCompat(); drawDots(); fillCons(); if (typeof renderList === 'function') { renderList(); renderView(true); } fillOficioPh(); capHint(); buildMine(); build();
+  renderFilters(); renderGrid(); renderAgents(); renderCompat(); geoInit(); drawDots(); fillCons(); if (typeof renderList === 'function') { renderList(); renderView(true); } fillOficioPh(); capHint(); buildMine(); build();
   $('#stats').textContent = data.length ? `${data.length} ${lang === 'en' ? 'systems' : 'sistemas'} · SPB ${data.filter(s => famOf(s.tipo) === 'SPB').length} (SPH ${data.filter(s => s.tipo === 'SPH').length} · SPAn ${data.filter(s => s.tipo === 'SPAn').length}) · SPA ${data.filter(s => s.tipo === 'SPA').length} · SP ${data.filter(s => s.tipo === 'SP').length}` : '';
   if (current) open(current.id);
 }
