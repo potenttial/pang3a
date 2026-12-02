@@ -6,6 +6,10 @@ Repositorio abierto de sistemas de pensamiento basado en Thinktech: SPB (SPH hum
 
 Author / Autor: N3 Labs de Engel Fonseca Mallen.
 
+## Purpose
+
+Understanding life better through technology (ES: entender más la vida a través de la tecnología). Anyone who builds communication, websites or digital experiences should, at minimum, have access to and visibility of the thinking system of whoever they study: how they prioritize, what they fear and what moves them. Pang3a gives humans and AI agents that visibility.
+
 ## Foundation: Curioxoma
 Pang3a is built on Curioxoma (Engel Fonseca): sustained curiosity that asks the right questions to understand, not to judge. Each system file includes "Preguntas Curioxoma": questions that lead from a behavior to the system that produces it. Use them before drawing conclusions.
 - [Curioxoma, the base of Pang3a](https://n3.potenttial.com/pang3a/conceptos/curioxoma.md)

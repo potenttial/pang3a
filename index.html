@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pang3a · Sistemas de pensamiento</title>
-<meta name="description" content="Pang3a: repositorio abierto de sistemas de pensamiento biológicos (SPB: humanos SPH y animales SPAn), artificiales (SPA) y otros (SP) basado en Thinktech. Entender cómo piensa el otro sin juzgar. Open repository of thinking systems readable by AI agents.">
+<meta name="description" content="Pang3a: entender más la vida a través de la tecnología. Repositorio abierto de sistemas de pensamiento biológicos (SPB: humanos SPH y animales SPAn), artificiales (SPA) y otros (SP) basado en Thinktech. Entender cómo piensa el otro sin juzgar. Open repository of thinking systems readable by AI agents.">
 <link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
 <link rel="alternate" type="application/json" href="index.json" title="Pang3a catalog">
 <script type="application/ld+json">
@@ -130,6 +130,7 @@ footer p{margin:0;color:#9aa3ad;font-size:14px}
 .shn{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.shn button{min-height:38px}
 #shCap{width:100%;font:inherit;font-size:13px;margin:6px 0 8px;border-radius:12px;padding:10px;background:var(--bg2);color:var(--ink);border:1px solid var(--line)}
 @media(max-width:700px){.shg{grid-template-columns:minmax(0,1fr)}.shg img{max-width:300px;margin:auto}}
+.vida{border-left:3px solid var(--red);padding:4px 0 4px 16px;margin:4px 0 22px}.vida p{margin:0;color:var(--mute);font-size:16px;line-height:1.5}.vida .vt{color:var(--ink);font-size:20px;font-weight:400;margin-bottom:6px}
 </style>
 </head>
 <body>
@@ -144,6 +145,7 @@ footer p{margin:0;color:#9aa3ad;font-size:14px}
   <div>
     <h1 data-i="h1">Entender cómo piensa el otro, sin juzgar.</h1>
     <p class="lede" data-i="lede">Pang3a es un repositorio abierto de sistemas de pensamiento —biológicos (humanos y animales), artificiales y otros— basado en Thinktech, con Curioxoma como base. Aquí la conducta es síntoma del sistema, no un fenómeno aislado, y los hechos pesan más que las palabras.</p>
+    <div class="vida"><p class="vt" data-i="vidaT">Entender más la vida a través de la tecnología.</p><p data-i="vidaL">Si haces comunicación, sitios web o experiencias digitales, lo mínimo que deberías tener es acceso y visibilidad al sistema de pensamiento de tu objeto de estudio: a quién le hablas, cómo prioriza, qué teme y qué lo mueve.</p></div>
     <div class="tools"><a class="btn pri" href="#repositorio" data-i="cta1">Explorar sistemas</a><a class="btn" href="#alimentar" data-i="cta2">Alimentar un sistema</a></div>
     <p class="meta" style="margin-top:18px" id="stats"></p>
   </div>
@@ -405,7 +407,7 @@ const FAM = {SPB:{c:'var(--spb)',es:'Biológico',en:'Biological',tipos:['SPH','S
 const famOf = t => t === 'SPH' || t === 'SPAn' ? 'SPB' : t;
 const CONS = {SPH:['autoobservacion','consentido','figura-publica','arquetipo'],SPAn:['no-aplica'],SPA:['no-aplica'],SP:['no-aplica','consentido','figura-publica','arquetipo','autoobservacion']};
 const SOL = {'sólido':'s','sostenido':'o','hipótesis':'h'};
-const EN = {tag:'Collection of systems of thought',share:'Share on social',shH:'Share your thinking system',shNat:'Share…',shGif:'Download GIF',shMd:'Copy markdown',shCapL:'Text for your post (you can edit it)',shCopyT:'Copy text',shNote:'Instagram and TikTok do not allow posting from the web: on your phone use «Share…»; on a computer we download the GIF and copy the text so you can upload it from the app.',cpH:'Which SPAs are most compatible with which ways of thinking?',cpL:'Each AI has its own Artificial Thinking System. Cross yours (per Mapa SPH: Analytical, Intuitive, Systemic or Divergent) with each AI\'s: the <b>compatible</b> one thinks like you; the <b>counterweight</b> covers your blind spot.',cpN:'N3 Labs hypothesis based on Thinktech: validated with Lab votes.',cpCta:'Don\'t know your SPH? Find it here',nav1:'Repository',nav2:'Contribute',nav3:'For agents',nav4:'Method',h1:'Understand how others think, without judging.',
+const EN = {tag:'Collection of systems of thought',vidaT:'Understanding life better through technology.',vidaL:'If you build communication, websites or digital experiences, the minimum you should have is access to and visibility of the thinking system of whoever you study: who you are talking to, how they prioritize, what they fear and what moves them.',share:'Share on social',shH:'Share your thinking system',shNat:'Share…',shGif:'Download GIF',shMd:'Copy markdown',shCapL:'Text for your post (you can edit it)',shCopyT:'Copy text',shNote:'Instagram and TikTok do not allow posting from the web: on your phone use «Share…»; on a computer we download the GIF and copy the text so you can upload it from the app.',cpH:'Which SPAs are most compatible with which ways of thinking?',cpL:'Each AI has its own Artificial Thinking System. Cross yours (per Mapa SPH: Analytical, Intuitive, Systemic or Divergent) with each AI\'s: the <b>compatible</b> one thinks like you; the <b>counterweight</b> covers your blind spot.',cpN:'N3 Labs hypothesis based on Thinktech: validated with Lab votes.',cpCta:'Don\'t know your SPH? Find it here',nav1:'Repository',nav2:'Contribute',nav3:'For agents',nav4:'Method',h1:'Understand how others think, without judging.',
  lede:'Pang3a is an open repository of thinking systems —biological (human and animal), artificial and other— built on Thinktech, with Curioxoma as its foundation. Here behavior is a symptom of the system, not an isolated phenomenon, and facts outweigh words.',
  cta1:'Explore systems',cta2:'Contribute a system',repo:'Thinking systems repository',feed:'Contribute to a system',
  feedL:'Every trait must rest on evidence. A verifiable fact (H1) weighs 1.0; a word or statement, 0.25. The form builds the markdown and sends it for review on GitHub.',
