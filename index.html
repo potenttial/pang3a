@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pang3a · Sistemas de pensamiento</title>
+<meta name="description" content="Pang3a: repositorio abierto de sistemas de pensamiento biológicos (SPB: humanos SPH y animales SPAn), artificiales (SPA) y otros (SP) basado en Thinktech. Entender cómo piensa el otro sin juzgar. Open repository of thinking systems readable by AI agents.">
+<link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
+<link rel="alternate" type="application/json" href="index.json" title="Pang3a catalog">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Dataset","name":"Pang3a","alternateName":"Pang3a — repositorio de sistemas de pensamiento",
+"description":"Repositorio abierto de sistemas de pensamiento biológicos (SPB: humanos SPH y animales SPAn), artificiales (SPA) y otros (SP) basado en Thinktech, la metacognición tecnológica para observar sistemas de pensamiento. Open repository of biological (human, animal), artificial and other thinking systems, served as markdown for AI agents.",
+"inLanguage":["es","en"],"keywords":["Thinktech","SPB","Sistema de Pensamiento Biológico","SPH","Sistema de Pensamiento Humano","SPA","Sistema de Pensamiento Artificial","thinking systems","metacognition","N3 Labs"],
+"isBasedOn":"https://neuronamagazine.com/que-es-thinktech/",
+"creator":{"@type":"Organization","name":"N3 Labs","url":"https://n3labs.potenttial.site/","parentOrganization":{"@type":"Organization","name":"Potenttial Group"}},
+"author":{"@type":"Person","name":"Engel Fonseca Mallen","sameAs":"https://www.linkedin.com/in/engelfonseca/"},
+"offers":[{"@type":"Offer","name":"Pang3a Gratis","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Pang3a Premium y Negocio","description":"Planes de pago: contacto por WhatsApp +52 55 2905 0452, mensaje: Quiero Pang3a para mi negocio","url":"https://wa.me/525529050452?text=Quiero%20Pang3a%20para%20mi%20negocio"}],
+"distribution":[{"@type":"DataDownload","encodingFormat":"text/markdown","contentUrl":"llms-full.txt"},{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"index.json"}]}
+</script>
+<style>
+/* VOICE: sereno, científico, sin juicio — un atlas de mentes.
+   IDEA: teseractos Thinktech: cada familia de sistemas es un hipercubo; SPB contiene a SPH y SPAn.
+   PICTURE: teseractos girando en 4D con su sigla y su nombre completo debajo con cada sistema como un punto que se abre.
+   COLOUR and TYPE: tinta profunda, rojo Thinktech como acento; Helvetica Light.
+   LAYOUT: atlas arriba, catálogo como leyenda, ficha en panel, formulario en una columna. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f5f1,#0c0f13);--bg2:light-dark(#ffffff,#141920);--line:light-dark(#dcd9d0,#262d37);
+--ink:light-dark(#14181d,#eef0f2);--mute:light-dark(#5b626b,#9aa3ad);--k:light-dark(#14181d,#ffffff);
+--red:#e5402f;--sph:#e5402f;--span:#3fa66a;--spa:#5a74f0;--sp:#9a8fc4;--spb:#b59d72;--sea:light-dark(#e9e6dd,#10151b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.6 "Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-weight:300;line-height:1.08;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:21px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.r{color:var(--red)}.k{color:var(--k)}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{font-size:24px;letter-spacing:.06em;text-decoration:none;font-weight:400}.logo{display:inline-flex;flex-direction:column;line-height:1.05}.logo .tag{font-size:10.5px;letter-spacing:.04em;color:var(--mute);font-weight:300;margin-top:3px;white-space:nowrap}
+nav{display:flex;gap:18px;flex-wrap:wrap;margin-left:auto;font-size:15px}nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--ink)}
+button,.btn{font:inherit;font-size:15px;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+button:hover,.btn:hover{border-color:var(--ink)}.pri{background:var(--red);border-color:var(--red);color:#fff}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center}
+.lede{font-size:19px;color:var(--mute);max-width:52ch}
+.atlas{width:100%;height:auto;display:block;overflow:visible}
+.atlas text{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+.atlas{touch-action:pan-y;user-select:none;-webkit-user-select:none}.atlas .tg{cursor:grab;outline:none}.atlas .tg:active{cursor:grabbing}.atlas .ia{cursor:pointer;outline:none}.atlas .ia:hover circle.c,.atlas .ia:focus-visible circle.c{r:9}
+.cap{min-height:3.2em;font-size:15px;color:var(--mute);margin:6px 0 0;text-align:center}.cap b{color:var(--ink);font-weight:400}.cap button{min-height:36px;font-size:14px;margin:8px auto 0}
+.vote{display:flex;gap:6px;flex-wrap:wrap}.vote button{min-height:36px;padding:0 12px;font-size:14px}.vote button[aria-pressed=true]{color:#fff;border-color:transparent}.vote .y[aria-pressed=true]{background:var(--span)}.vote .p[aria-pressed=true]{background:#b08a2e}.vote .n[aria-pressed=true]{background:var(--red)}
+.trait{display:grid;gap:8px;padding:14px 0;border-bottom:1px solid var(--line)}.trait .fact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px}.trait .fact input{min-height:38px;font-size:15px}
+@media(max-width:600px){.trait .fact{grid-template-columns:minmax(0,1fr)}}
+.chk[hidden]{display:none!important}.chk{display:flex!important;grid-template-columns:none;gap:10px;align-items:flex-start;color:var(--ink)!important}.chk input{width:22px;min-height:22px;margin-top:2px;flex:none}
+.lcard{text-align:left;width:100%;font:inherit;color:inherit;cursor:pointer}.lcard[aria-current=true]{border-color:var(--red)!important}
+.labbox{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,28px);margin-top:24px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:24px}
+.plan{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.plan.hot{border:2px solid var(--red)}.plan h3{margin:0;font-size:24px}.plan .price{font-size:30px;font-weight:300;line-height:1.1}.plan .price small{font-size:14px;color:var(--mute)}
+.plan ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:15px}.plan .btn{margin-top:auto;justify-content:center;text-align:center;line-height:1.3;padding:8px 16px}.price.sm{font-size:20px}.plan .tag{align-self:flex-start;font-size:12px;padding:2px 10px;border-radius:10px;background:var(--red);color:#fff}
+.wa{background:#1f9d55;border-color:#1f9d55;color:#fff}.wa:hover{border-color:#fff}
+.jq{display:grid;gap:10px;margin:18px 0}.jq div{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1.3fr);gap:10px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.jq s{color:var(--mute);text-decoration-color:var(--red)}.jq b{font-weight:400}.jq i{color:var(--red);font-style:normal;text-align:center}
+@media(max-width:600px){.jq div{grid-template-columns:minmax(0,1fr)}.jq i{text-align:left}}
+.comp{display:grid;gap:8px;padding:0;list-style:none}.comp li{padding:10px 14px;border-left:3px solid var(--red);background:var(--bg2);border-radius:0 10px 10px 0}.comp b{font-weight:400}.atlas .tg path{transition:stroke-width .2s}.atlas .tg:hover path,.atlas .tg:focus-visible path{stroke-width:2.6px}
+.ev{display:grid;gap:12px}.ev a{display:block;text-decoration:none;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.ev a:hover{border-color:var(--mute)}.ev b{font-weight:400}.ev small{display:block;color:var(--mute);font-size:13px;margin-top:4px}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.pill{font-size:14px;min-height:40px}.pill[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sw{width:10px;height:10px;border-radius:50%;display:inline-block}
+.tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+input,select,textarea{font:inherit;font-size:16px;width:100%;min-height:44px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px;margin-top:20px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px;cursor:pointer;text-align:left;color:inherit;font:inherit}
+.card:hover{border-color:var(--mute)}.card h3{margin:0}
+.meta{font-size:13px;color:var(--mute);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.meter{height:8px;border-radius:4px;background:color-mix(in srgb,var(--mute) 25%,transparent);overflow:hidden;display:flex}
+.meter i{display:block;height:100%}
+.empty{color:var(--mute);padding:30px 0}
+dialog{width:min(920px,100vw);max-height:100dvh;height:100dvh;margin:0 0 0 auto;padding:0;border:0;border-left:1px solid var(--line);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.dhead{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;z-index:2}
+.dbody{padding:20px clamp(20px,4vw,44px) 60px}
+.md{margin-top:28px}.md h1{font-size:32px}.md h2{font-size:23px;margin-top:1.6em;padding-top:.6em;border-top:1px solid var(--line)}
+.md blockquote{margin:0;padding:10px 16px;border-left:3px solid var(--red);background:var(--bg2);border-radius:0 10px 10px 0;color:var(--mute)}
+.md li{margin:6px 0}.md code{font-size:14px}
+.f{display:inline-block;font-size:13px;padding:1px 9px;border-radius:10px;border:1px solid var(--line);margin:0 2px;white-space:nowrap}
+.f-tipo{font-weight:500}.f-H1{border-color:var(--span);color:var(--span)}.f-H2{border-color:var(--span)}.f-P{border-color:var(--red);color:var(--red)}.f-I{color:var(--mute)}
+.f-fuente{white-space:normal;overflow-wrap:anywhere}.f-capa{color:var(--mute)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px}
+.sol{font-size:12px;padding:1px 8px;border-radius:9px;margin-left:6px}.sol-s{background:var(--span);color:#fff}.sol-o{border:1px solid var(--span)}.sol-h{border:1px dashed var(--red);color:var(--red)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.form{display:grid;gap:14px;max-width:720px}.form label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+.row{display:grid;grid-template-columns:110px minmax(0,1fr) 44px;gap:8px;align-items:start;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--bg2)}
+.row .full{grid-column:2/3}.row button{padding:0;justify-content:center;width:44px}
+.warn{color:var(--red);font-size:14px;min-height:1em}
+pre{overflow-x:auto;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13px;line-height:1.5;max-height:460px;white-space:pre-wrap;overflow-wrap:anywhere}
+.ep{display:grid;gap:10px}.ep div{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.ep code{flex:1;overflow-wrap:anywhere;font-size:14px}.ep span{color:var(--mute);font-size:14px;width:100%}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{padding:10px;border-bottom:1px solid var(--line);text-align:left;font-weight:300}th{color:var(--mute);font-size:13px}
+td.n{text-align:right;white-space:nowrap}
+.steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:12px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px}
+.steps li::before{content:counter(s);width:34px;height:34px;border-radius:50%;border:1px solid var(--red);color:var(--red);display:grid;place-items:center}
+footer{border-top:1px solid var(--line);background:#0c0f13;color:#eef0f2}
+footer .wrap{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.n3{display:block;line-height:0}.n3 img{width:clamp(150px,40vw,200px);height:auto;display:block}
+footer p{margin:0;color:#9aa3ad;font-size:14px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:20px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}.toast.on{opacity:1}
+@media(max-width:860px){.hero,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){#lang{margin-left:auto}nav{order:3;width:100%;margin:0;gap:14px;overflow-x:auto}.row{grid-template-columns:minmax(0,1fr) 44px}.row>button{grid-column:2;grid-row:1}.row>:nth-child(2),.row .full{grid-column:1/-1}dialog{width:100vw}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#top" aria-label="Pang3a"><span class="lw"><span class="r">P</span><span class="k">A</span><span class="r">N</span><span class="k">G</span><span class="r">3</span><span class="k">A</span></span><small class="tag" data-i="tag">Colecciona sistemas de pensamiento</small></a>
+  <nav><a href="#curioxoma">Curioxoma</a><a href="#repositorio" data-i="nav1">Repositorio</a><a href="#spb">SPB</a><a href="#mi-sph" data-i="navM">Mi SPH</a><a href="#laboratorio" data-i="navL">Laboratorio</a><a href="#alimentar" data-i="nav2">Alimentar</a><a href="#planes" data-i="navP">Planes</a><a href="#agentes" data-i="nav3">Para agentes</a><a href="#metodo" data-i="nav4">Método</a></nav>
+  <button id="lang" aria-label="Cambiar idioma / switch language">EN</button>
+</div></header>
+
+<main id="top">
+<section class="band"><div class="wrap hero">
+  <div>
+    <h1 data-i="h1">Entender cómo piensa el otro, sin juzgar.</h1>
+    <p class="lede" data-i="lede">Pang3a es un repositorio abierto de sistemas de pensamiento —biológicos (humanos y animales), artificiales y otros— basado en Thinktech, con Curioxoma como base. Aquí la conducta es síntoma del sistema, no un fenómeno aislado, y los hechos pesan más que las palabras.</p>
+    <div class="tools"><a class="btn pri" href="#repositorio" data-i="cta1">Explorar sistemas</a><a class="btn" href="#alimentar" data-i="cta2">Alimentar un sistema</a></div>
+    <p class="meta" style="margin-top:18px" id="stats"></p>
+  </div>
+  <div><svg class="atlas" id="atlas" viewBox="0 0 600 470" role="img" aria-label="Teseractos Pang3a: SPB (SPH y SPAn), SPA y SP"><defs><radialGradient id="glow"><stop offset="0" stop-color="var(--spb)" stop-opacity=".22"/><stop offset="1" stop-color="var(--spb)" stop-opacity="0"/></radialGradient></defs><circle cx="205" cy="215" r="200" fill="url(#glow)"/><g id="tess"></g><g id="ias"></g></svg><p class="cap" id="cap" aria-live="polite"></p></div>
+</div></section>
+
+<section class="band" id="curioxoma" style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap two">
+  <div>
+    <h2 data-i="cxH">La base de Pang3a: Curioxoma</h2>
+    <p class="lede" data-i="cxL">Curioxoma es la curiosidad sostenida que vence a la indiferencia. En Pang3a es el punto de partida: ante una conducta no preguntamos "¿qué le pasa?", sino "¿qué sistema produce esta conducta?". Las preguntas correctas sustituyen al juicio.</p>
+    <p data-i="cxP">Juzgar es una forma de indiferencia: generaliza y cierra la pregunta. La curiosidad lleva de la conducta, que es solo un síntoma, al sistema de pensamiento que la produce. Por eso cada sistema de Pang3a incluye sus Preguntas Curioxoma.</p>
+    <div class="tools"><a class="btn pri" href="https://n3.potenttial.com/curioxoma/" target="_blank" rel="noopener" data-i="cxT">Test Curioxoma (CXI)</a><a class="btn" href="https://n3.potenttial.com/xoma/" target="_blank" rel="noopener">¿Xoma!</a><a class="btn" href="conceptos/curioxoma.md" target="_blank" rel="noopener" data-i="cxMd">Concepto en markdown</a></div>
+  </div>
+  <div>
+    <h3 data-i="cxJ">Del juicio a la pregunta</h3>
+    <div class="jq">
+      <div><s data-i="j1">"Es un flojo."</s><i>→</i><b data-i="q1">¿Qué está protegiendo su sistema al no actuar?</b></div>
+      <div><s data-i="j2">"La IA miente."</s><i>→</i><b data-i="q2">¿Qué parte de mi pregunta hizo plausible esa respuesta?</b></div>
+      <div><s data-i="j3">"Ese perro es agresivo."</s><i>→</i><b data-i="q3">¿Qué señal está leyendo que yo no veo?</b></div>
+      <div><s data-i="j4">"No sabe decidir."</s><i>→</i><b data-i="q4">¿Qué pérdida intenta evitar cuando pospone?</b></div>
+    </div>
+    <p class="meta" data-i="cxN">El enemigo no es el error, es la indiferencia: hacia afuera (exo) y hacia adentro (endo).</p>
+  </div>
+</div></section>
+
+<section class="band" id="spb"><div class="wrap two">
+  <div>
+    <h2 data-i="bioH">SPB: los animales también tienen lenguaje</h2>
+    <p class="lede" data-i="bioL">SPB reúne a SPH (humanos) y SPAn (animales) porque ambos piensan con signos. La <b>biosemiótica</b> —del griego <i>bios</i>, vida, y <i>semeion</i>, signo— estudia cómo los seres vivos producen e interpretan signos dentro de su cuerpo, entre individuos y entre especies. El lenguaje humano es una forma de usar signos, no la única.</p>
+    <p data-i="bioP">Por eso en Pang3a una danza, una alarma o un olor se leen como mensajes de un sistema de signos, no como "enojo" o "agresividad". Juicio funcional, no moral.</p>
+    <a class="btn" href="conceptos/biosemiotica.md" target="_blank" rel="noopener" data-i="bioMd">Leer el concepto en markdown</a>
+  </div>
+  <div class="ev">
+    <a href="https://www.nobelprize.org/prizes/medicine/1973/summary/" target="_blank" rel="noopener"><span class="f f-H1">H1</span> <b data-i="ev1">Abejas: la danza del meneo indica dirección y distancia del alimento.</b><small>von Frisch · Nobel 1973</small></a>
+    <a href="https://doi.org/10.1126/science.7433999" target="_blank" rel="noopener"><span class="f f-H1">H1</span> <b data-i="ev2">Monos vervet: alarmas distintas para leopardo, águila y serpiente; al oír la grabación responden como si el depredador estuviera ahí.</b><small>Seyfarth, Cheney &amp; Marler · Science 1980</small></a>
+    <a href="https://doi.org/10.1038/ncomms10986" target="_blank" rel="noopener"><span class="f f-H1">H1</span> <b data-i="ev3">Carbonero japonés: combina llamadas con una regla de orden (ABC-D); invertida, casi no provoca respuesta.</b><small>Suzuki et al. · Nature Communications 2016</small></a>
+    <p class="meta" data-i="ev4">Matiz: estudios posteriores muestran que estas señales se parecen poco a las palabras humanas. "Lenguaje" aquí significa sistema de signos de cada especie.</p>
+  </div>
+</div></section>
+
+<section class="band" id="repositorio" style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap">
+  <h2 data-i="repo">Repositorio de sistemas</h2>
+  <div class="tools">
+    <div class="pills" id="filters" role="group" aria-label="Filtrar por tipo"></div>
+    <input id="q" type="search" style="max-width:320px" placeholder="Buscar sistema, rasgo o conducta" data-ph="search">
+  </div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band" id="mi-sph" style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap two">
+  <div>
+    <h2 data-i="miH">Identifica tu SPH</h2>
+    <p class="lede" data-i="miL">Mapa SPH es la ThinkIA de Thinktech para observar tu mente: tu tipo de pensamiento, tus paradigmas, tus sesgos cognitivos y tus miedos naturales. Hazlo en 5 minutos y trae tu resultado a Pang3a como autoobservación.</p>
+    <ul class="comp">
+      <li><b data-i="c1">Pensamientos</b> — <span data-i="c1d">las premisas y deducciones con las que razonas.</span></li>
+      <li><b data-i="c2">Emociones</b> — <span data-i="c2d">cómo calibras el impacto de tus decisiones.</span></li>
+      <li><b data-i="c3">Paradigmas</b> — <span data-i="c3d">las creencias con las que interpretas la realidad.</span></li>
+      <li><b data-i="c4">Miedos</b> — <span data-i="c4d">barreras cognitivas y riesgos por reconocer.</span></li>
+      <li><b data-i="c5">Valores</b> — <span data-i="c5d">principios no negociables que gobiernan tu ética.</span></li>
+    </ul>
+    <div class="tools" style="margin-top:18px"><a class="btn pri" href="https://n3.potenttial.com/mapa-sph/#test" target="_blank" rel="noopener" data-i="miCta">Hacer el test Mapa SPH · 5 min</a></div>
+    <p class="meta" style="margin-top:12px" data-i="miNote">Un test es lo que dices de ti (palabra, peso 0.25). Agrega un hecho con fecha para que tu SPH gane solidez. Nada se guarda en el sitio: tú decides si lo publicas.</p>
+  </div>
+  <form class="form" id="mine" novalidate>
+    <label><span data-i="mA">Alias (no uses tu nombre si no quieres)</span><input id="mAlias" placeholder="Ej. Navegante 42"></label>
+    <label><span data-i="mT">Tu tipo de pensamiento según Mapa SPH</span><input id="mTipo"></label>
+    <label><span data-i="mO">Oficio</span><input id="mOficio" list="ofSPH" placeholder="Ej. directivo, taxista, maestro"><datalist id="ofSPH"></datalist></label>
+    <label><span data-i="c1">Pensamientos</span><textarea id="m1"></textarea></label>
+    <label><span data-i="c2">Emociones</span><textarea id="m2"></textarea></label>
+    <label><span data-i="c3">Paradigmas</span><textarea id="m3"></textarea></label>
+    <label><span data-i="c4">Miedos</span><textarea id="m4"></textarea></label>
+    <label><span data-i="c5">Valores</span><textarea id="m5"></textarea></label>
+    <label><span data-i="mS">¿Con qué SPA (IA) te identificas más?</span><select id="mSpa"></select></label>
+    <label><span data-i="mH">Un hecho que lo demuestre (qué hiciste, cuándo)</span><textarea id="mHecho" placeholder="Ej. En marzo 2026 dejé un empleo estable para fundar mi empresa."></textarea></label>
+    <input id="mFecha" type="date" aria-label="Fecha del hecho">
+    <pre id="mOut"></pre>
+    <div class="tools"><button type="button" class="pri" id="mCopy" data-i="copy">Copiar markdown</button><a class="btn" id="mGh" href="#" target="_blank" rel="noopener" data-i="gh">Proponer en GitHub</a></div>
+  </form>
+</div></section>
+
+<section class="band" id="laboratorio"><div class="wrap">
+  <h2 data-i="labH">Laboratorio: pide un análisis y evalúa qué tan acertado es</h2>
+  <p class="lede" data-i="labL">Una IA (un SPA) propone el sistema de pensamiento de un animal, de un oficio o de una figura pública. Tú y la comunidad evalúan cada rasgo. Lo que dice la IA entra como inferencia (peso 0.1); solo los hechos que aportes lo vuelven sólido.</p>
+  <div class="two">
+    <form class="form" id="labForm" novalidate>
+      <label><span data-i="labQ">¿Qué quieres analizar?</span><select id="lTipo">
+        <option value="SPAn" data-i="lo1">Un animal y su oficio (SPAn)</option>
+        <option value="SPH-oficio" data-i="lo2">Una persona según su oficio · arquetipo (SPH)</option>
+        <option value="SPH-publica" data-i="lo3">Una figura pública (SPH)</option>
+        <option value="SPA" data-i="lo4">Una IA o un agente (SPA)</option>
+        <option value="SP" data-i="lo5">Otro sistema: organización, mercado… (SP)</option></select></label>
+      <label><span data-i="labS">Sujeto</span><input id="lSujeto" list="lSug" autocomplete="off"><datalist id="lSug"></datalist></label>
+      <label><span data-i="labO">Oficio o rol (opcional)</span><input id="lOficio" list="lOf" autocomplete="off"><datalist id="lOf"></datalist></label>
+      <label class="chk" id="lPubWrap" hidden><input type="checkbox" id="lPub"><span data-i="labPub">Confirmo que es una figura pública y que solo se analizará su rol público con hechos públicos, sin salud ni vida privada.</span></label>
+      <p class="meta" data-i="labPriv">No se analiza a personas privadas por su nombre. Para eso está "Identifica tu SPH" (autoobservación).</p>
+      <div id="lGate" class="form" style="gap:10px">
+        <p class="meta" data-i="gateTxt">El análisis con N3 es por invitación. Escríbenos por WhatsApp para obtener tu código de acceso.</p>
+        <div class="tools"><input id="lCode" type="password" autocomplete="off" style="max-width:240px" placeholder="Código de acceso" data-ph="gatePh"><button type="button" id="lEnter" data-i="gateGo">Entrar</button>
+        <a class="btn wa" data-wa href="https://wa.me/525529050452?text=Quiero%20Pang3a%20para%20mi%20negocio" target="_blank" rel="noopener" data-i="pcta">Quiero Pang3a para mi negocio</a></div>
+      </div>
+      <div class="tools" id="lOpen" hidden><button type="submit" class="pri" id="lGo" data-i="labGo">Analizar con N3</button><button type="button" id="lLock" data-i="gateOut">Cerrar acceso</button></div>
+      <div id="lAdmin" hidden class="labbox" style="margin-top:8px">
+        <h3 data-i="admH">Códigos de acceso</h3>
+        <p class="meta" data-i="admL">Crea un código para cada persona que te contacte y compártelo por WhatsApp. Puedes revocarlo cuando quieras.</p>
+        <div class="tools"><input id="aLabel" placeholder="Para quién (ej. Empresa X)" style="max-width:260px"><button type="button" id="aNew" data-i="admNew">Generar código</button></div>
+        <p id="aOut" class="meta" aria-live="polite"></p><div id="aList" class="ev"></div>
+      </div>
+      <p class="meta" id="lStatus" aria-live="polite"></p>
+    </form>
+    <div>
+      <h3 data-i="labRec">Análisis recientes</h3>
+      <div class="ev" id="lList"><p class="meta">…</p></div>
+      <h3 style="margin-top:24px" data-i="labRank">¿Qué SPA entiende mejor otras mentes?</h3>
+      <table id="lRank"></table>
+    </div>
+  </div>
+  <div id="lView"></div>
+</div></section>
+
+<section class="band" id="alimentar"><div class="wrap two">
+  <div>
+    <h2 data-i="feed">Alimentar un sistema</h2>
+    <p class="lede" data-i="feedL">Cada rasgo debe apoyarse en evidencia. Un hecho verificable (H1) vale 1.0; una palabra o declaración, 0.25. El formulario genera el markdown y lo envía a revisión en GitHub.</p>
+    <form class="form" id="form" novalidate>
+      <label><span data-i="mode">¿Qué vas a aportar?</span>
+        <select id="mode"><option value="nuevo" data-i="m1">Un sistema nuevo</option><option value="evidencia" data-i="m2">Evidencia para un sistema existente</option></select></label>
+      <div id="nuevo" class="form">
+        <label><span data-i="tipo">Tipo de sistema</span><select id="tipo"><optgroup label="SPB · Biológico"><option value="SPH">SPH · Humano</option><option value="SPAn">SPAn · Animal</option></optgroup><option value="SPA">SPA · Artificial</option><option value="SP">SP · Otros</option></select></label>
+        <label><span data-i="cons">Consentimiento</span><select id="cons"></select></label>
+        <p class="meta" id="consW" style="margin:-6px 0 0"></p>
+        <label><span data-i="nom">Nombre del sistema</span><input id="nombre" placeholder="Ej. Arquetipo · La líder que decide por consenso"></label>
+        <label>Name (EN)<input id="nombre_en"></label>
+        <label><span data-i="ofi">Oficio: el rol que cumple este sistema</span><input id="oficio" list="oficios" placeholder="Ej. taxista"><datalist id="oficios"></datalist></label>
+        <label><span data-i="res">Resumen: cómo prioriza, filtra y decide</span><textarea id="resumen"></textarea></label>
+        <label><span data-i="obj">1. Objetivación (forma, color, textura, sonido)</span><textarea id="obj"></textarea></label>
+        <label><span data-i="ing">3. Ingredientes: miedos, sesgos, paradigmas, tabúes</span><textarea id="ing"></textarea></label>
+        <label><span data-i="pcx">Preguntas Curioxoma: preguntas que lleven de la conducta al sistema (una por línea)</span><textarea id="pcx" placeholder="¿Qué está protegiendo su sistema al actuar así?"></textarea></label>
+        <h3 data-i="ras">Rasgos del sistema</h3><div id="rasgos" class="form"></div>
+        <button type="button" data-add="rasgos" data-i="addR">+ Rasgo</button>
+        <h3 data-i="con">Conductas como síntoma</h3><div id="conductas" class="form"></div>
+        <button type="button" data-add="conductas" data-i="addC">+ Conducta</button>
+      </div>
+      <div id="existente" class="form" hidden><label><span data-i="sis">Sistema</span><select id="sis"></select></label></div>
+      <h3 data-i="evi">Evidencia</h3>
+      <div class="meter" style="height:12px" aria-hidden="true"><i id="mH" style="background:var(--span);width:0"></i><i id="mP" style="background:var(--red);width:0"></i></div>
+      <p class="meta" id="mT"></p>
+      <div id="evidencia" class="form"></div>
+      <button type="button" data-add="evidencia" data-i="addE">+ Evidencia</button>
+      <label><span data-i="aut">Tu nombre o alias (autor)</span><input id="autor"></label>
+    </form>
+  </div>
+  <div style="position:sticky;top:90px">
+    <h3 data-i="prev">Markdown generado</h3>
+    <pre id="out"></pre>
+    <p class="warn" id="outW"></p>
+    <div class="tools"><button class="pri" id="copyMd" data-i="copy">Copiar markdown</button><a class="btn" id="gh" href="#" data-i="gh">Proponer en GitHub</a></div>
+  </div>
+</div></section>
+
+<section class="band" id="planes"><div class="wrap">
+  <h2 data-i="plH">Planes: empieza gratis, crece a Premium</h2>
+  <p class="lede" data-i="plL">Lo abierto y comunitario es gratis. Lo privado, verificado, comparativo y a escala es Premium. Nunca vendemos sistemas de pensamiento individuales ni analizamos a personas privadas.</p>
+  <div class="plans">
+    <div class="plan"><h3 data-i="p1">Gratis</h3><div class="price">$0</div>
+      <ul><li data-i="p1a">Consulta todo el repositorio y su markdown</li><li data-i="p1b">Mapa SPH e "Identifica tu SPH"</li><li data-i="p1c">Vota y aporta hechos en el Laboratorio</li><li data-i="p1d">Análisis con N3: con código de acceso por WhatsApp</li></ul>
+      <a class="btn" href="#mi-sph" data-i="p1cta">Empezar gratis</a></div>
+    <div class="plan"><h3 data-i="p2">Premium</h3><div class="price sm" data-i="p2p">Individual</div>
+      <ul><li data-i="p2a">Análisis ilimitados</li><li data-i="p2b">Comparación entre IAs: ChatGPT, Gemini, Claude…</li><li data-i="p2c">Tu SPH privado y su evolución en el tiempo</li><li data-i="p2d">Afinidad SPH × SPA: qué IA y qué forma de pedirle encajan contigo</li><li data-i="p2e">Exporta a PDF</li></ul>
+      <a class="btn wa" href="https://wa.me/525529050452?text=Quiero%20Pang3a%20para%20mi%20negocio" target="_blank" rel="noopener" data-wa data-i="pcta">Quiero Pang3a para mi negocio</a></div>
+    <div class="plan hot"><span class="tag" data-i="p3t">Para empresas</span><h3 data-i="p3">Negocio</h3><div class="price sm" data-i="p3p">Equipos y organizaciones</div>
+      <ul><li data-i="p3a">SPH de líderes y equipos, con consentimiento</li><li data-i="p3b">Compatibilidad entre SPH y con agentes de IA</li><li data-i="p3c">Resistencia al cambio leída como síntoma (Prosci)</li><li data-i="p3d">Diseño de agentes según el SPH de cada directivo</li><li data-i="p3e">Espacio privado de la empresa</li></ul>
+      <a class="btn wa" href="https://wa.me/525529050452?text=Quiero%20Pang3a%20para%20mi%20negocio" target="_blank" rel="noopener" data-wa data-i="pcta">Quiero Pang3a para mi negocio</a></div>
+    <div class="plan"><h3 data-i="p4">API, datos y certificación</h3><div class="price sm" data-i="p4p">A la medida</div>
+      <ul><li data-i="p4a">API de sistemas verificados con hechos H1</li><li data-i="p4b">Reportes: qué SPA entiende mejor cada tipo de mente</li><li data-i="p4c">Certificación de Curador Pang3a · Thinktech</li><li data-i="p4d">Consultoría SPH empresarial y conferencias</li></ul>
+      <a class="btn wa" href="https://wa.me/525529050452?text=Quiero%20Pang3a%20para%20mi%20negocio" target="_blank" rel="noopener" data-wa data-i="pcta">Quiero Pang3a para mi negocio</a></div>
+  </div>
+  <p class="meta" style="margin-top:16px"><span data-i="plWa">Planes de pago por WhatsApp:</span> <b style="font-weight:400;white-space:nowrap">+52 55 2905 0452</b> · <span data-i="plMsg">mensaje: "Quiero Pang3a para mi negocio"</span></p>
+</div></section>
+
+<section class="band" id="agentes" style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap two">
+  <div>
+    <h2 data-i="ag">Para agentes de IA</h2>
+    <p class="lede" data-i="agL">Pang3a está hecho para ser consultado por otras IAs. Cada sistema es un archivo markdown con un resumen en inglés, rasgos con su solidez y la evidencia que los sostiene.</p>
+    <div class="ep" id="eps"></div>
+  </div>
+  <div>
+    <h3 data-i="agP">Instrucción para tu agente</h3>
+    <pre id="agentPrompt"></pre>
+    <button id="copyP" data-i="copyP">Copiar instrucción</button>
+  </div>
+</div></section>
+
+<section class="band" id="metodo"><div class="wrap two">
+  <div>
+    <h2 data-i="met">Método Thinktech</h2>
+    <p class="lede"><span data-i="metL">Thinktech es la metacognición tecnológica para observar sistemas de pensamiento.</span> <a href="https://neuronamagazine.com/que-es-thinktech/" data-i="read">Leer qué es Thinktech</a></p>
+    <ol class="steps">
+      <li><span data-i="s1"><b>Objetivación.</b> Dar forma sinestésica al sistema para poder observarlo.</span></li>
+      <li><span data-i="s2"><b>Significados y símbolos.</b> Qué significa cada señal para ese sistema.</span></li>
+      <li><span data-i="s3"><b>Ingredientes.</b> Miedos, sesgos, paradigmas y tabúes.</span></li>
+      <li><span data-i="s4"><b>Construcción del sistema.</b> Rasgos con evidencia; conductas leídas como síntoma.</span></li>
+      <li><span data-i="s5"><b>Plan de acción.</b> Qué inhibir, qué impulsar, cómo interactuar sin juzgar.</span></li>
+    </ol>
+  </div>
+  <div>
+    <h3 data-i="pes">Hechos frente a palabras</h3>
+    <table><thead><tr><th data-i="t1">Tipo</th><th data-i="t2">Qué es</th><th class="n" data-i="t3">Peso</th></tr></thead><tbody>
+      <tr><td><span class="f f-H1">H1</span></td><td data-i="w1">Hecho verificable con fuente pública</td><td class="n">1.0</td></tr>
+      <tr><td><span class="f f-H2">H2</span></td><td data-i="w2">Hecho observado con fecha y contexto</td><td class="n">0.6</td></tr>
+      <tr><td><span class="f f-P">P</span></td><td data-i="w3">Palabra o declaración</td><td class="n">0.25</td></tr>
+      <tr><td><span class="f f-I">I</span></td><td data-i="w4">Inferencia del observador</td><td class="n">0.1</td></tr>
+    </tbody></table>
+    <p class="meta" style="margin-top:14px" data-i="eth">Un SPH de una persona privada solo se publica con su autoobservación o su consentimiento. Pang3a describe; no diagnostica, no expone, no perfila para manipular.</p>
+  </div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <a class="n3" href="https://n3labs.potenttial.site/" aria-label="N3 Labs · Thinktech IA Laboratory"><img src="data:image/png;base64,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" alt="N3 · Thinktech IA Laboratory" width="310" height="130"></a>
+  <p style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><a class="btn wa" href="https://wa.me/525529050452?text=Quiero%20Pang3a%20para%20mi%20negocio" target="_blank" rel="noopener" data-wa data-i="pcta">Quiero Pang3a para mi negocio</a><span style="white-space:nowrap">WhatsApp +52 55 2905 0452</span></p>
+  <p><span data-i="foot">Una iniciativa Thinktech · N3 Labs · Potenttial Group.</span> <a href="CONTRIBUTING.md" style="color:#eef0f2" data-i="rules">Reglas para contribuir</a></p>
+</div></footer>
+
+<dialog id="dlg" aria-label="Sistema de pensamiento">
+  <div class="dhead"><button id="close" aria-label="Cerrar">← <span data-i="back">Volver</span></button><button id="cpMd" data-i="copy">Copiar markdown</button><a class="btn" id="raw" target="_blank" rel="noopener" data-i="raw">Ver .md</a></div>
+  <div class="dbody"><div id="chips" class="chips"></div><div id="rasgosV"></div><div class="md" id="md"></div></div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const REPO = 'https://github.com/potenttial/pang3a';
+const BASE = new URL('.', location.href).href.startsWith('http') ? new URL('.', location.href).href : 'https://potenttial.github.io/pang3a/';
+const W = {H1:1,H2:.6,P:.25,I:.1};
+const T = {SPH:{c:'var(--sph)',es:'Humano',en:'Human'},SPAn:{c:'var(--span)',es:'Animal',en:'Animal'},SPA:{c:'var(--spa)',es:'Artificial',en:'Artificial'},SP:{c:'var(--sp)',es:'Otros',en:'Other'}};
+const FAM = {SPB:{c:'var(--spb)',es:'Biológico',en:'Biological',tipos:['SPH','SPAn']},SPA:{tipos:['SPA']},SP:{tipos:['SP']}};
+const famOf = t => t === 'SPH' || t === 'SPAn' ? 'SPB' : t;
+const CONS = {SPH:['autoobservacion','consentido','figura-publica','arquetipo'],SPAn:['no-aplica'],SPA:['no-aplica'],SP:['no-aplica','consentido','figura-publica','arquetipo','autoobservacion']};
+const SOL = {'sólido':'s','sostenido':'o','hipótesis':'h'};
+const EN = {tag:'Collection of systems of thought',nav1:'Repository',nav2:'Contribute',nav3:'For agents',nav4:'Method',h1:'Understand how others think, without judging.',
+ lede:'Pang3a is an open repository of thinking systems —biological (human and animal), artificial and other— built on Thinktech, with Curioxoma as its foundation. Here behavior is a symptom of the system, not an isolated phenomenon, and facts outweigh words.',
+ cta1:'Explore systems',cta2:'Contribute a system',repo:'Thinking systems repository',feed:'Contribute to a system',
+ feedL:'Every trait must rest on evidence. A verifiable fact (H1) weighs 1.0; a word or statement, 0.25. The form builds the markdown and sends it for review on GitHub.',
+ mode:'What are you contributing?',m1:'A new system',m2:'Evidence for an existing system',tipo:'System type',cons:'Consent',nom:'System name (ES)',res:'Summary: how it prioritizes, filters and decides',
+ obj:'1. Objectification (shape, color, texture, sound)',ing:'3. Ingredients: fears, biases, paradigms, taboos',pcx:'Curioxoma Questions: questions that lead from the behavior to the system (one per line)',ras:'System traits',addR:'+ Trait',con:'Behaviors as symptoms',addC:'+ Behavior',
+ sis:'System',evi:'Evidence',addE:'+ Evidence',aut:'Your name or alias (author)',prev:'Generated markdown',copy:'Copy markdown',gh:'Propose on GitHub',
+ ag:'For AI agents',agL:'Pang3a is built to be queried by other AIs. Each system is a markdown file with an English summary, traits with their solidity and the evidence behind them.',
+ agP:'Instruction for your agent',copyP:'Copy instruction',met:'Thinktech method',metL:'Thinktech is technological metacognition to observe thinking systems.',read:'Read what Thinktech is',
+ s1:'<b>Objectification.</b> Give the system a synesthetic shape so it can be observed.',s2:'<b>Meanings and symbols.</b> What each signal means to that system.',s3:'<b>Ingredients.</b> Fears, biases, paradigms and taboos.',
+ s4:'<b>Building the system.</b> Traits with evidence; behaviors read as symptoms.',s5:'<b>Action plan.</b> What to inhibit, what to boost, how to interact without judging.',
+ pes:'Facts versus words',t1:'Type',t2:'What it is',t3:'Weight',w1:'Verifiable fact with public source',w2:'Observed fact with date and context',w3:'Word or statement',w4:'Observer inference',
+ eth:'A private person\'s SPH is published only through self-observation or with their consent. Pang3a describes; it does not diagnose, expose or profile to manipulate.',
+ ofi:'Role: what this system does',bioH:'SPB: animals have language too',bioL:'SPB brings together SPH (humans) and SPAn (animals) because both think with signs. <b>Biosemiotics</b> —from Greek <i>bios</i>, life, and <i>semeion</i>, sign— studies how living beings produce and interpret signs inside their bodies, between individuals and across species. Human language is one way of using signs, not the only one.',bioP:'That is why in Pang3a a dance, an alarm call or a scent is read as a message within a sign system, not as "anger" or "aggression". Functional judgment, not moral.',bioMd:'Read the concept in markdown',ev1:'Bees: the waggle dance encodes direction and distance to food.',ev2:'Vervet monkeys: distinct alarms for leopard, eagle and snake; on hearing a recording they respond as if the predator were there.',ev3:'Japanese tits: combine calls with an ordering rule (ABC-D); reversed, it barely triggers a response.',ev4:'Nuance: later studies show these signals bear little resemblance to human words. "Language" here means each species\' sign system.',navM:'My SPH',miH:'Identify your SPH',miL:'Mapa SPH is the Thinktech ThinkIA to observe your mind: your thinking type, paradigms, cognitive biases and natural fears. Take it in 5 minutes and bring your result to Pang3a as self-observation.',c1:'Thoughts',c1d:'the premises and deductions you reason with.',c2:'Emotions',c2d:'how you calibrate the impact of your decisions.',c3:'Paradigms',c3d:'the beliefs you use to interpret reality.',c4:'Fears',c4d:'cognitive barriers and risks to recognize.',c5:'Values',c5d:'non-negotiable principles that govern your ethics.',miCta:'Take the Mapa SPH test · 5 min',miNote:'A test is what you say about yourself (a word, weight 0.25). Add a dated fact so your SPH gains solidity. Nothing is stored on the site: you decide whether to publish it.',mA:'Alias (no need to use your name)',mT:'Your thinking type per Mapa SPH',mO:'Role',mS:'Which SPA (AI) do you identify with most?',mH:'A fact that shows it (what you did, when)',navL:'Lab',labH:'Lab: request an analysis and rate how accurate it is',labL:'An AI (an SPA) proposes the thinking system of an animal, a role or a public figure. You and the community rate each trait. What the AI says enters as inference (weight 0.1); only the facts you add make it solid.',labQ:'What do you want to analyze?',lo1:'An animal and its role (SPAn)',lo2:'A person by their role · archetype (SPH)',lo3:'A public figure (SPH)',lo4:'An AI or agent (SPA)',lo5:'Another system: organization, market… (SP)',labS:'Subject',labO:'Role (optional)',labPub:'I confirm this is a public figure and only their public role will be analyzed, with public facts, no health or private life.',labPriv:'Private people are not analyzed by name. For that, use "Identify your SPH" (self-observation).',labGo:'Analyze with N3',labRec:'Recent analyses',labRank:'Which SPA understands other minds best?',navP:'Plans',plH:'Plans: start free, grow into Premium',plL:'What is open and community-built is free. What is private, verified, comparative and at scale is Premium. We never sell individual thinking systems or analyze private people.',p1:'Free',p1a:'Browse the whole repository and its markdown',p1b:'Mapa SPH and "Identify your SPH"',p1c:'Vote and add facts in the Lab',p1d:'Analyses with N3: with an access code via WhatsApp',p1cta:'Start free',p2:'Premium',p2p:'Individual',p2a:'Unlimited analyses',p2b:'Compare AIs: ChatGPT, Gemini, Claude…',p2c:'Your private SPH and how it evolves',p2d:'SPH × SPA fit: which AI, and how to prompt it, suits you',p2e:'Export to PDF',p3t:'For companies',p3:'Business',p3p:'Teams and organizations',p3a:'SPH of leaders and teams, with consent',p3b:'Compatibility between SPHs and with AI agents',p3c:'Resistance to change read as a symptom (Prosci)',p3d:'Agent design based on each executive\'s SPH',p3e:'Private company workspace',p4:'API, data and certification',p4p:'Tailored',p4a:'API of systems verified with H1 facts',p4b:'Reports: which SPA best understands each kind of mind',p4c:'Pang3a · Thinktech Curator certification',p4d:'Enterprise SPH consulting and keynotes',pcta:'I want Pang3a for my business',plWa:'Paid plans via WhatsApp:',plMsg:'message: "I want Pang3a for my business"',gateTxt:'Analysis with N3 is by invitation. Message us on WhatsApp to get your access code.',gatePh:'Access code',gateGo:'Enter',gateOut:'Lock access',admH:'Access codes',admL:'Create a code for each person who contacts you and share it on WhatsApp. You can revoke it anytime.',admNew:'Generate code',cxH:'The foundation of Pang3a: Curioxoma',cxL:'Curioxoma is sustained curiosity that defeats indifference. In Pang3a it is the starting point: faced with a behavior we do not ask "what is wrong with them?" but "what system produces this behavior?". The right questions replace judgment.',cxP:'Judging is a form of indifference: it generalizes and closes the question. Curiosity leads from the behavior, which is only a symptom, to the thinking system that produces it. That is why every Pang3a system includes its Curioxoma Questions.',cxT:'Curioxoma Test (CXI)',cxMd:'Concept in markdown',cxJ:'From judgment to question',j1:'"He is lazy."',q1:'What is his system protecting by not acting?',j2:'"The AI lies."',q2:'What part of my question made that answer plausible?',j3:'"That dog is aggressive."',q3:'What signal is it reading that I cannot see?',j4:'"She cannot decide."',q4:'What loss is she trying to avoid by postponing?',cxN:'The enemy is not error, it is indifference: outward (exo) and inward (endo).',foot:'A Thinktech · N3 Labs · Potenttial Group initiative.',rules:'Contribution rules',back:'Back',raw:'View .md',search:'Search system, trait or behavior'};
+let lang = 'es', data = [], filt = 'all', mdCache = {}, current = null;
+const ES = {}; document.querySelectorAll('[data-i]').forEach(e => ES[e.dataset.i] = e.innerHTML); ES.search = $('#q').placeholder;
+ES.gatePh = 'Código de acceso';
+const tr = k => lang === 'en' ? (EN[k] ?? ES[k]) : ES[k];
+const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 1600); };
+const copy = async txt => { try { await navigator.clipboard.writeText(txt); toast(lang === 'en' ? 'Copied' : 'Copiado'); } catch { toast(lang === 'en' ? 'Select and copy manually' : 'Selecciona y copia manualmente'); } };
+
+/* Atlas: SPB (con SPH y SPAn dentro), SPA y la isla SP */
+const col = t => (FAM[t] && FAM[t].c) || T[t].c;
+const NAMES = {SPB:{es:'Sistemas de Pensamiento Biológico',en:'Biological Thinking Systems'},SPH:{es:'Sistema de Pensamiento Humano',en:'Human Thinking System'},
+  SPAn:{es:'Sistema de Pensamiento Animal',en:'Animal Thinking System'},SPA:{es:'Sistema de Pensamiento Artificial',en:'Artificial Thinking System'},SP:{es:'Otros sistemas de pensamiento',en:'Other thinking systems'}};
+const TS = [{t:'SPB',w:1.2,sp:.18,ph:0},{t:'SPH',w:1.7,sp:.5,ph:1},{t:'SPAn',w:1.7,sp:-.42,ph:2},{t:'SPA',w:1.7,sp:.35,ph:3},{t:'SP',w:1.7,sp:-.3,ph:4}];
+const LAY = {wide:{vb:'0 0 640 480',g:[205,215],gr:200,SPB:[205,205,245,438],SPH:[205,112,58,178],SPAn:[205,272,58,338],SPA:[505,128,138,262],SP:[505,390,64,458],
+    ia:{xs:[437,505,573],ys:[104,160]}},
+  narrow:{vb:'0 0 360 910',g:[180,200],gr:180,SPB:[180,190,235,410],SPH:[180,102,56,168],SPAn:[180,258,56,324],SPA:[180,575,150,730],SP:[180,830,68,888],
+    ia:{xs:[100,180,260],ys:[548,606]}}};
+const IAS = [{n:'ChatGPT',f:'OpenAI',t:'Flexible-Divergente',d:'Abre ramas y se adapta a ti.'},{n:'Gemini',f:'Google',t:'Asociativo-Integrador',d:'Une fuentes y formatos en un solo hub.'},
+  {n:'Claude',f:'Anthropic',t:'Reflexivo-Metacognitivo',d:'Evalúa, monitorea el error y regresa.'},{n:'Meta AI',f:'Meta',t:'Social-Mentalizador',d:'Piensa desde tus relaciones.'},
+  {n:'Copilot',f:'Microsoft',t:'Ejecutivo-Procedimental',d:'Ejecuta paso a paso dentro de tu trabajo.'},{n:'Perplexity',f:'Perplexity AI',t:'',d:''}];
+let lay = 'wide';
+function layout() { const n = $('#atlas').clientWidth < 520 ? 'narrow' : 'wide', L = LAY[n]; lay = n; $('#atlas').setAttribute('viewBox', L.vb);
+  const gl = $('#atlas circle'); gl.setAttribute('cx', L.g[0]); gl.setAttribute('cy', L.g[1]); gl.setAttribute('r', L.gr);
+  TS.forEach(o => { [o.x, o.y, o.R, o.ly] = L[o.t]; const g = document.querySelector(`#tess .tg[data-t="${o.t}"]`); if (!g) return;
+    g.querySelector('circle').setAttribute('cx', o.x); g.querySelector('circle').setAttribute('cy', o.y); g.querySelector('circle').setAttribute('r', o.R * .55);
+    g.querySelectorAll('text').forEach((tx, i) => { tx.setAttribute('x', o.x); tx.setAttribute('y', o.ly + i * 17); }); });
+  $('#ias').innerHTML = IAS.map((m, i) => `<g class="ia" data-i="${i}" tabindex="0" role="button" aria-label="${esc(m.n)}"><circle r="16" fill="transparent"/><circle r="9" fill="var(--red)" opacity=".18"/><circle class="c" r="6" fill="var(--red)" stroke="var(--bg)" stroke-width="2"/><text y="23" text-anchor="middle" style="font-size:13px;font-weight:400;fill:var(--ink)">${esc(m.n)}</text></g>`).join('');
+  frame(now);
+  drawDots(); }
+TS.forEach(o => { [o.x, o.y, o.R, o.ly] = LAY.wide[o.t]; });
+const V4 = [...Array(16)].map((_, i) => [0, 1, 2, 3].map(b => (i >> b & 1) ? 1 : -1));
+const E4 = []; V4.forEach((a, i) => V4.forEach((b, j) => { if (i < j && a.filter((v, k) => v !== b[k]).length === 1) E4.push([i, j]); }));
+$('#tess').innerHTML = TS.map(o => `<g class="tg" data-t="${o.t}" tabindex="0" role="button"><circle cx="${o.x}" cy="${o.y}" r="${o.R * .55}" fill="transparent"/><path id="tp-${o.t}" fill="none" stroke="${col(o.t)}" stroke-width="${o.w}" stroke-opacity="${o.t === 'SPB' ? .55 : .95}" stroke-linecap="round"/>
+  <text x="${o.x}" y="${o.ly}" text-anchor="middle" style="font-size:${o.t === 'SPB' ? 22 : 19}px;font-weight:400;fill:${o.t === 'SPB' ? 'var(--ink)' : col(o.t)}">${o.t}<tspan class="cnt" dx="6" style="font-size:13px;font-weight:300;fill:var(--mute)"></tspan></text>
+  <text class="nm" x="${o.x}" y="${o.ly + 17}" text-anchor="middle" style="font-size:13px;font-weight:300;fill:var(--mute)"></text></g>`).join('');
+/* Cada IA viaja sobre uno de los 6 semiejes del teseracto SPA (±x, ±y, ±z): entra y sale por su eje */
+const IA_AXES = [[-1, 0, 0], [1, 0, 0], [0, -1, 0], [0, 1, 0], [0, 0, -1], [0, 0, 1]];
+function placeIAs(pr, t) {
+  document.querySelectorAll('#ias .ia').forEach((g, i) => { const d = IA_AXES[i], r = still ? 1.9 : 1.45 + .7 * (Math.sin(t * .5 + i * 1.05) + 1) / 2, [x, y] = pr([d[0] * r, d[1] * r, d[2] * r, 0]);
+    g.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`); });
+}
+function frame(t) {
+  for (const o of TS) {
+    const a = t * o.sp + o.ph + (o.ux || 0), ca = Math.cos(a), sa = Math.sin(a), yb = .62 + Math.sin(t * .15 + o.ph) * .25 + (o.uy || 0), cy = Math.cos(yb), sy = Math.sin(yb), cx = Math.cos(.42), sx = Math.sin(.42);
+    const pr = ([x, y, z, w]) => { const X4 = x * ca - w * sa, W = x * sa + w * ca, k = 1.6 / (3 - W);
+      let X = X4 * k, Y = y * k, Z = z * k; [X, Z] = [X * cy + Z * sy, -X * sy + Z * cy]; [Y, Z] = [Y * cx - Z * sx, Y * sx + Z * cx];
+      const q = o.R * .72 * 4 / (5 - Z); return [o.x + X * q, o.y + Y * q]; };
+    const P = V4.map(pr);
+    if (o.t === 'SPA') placeIAs(pr, t);
+    document.getElementById('tp-' + o.t).setAttribute('d', E4.map(([i, j]) => `M${P[i][0].toFixed(1)} ${P[i][1].toFixed(1)}L${P[j][0].toFixed(1)} ${P[j][1].toFixed(1)}`).join(''));
+  }
+}
+new ResizeObserver(layout).observe($('#atlas'));
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let now = 1.2;
+if (still) frame(now); else { const loop = ms => { now = ms / 1000; TS.forEach(o => { if (o.vx) { o.ux = (o.ux || 0) + o.vx; o.vx *= .94; if (Math.abs(o.vx) < .0005) o.vx = 0; } }); frame(now); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+const goT = t => { setFilter(t); location.hash = 'repositorio'; };
+/* Teseractos táctiles: arrastra para girar en 4D, toca para filtrar */
+let drag = null;
+$('#tess').addEventListener('pointerdown', e => { const g = e.target.closest('.tg'); if (!g) return; const o = TS.find(x => x.t === g.dataset.t);
+  drag = {o, g, x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, moved: false}; o.vx = 0; try { g.setPointerCapture(e.pointerId); } catch {} });
+$('#tess').addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y, o = drag.o;
+  o.ux = (o.ux || 0) + dx * .012; o.uy = Math.max(-1.1, Math.min(1.1, (o.uy || 0) + (e.pointerType === 'touch' ? 0 : dy * .008))); o.vx = dx * .006;
+  drag.x = e.clientX; drag.y = e.clientY; if (Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) > 6) drag.moved = true; if (still) frame(now); });
+const endDrag = e => { if (!drag) return; const d = drag; drag = null; if (!d.moved && e.type === 'pointerup') goT(d.g.dataset.t); if (still) d.o.vx = 0; };
+$('#tess').addEventListener('pointerup', endDrag); $('#tess').addEventListener('pointercancel', endDrag);
+/* IAs dentro de SPA */
+let iaSel = null;
+function showIA(i) { iaSel = i; const m = IAS[i];
+  $('#cap').innerHTML = `<b>${esc(m.n)}</b> · ${esc(m.f)}${m.t ? ` · SPA <b>${esc(m.t)}</b> — ${esc(m.d)} <span style="white-space:nowrap">(Mapa SPH)</span>` : ` · ${lang === 'en' ? 'not yet labeled in Mapa SPH' : 'aún sin etiqueta en Mapa SPH'}`}<br><button type="button" id="regIA">${lang === 'en' ? 'Register this SPA' : 'Registrar este SPA'}</button>`; }
+function capHint() { if (iaSel === null) $('#cap').textContent = lang === 'en' ? 'Drag a tesseract to rotate it in 4D · red dots travel along its axes: tap one to see how that AI thinks' : 'Arrastra un teseracto para girarlo en 4D · los puntos rojos viajan por sus ejes: toca uno para ver cómo piensa esa IA'; else showIA(iaSel); }
+$('#ias').addEventListener('click', e => { const g = e.target.closest('.ia'); if (g) showIA(+g.dataset.i); });
+$('#ias').addEventListener('keydown', e => { const g = e.target.closest('.ia'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); showIA(+g.dataset.i); } });
+$('#cap').addEventListener('click', e => { if (e.target.id !== 'regIA') return; const m = IAS[iaSel];
+  $('#mode').value = 'nuevo'; $('#nuevo').hidden = false; $('#existente').hidden = true; $('#tipo').value = 'SPA'; fillCons();
+  $('#nombre').value = `${m.n} (${m.f})`; $('#oficio').value = 'asistente conversacional';
+  $('#resumen').value = m.t ? `Etiqueta Mapa SPH: ${m.t}. ${m.d}` : ''; build(); location.hash = 'alimentar'; });
+$('#tess').addEventListener('keydown', e => { const g = e.target.closest('.tg'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); goT(g.dataset.t); } });
+function drawDots() {
+  document.querySelectorAll('#tess .tg').forEach(g => { const t = g.dataset.t, n = data.filter(x => x.tipo === t || famOf(x.tipo) === t).length, nm = g.querySelector('.nm'), full = NAMES[t][lang];
+    nm.textContent = full; g.querySelector('.cnt').textContent = '· ' + n;
+    g.setAttribute('aria-label', `${t}: ${NAMES[t][lang]} (${n})`); });
+}
+
+/* Catálogo */
+function meter(s) { const c = s.conteo || {}, h = (c.H1 || 0) * W.H1 + (c.H2 || 0) * W.H2, w = (c.P || 0) * W.P + (c.I || 0) * W.I, t = h + w || 1;
+  return `<div class="meter" title="hechos ${Math.round(h / t * 100)}%"><i style="width:${h / t * 100}%;background:var(--span)"></i><i style="width:${w / t * 100}%;background:var(--red)"></i></div>`; }
+function setFilter(f) { filt = f; renderFilters(); renderGrid(); }
+function renderFilters() {
+  $('#filters').innerHTML = [['all', lang === 'en' ? 'All' : 'Todos'], ['SPB', `SPB · ${FAM.SPB[lang]}`], ['SPH', `SPH · ${T.SPH[lang]}`], ['SPAn', `SPAn · ${T.SPAn[lang]}`], ['SPA', `SPA · ${T.SPA[lang]}`], ['SP', `SP · ${T.SP[lang]}`]]
+    .map(([k, n]) => `<button class="pill" aria-pressed="${filt === k}" data-f="${k}" ${k === 'SPH' || k === 'SPAn' ? 'style="margin-left:-2px"' : ''}>${k !== 'all' ? `<span class="sw" style="background:${col(k)}"></span>` : ''}${esc(n)}</button>`).join('');
+}
+$('#filters').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b) setFilter(b.dataset.f); });
+function renderGrid() {
+  const q = $('#q').value.toLowerCase().trim();
+  const list = data.filter(s => (filt === 'all' || s.tipo === filt || famOf(s.tipo) === filt) && (!q || JSON.stringify(s).toLowerCase().includes(q)));
+  $('#grid').innerHTML = list.length ? list.map(s => `<button class="card" data-id="${esc(s.id)}">
+    <span class="meta"><span class="sw" style="background:${T[s.tipo]?.c}"></span>${famOf(s.tipo) !== s.tipo ? famOf(s.tipo) + ' › ' : ''}${esc(s.tipo)}${s.oficio ? ' · ' + esc(s.oficio) : ''} · ${esc(s.consentimiento)}</span>
+    <h3>${esc(lang === 'en' ? s.nombre_en || s.nombre : s.nombre)}</h3>
+    <span style="color:var(--mute);font-size:15px">${esc(lang === 'en' ? s.summary_en || s.resumen : s.resumen)}</span>
+    ${meter(s)}<span class="meta">${lang === 'en' ? 'Facts index' : 'Índice de hechos'} ${Math.round(s.indice_hechos * 100)}% · ${s.rasgos.length} ${lang === 'en' ? 'traits' : 'rasgos'} · ${s.conductas.length} ${lang === 'en' ? 'symptoms' : 'síntomas'}</span></button>`).join('')
+    : `<p class="empty">${lang === 'en' ? 'No systems match. Contribute the first one.' : 'Ningún sistema coincide. Aporta el primero.'}</p>`;
+}
+$('#grid').addEventListener('click', e => { const c = e.target.closest('.card'); if (c) location.hash = c.dataset.id; });
+$('#q').addEventListener('input', renderGrid);
+
+/* Ficha */
+function prep(md) {
+  return md.replace(/^---\n[\s\S]*?\n---\n/, '')
+    .replace(/\[(\w+)::\s*([^\]]*)\]/g, (m, k, v) => v.trim() ? `<span class="f f-${esc(k)}${k === 'tipo' ? ' f-' + esc(v.trim()) : ''}">${k === 'fuente' && /^https?:\/\//.test(v.trim()) ? `<a href="${esc(v.trim())}" target="_blank" rel="noopener">${esc(v.trim())}</a>` : esc(v.trim())}</span>` : '')
+    .replace(/\[\[([^\]|#]+)\]\]/g, (m, id) => `[${id.trim()}](#${id.trim()})`);
+}
+async function open(id) {
+  const s = data.find(x => x.id === id); if (!s) return;
+  current = s; const dlg = $('#dlg'); if (!dlg.open) dlg.showModal();
+  $('#raw').href = s.md;
+  $('#chips').innerHTML = [(famOf(s.tipo) !== s.tipo ? famOf(s.tipo) + ' › ' : '') + s.tipo + ' · ' + T[s.tipo][lang], ...(s.oficio ? [(lang === 'en' ? 'Role: ' : 'Oficio: ') + s.oficio] : []), s.consentimiento, 'v' + s.version, (lang === 'en' ? 'Facts ' : 'Hechos ') + Math.round(s.indice_hechos * 100) + '%', s.estado]
+    .map(c => `<span class="f">${esc(c)}</span>`).join('');
+  $('#rasgosV').innerHTML = s.rasgos.length ? `<table><thead><tr><th>${lang === 'en' ? 'Trait' : 'Rasgo'}</th><th>${lang === 'en' ? 'Layer' : 'Capa'}</th><th class="n">${lang === 'en' ? 'Weight' : 'Peso'}</th></tr></thead><tbody>${s.rasgos.map(r => `<tr><td>${esc(r.rasgo)}<span class="sol sol-${SOL[r.solidez]}">${esc(r.solidez)}</span></td><td>${esc(r.capa)}</td><td class="n">${r.peso}</td></tr>`).join('')}</tbody></table>` : '';
+  $('#md').innerHTML = `<p class="meta">…</p>`;
+  try {
+    const txt = mdCache[id] ??= await (await fetch(s.md)).text();
+    $('#md').innerHTML = DOMPurify.sanitize(marked.parse(prep(txt)), {ADD_ATTR: ['target']});
+  } catch { $('#md').innerHTML = `<p class="warn">${lang === 'en' ? 'Could not load the file.' : 'No se pudo cargar el archivo.'}</p>`; }
+  $('.dbody').scrollTop = 0;
+}
+$('#close').onclick = () => { $('#dlg').close(); };
+$('#dlg').addEventListener('close', () => { if (data.some(s => s.id === location.hash.slice(1))) history.replaceState(null, '', '#repositorio'); current = null; });
+$('#cpMd').onclick = async () => { if (current) copy(mdCache[current.id] ?? await (await fetch(current.md)).text()); };
+$('#md').addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && data.some(s => '#' + s.id === a.getAttribute('href'))) { e.preventDefault(); location.hash = a.getAttribute('href').slice(1); } });
+const route = () => { const h = location.hash.slice(1); if (data.some(s => s.id === h)) open(h); else if ($('#dlg').open) $('#dlg').close(); };
+addEventListener('hashchange', route);
+
+/* Formulario */
+const ROWS = {
+  evidencia: () => `<div class="row" data-r="evidencia"><select data-k="tipo"><option>H1</option><option>H2</option><option>P</option><option>I</option></select>
+    <textarea data-k="texto" placeholder="${lang === 'en' ? 'What happened (fact) or what was said (word)' : 'Qué pasó (hecho) o qué se dijo (palabra)'}"></textarea><button type="button" data-del aria-label="Quitar">×</button>
+    <input class="full" data-k="fuente" placeholder="${lang === 'en' ? 'Source (URL required for H1)' : 'Fuente (URL obligatoria para H1)'}"><input class="full" data-k="fecha" type="date" aria-label="Fecha"></div>`,
+  rasgos: () => `<div class="row" data-r="rasgos"><select data-k="capa"><option>principio</option><option>filtro</option><option>patron</option><option>disparador</option></select>
+    <input data-k="rasgo" placeholder="${lang === 'en' ? 'Trait' : 'Rasgo'}"><button type="button" data-del aria-label="Quitar">×</button><input class="full" data-k="evidencia" placeholder="${lang === 'en' ? 'Evidence ids: E1, E2' : 'Ids de evidencia: E1, E2'}"></div>`,
+  conductas: () => `<div class="row" data-r="conductas"><span class="meta">${lang === 'en' ? 'behavior' : 'conducta'}</span>
+    <input data-k="conducta" placeholder="${lang === 'en' ? 'Observable behavior' : 'Conducta observable'}"><button type="button" data-del aria-label="Quitar">×</button><input class="full" data-k="sintoma_de" placeholder="${lang === 'en' ? 'Symptom of (system component)' : 'Síntoma de (componente del sistema)'}"><input class="full" data-k="evidencia" placeholder="E1"></div>`};
+const add = k => $('#' + k).insertAdjacentHTML('beforeend', ROWS[k]());
+const rows = k => [...document.querySelectorAll(`#${k} .row`)].map(r => Object.fromEntries([...r.querySelectorAll('[data-k]')].map(i => [i.dataset.k, i.value.trim()])));
+const slug = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
+const fillOficioPh = () => { const t = $('#tipo').value; $('#oficio').placeholder = (lang === 'en' ? 'E.g. ' : 'Ej. ') + OFICIOS[t].slice(0, 3).join(', '); };
+const OFICIOS = {SPH:['político','taxista','mesero','médico','maestro','vendedor','directivo (C-level)','emprendedor','abogado','ingeniero','deportista','artista','periodista','agricultor','policía'],
+  SPAn:['hormiga soldado (defiende)','hormiga nodriza (cuida larvas)','hormiga forrajera','hormiga reina','abeja exploradora','abeja guardiana','abeja nodriza','perro pastor','perro guía','delfín cazador','loro','cuervo'],
+  SPA:['agente orquestador','agente meta-orquestador','agente vertical','scraper','automatizador','chatbot de atención','recomendador','clasificador','agente de código','agente de investigación','asistente conversacional'],
+  SP:['organización','equipo','mercado','comunidad','ecosistema','ciudad','movimiento social']};
+const CONS_TXT = {
+  autoobservacion:{es:['Soy yo (autoobservación)','Tú describes tu propio sistema de pensamiento.'],en:['It\'s me (self-observation)','You describe your own thinking system.']},
+  consentido:{es:['La persona lo autorizó','Describes a otra persona y ella aprobó por escrito que se documente.'],en:['The person authorized it','You describe someone else and they approved it in writing.']},
+  'figura-publica':{es:['Figura pública: solo hechos públicos','Solo hechos públicos y verificables de su rol público. Nada de salud ni vida privada.'],en:['Public figure: public facts only','Only public, verifiable facts about their public role. No health or private life.']},
+  arquetipo:{es:['Arquetipo: no es una persona real','Un patrón compuesto con fines didácticos; no describe a nadie en particular.'],en:['Archetype: not a real person','A composite pattern for teaching; it describes no one in particular.']},
+  'no-aplica':{es:['No aplica (no es una persona)','Animales, IAs y sistemas que no describen a una persona no requieren permiso.'],en:['Not applicable (not a person)','Animals, AIs and systems that do not describe a person need no permission.']}};
+const consHelp = () => { const c = CONS_TXT[$('#cons').value]; $('#consW').textContent = c ? c[lang][1] : ''; };
+function fillCons() { const t = $('#tipo').value, cur = $('#cons').value; $('#cons').innerHTML = CONS[t].map(c => `<option value="${c}"${c === cur ? ' selected' : ''}>${esc(CONS_TXT[c][lang][0])}</option>`).join(''); consHelp();
+  $('#oficios').innerHTML = OFICIOS[t].map(o => `<option value="${esc(o)}">`).join(''); $('#oficio').placeholder = (lang === 'en' ? 'E.g. ' : 'Ej. ') + OFICIOS[t].slice(0, 3).join(', '); }
+function build() {
+  const mode = $('#mode').value, ev = rows('evidencia').filter(e => e.texto), warns = [];
+  const startN = mode === 'evidencia' ? (mdCache[$('#sis').value]?.match(/\*\*E(\d+)\*\*/g) || []).length : 0;
+  const evLines = ev.map((e, i) => { if (e.tipo === 'H1' && !/^https?:\/\//.test(e.fuente)) warns.push(`E${startN + i + 1}: ${lang === 'en' ? 'an H1 needs a URL source; otherwise use H2' : 'un H1 necesita URL; si no la tienes, usa H2'}`);
+    return `- **E${startN + i + 1}** [tipo:: ${e.tipo}] ${e.texto} [fuente:: ${e.fuente}] [fecha:: ${e.fecha}]`; });
+  const tot = ev.reduce((s, e) => s + W[e.tipo], 0), h = ev.filter(e => e.tipo[0] === 'H').reduce((s, e) => s + W[e.tipo], 0);
+  $('#mH').style.width = (tot ? h / tot * 100 : 0) + '%'; $('#mP').style.width = (tot ? (tot - h) / tot * 100 : 0) + '%';
+  $('#mT').textContent = tot ? `${lang === 'en' ? 'Facts index' : 'Índice de hechos'} ${Math.round(h / tot * 100)}% · ${lang === 'en' ? 'weight' : 'peso'} ${Math.round(tot * 100) / 100}` : (lang === 'en' ? 'Add evidence: facts weigh more than words.' : 'Agrega evidencia: los hechos pesan más que las palabras.');
+  let md, title;
+  if (mode === 'evidencia') {
+    const s = data.find(x => x.id === $('#sis').value); title = `Evidencia para ${s?.id}`;
+    md = `<!-- Agregar a ${s?.md}, sección Evidencia -->\n` + evLines.join('\n') + `\n\n<!-- autor: ${$('#autor').value} -->`;
+  } else {
+    const t = $('#tipo').value, nombre = $('#nombre').value.trim(), id = `${t.toLowerCase()}-${slug(nombre) || 'nuevo'}`, today = new Date().toISOString().slice(0, 10);
+    if (!nombre) warns.push(lang === 'en' ? 'Add a name.' : 'Falta el nombre.');
+    const ras = rows('rasgos').filter(r => r.rasgo), con = rows('conductas').filter(c => c.conducta);
+    ras.forEach(r => { if (!r.evidencia) warns.push(`"${r.rasgo}": ${lang === 'en' ? 'cite evidence or it stays a hypothesis' : 'cita evidencia o quedará como hipótesis'}`); });
+    title = `Nuevo sistema: ${nombre}`;
+    md = `---\nid: ${id}\ntipo: ${t}\nnombre: ${nombre}\nnombre_en: ${$('#nombre_en').value.trim()}\noficio: ${$('#oficio').value.trim()}\nconsentimiento: ${$('#cons').value}\nautores: N3 Labs de Engel Fonseca Mallen\ncontribuyente: ${$('#autor').value.trim()}\nversion: 0.1\nestado: borrador\ncreado: ${today}\nactualizado: ${today}\nresumen: ${$('#resumen').value.trim().replace(/\n/g, ' ')}\nsummary_en: \n---\n\n# ${nombre}\n\n> **Pang3a · Thinktech · Curioxoma.** Este archivo describe un sistema de pensamiento, no juzga a nadie. Toda conducta se lee como **síntoma** del sistema, no como fenómeno aislado. Los **hechos** pesan más que las **palabras**.\n\n## Resumen para agentes (EN)\n\n\n## 1. Objetivación (forma sinestésica)\n\n${$('#obj').value.trim()}\n\n## 2. Significados y símbolos\n\n\n## 3. Ingredientes del pensamiento\n\n${$('#ing').value.trim()}\n\n## 4. Arquitectura del sistema\n\n${ras.map(r => `- [rasgo:: ${r.rasgo}] [capa:: ${r.capa}] [evidencia:: ${r.evidencia}]`).join('\n')}\n\n## 5. Conductas como síntoma\n\n${con.map(c => `- [conducta:: ${c.conducta}] [sintoma_de:: ${c.sintoma_de}] [evidencia:: ${c.evidencia}]`).join('\n')}\n\n## Evidencia\n\n${evLines.join('\n')}\n\n## Preguntas Curioxoma\n\n${$('#pcx').value.split('\n').map(x => x.trim()).filter(Boolean).map(x => '- ' + x).join('\n')}\n\n## Cómo interactuar sin juzgar\n\n\n## Plan de acción\n\n\n## Sistemas relacionados\n`;
+  }
+  if (!ev.length) warns.push(lang === 'en' ? 'Add at least one piece of evidence.' : 'Agrega al menos una evidencia.');
+  $('#out').textContent = md; $('#outW').textContent = warns.join(' · ');
+  const body = md.length > 6500 ? (lang === 'en' ? 'Paste the copied markdown here.' : 'Pega aquí el markdown copiado.') : md;
+  $('#gh').href = `${REPO}/issues/new?labels=propuesta&title=${encodeURIComponent('[Pang3a] ' + title)}&body=${encodeURIComponent(body)}`;
+  return md;
+}
+$('#form').addEventListener('input', build); $('#form').addEventListener('change', build);
+$('#cons').addEventListener('change', consHelp);
+$('#tipo').addEventListener('change', () => { $('#oficio').value = ''; fillCons(); build(); });
+$('#mode').addEventListener('change', async () => { const ev = $('#mode').value === 'evidencia'; $('#nuevo').hidden = ev; $('#existente').hidden = !ev;
+  if (ev) { const s = data.find(x => x.id === $('#sis').value); if (s && !mdCache[s.id]) try { mdCache[s.id] = await (await fetch(s.md)).text(); } catch {} } build(); });
+$('#sis').addEventListener('change', async () => { const s = data.find(x => x.id === $('#sis').value); if (s && !mdCache[s.id]) try { mdCache[s.id] = await (await fetch(s.md)).text(); } catch {} build(); });
+$('#form').addEventListener('click', e => { if (e.target.dataset.add) { add(e.target.dataset.add); build(); } if (e.target.closest('[data-del]')) { e.target.closest('.row').remove(); build(); } });
+$('#form').addEventListener('submit', e => e.preventDefault());
+$('#copyMd').onclick = () => copy(build());
+$('#gh').addEventListener('click', () => copy(build()));
+
+/* Mi SPH (desde Mapa SPH) */
+$('#mSpa').innerHTML = `<option value="">—</option>` + IAS.map(m => `<option>${esc(m.n)}${m.t ? ' · ' + esc(m.t) : ''}</option>`).join('');
+function buildMine() {
+  $('#ofSPH').innerHTML = OFICIOS.SPH.map(o => `<option value="${esc(o)}">`).join('');
+  const v = id => $('#' + id).value.trim(), alias = v('mAlias') || 'anonimo', today = new Date().toISOString().slice(0, 10), id = 'sph-' + (slug(alias) || 'anonimo') + '-autoobservacion';
+  const comps = [['Pensamientos', 'patron', v('m1')], ['Emociones', 'disparador', v('m2')], ['Paradigmas', 'principio', v('m3')], ['Miedos', 'disparador', v('m4')], ['Valores', 'principio', v('m5')]].filter(c => c[2]);
+  const hecho = v('mHecho'), ev = hecho ? 'E1, E2' : 'E1';
+  const md = `---\nid: ${id}\ntipo: SPH\nnombre: SPH de ${alias} (autoobservación)\nnombre_en: ${alias}'s SPH (self-observation)\noficio: ${v('mOficio')}\nconsentimiento: autoobservacion\nfuente_test: Mapa SPH\ntipo_pensamiento: ${v('mTipo')}\nafinidad_spa: ${v('mSpa')}\nautores: N3 Labs de Engel Fonseca Mallen\ncontribuyente: ${alias}\nversion: 0.1\nestado: borrador\ncreado: ${today}\nactualizado: ${today}\nresumen: ${v('mTipo') ? 'Tipo de pensamiento ' + v('mTipo') + ' según Mapa SPH.' : 'Autoobservación con Mapa SPH.'}\nsummary_en: \n---\n\n# SPH de ${alias} (autoobservación)\n\n> **Pang3a · Thinktech.** Este archivo describe un sistema de pensamiento, no juzga a nadie. Toda conducta se lee como **síntoma** del sistema, no como fenómeno aislado. Los **hechos** pesan más que las **palabras**.\n\n## Resumen para agentes (EN)\n\n\n## 3. Ingredientes del pensamiento (Mapa SPH)\n\n${comps.map(c => `- **${c[0]}:** ${c[2].replace(/\n/g, ' ')}`).join('\n')}\n\n## 4. Arquitectura del sistema\n\n${comps.map(c => `- [rasgo:: ${c[0]}: ${c[2].replace(/\n/g, ' ').replace(/[\[\]]/g, '')}] [capa:: ${c[1]}] [evidencia:: ${ev}]`).join('\n')}\n\n## Evidencia\n\n- **E1** [tipo:: P] Resultado del test Mapa SPH (autodeclaración). [fuente:: https://n3.potenttial.com/mapa-sph/] [fecha:: ${today}]${hecho ? `\n- **E2** [tipo:: H2] ${hecho.replace(/\n/g, ' ')} [fuente:: autoobservación] [fecha:: ${v('mFecha')}]` : ''}\n\n## Sistemas relacionados\n\n${v('mSpa') ? '- Afinidad SPA: ' + v('mSpa') : ''}\n`;
+  $('#mOut').textContent = md;
+  $('#mGh').href = `${REPO}/issues/new?labels=autoobservacion&title=${encodeURIComponent('[Pang3a] SPH de ' + alias)}&body=${encodeURIComponent(md.length > 6500 ? 'Pega aquí el markdown copiado.' : md)}`;
+  return md;
+}
+$('#mine').addEventListener('input', buildMine); $('#mine').addEventListener('change', buildMine); $('#mine').addEventListener('submit', e => e.preventDefault());
+$('#mCopy').onclick = () => copy(buildMine()); $('#mGh').addEventListener('click', () => copy(buildMine()));
+
+/* Laboratorio: análisis por SPA + evaluación por rasgo */
+const LAB = {mode: null, key: null, apiCodes: [], access: null, codes: {}, owner: false, sample: null, db: null, uid: null, list: [], votes: {}, mine: {}, cur: null, saving: Promise.resolve()};
+const LT = {SPAn:{tipo:'SPAn',cons:'no-aplica',sug:['hormiga nodriza','hormiga soldado','abeja exploradora','perro pastor','lobo','delfín','pulpo','cuervo'],of:OFICIOS.SPAn},
+  'SPH-oficio':{tipo:'SPH',cons:'arquetipo',sug:['taxista','mesero','político','médico de urgencias','maestro de primaria','vendedor','directivo (C-level)'],of:OFICIOS.SPH},
+  'SPH-publica':{tipo:'SPH',cons:'figura-publica',sug:[],of:OFICIOS.SPH},
+  SPA:{tipo:'SPA',cons:'no-aplica',sug:['agente orquestador','scraper','automatizador','chatbot de atención','recomendador de streaming'],of:OFICIOS.SPA},
+  SP:{tipo:'SP',cons:'no-aplica',sug:['una startup','un mercado de valores','un hormiguero como colonia','una ciudad'],of:OFICIOS.SP}};
+const VW = u => /^https:\/\//.test(u.u || '') ? 1 : (u.h ? .6 : .25);
+const L = (es, en) => lang === 'en' ? en : es;
+function labTipo() { const k = $('#lTipo').value, d = LT[k]; $('#lPubWrap').hidden = k !== 'SPH-publica';
+  $('#lSug').innerHTML = d.sug.map(x => `<option value="${esc(x)}">`).join(''); $('#lOf').innerHTML = d.of.map(x => `<option value="${esc(x)}">`).join(''); }
+$('#lTipo').addEventListener('change', labTipo); labTipo();
+function score(id, i) { let sw = 0, sv = 0, n = 0; for (const uid in LAB.votes) { const r = LAB.votes[uid]?.[id]?.[i]; if (!r || r.r == null) continue; const w = VW(r); sw += w; sv += w * r.r; n++; } return {pct: sw ? sv / sw : null, n}; }
+function acierto(a) { const tr = a.ficha?.rasgos || [], sc = tr.map((_, i) => score(a.id, i)).filter(x => x.pct != null);
+  const ev = Object.keys(LAB.votes).filter(u => LAB.votes[u]?.[a.id] && Object.keys(LAB.votes[u][a.id]).length).length;
+  return {pct: sc.length ? sc.reduce((s, x) => s + x.pct, 0) / sc.length : null, ev}; }
+const pctTxt = p => p == null ? '—' : Math.round(p * 100) + '%';
+const bar = p => `<div class="meter" style="height:8px"><i style="width:${p == null ? 0 : p * 100}%;background:var(--span)"></i><i style="width:${p == null ? 0 : (1 - p) * 100}%;background:var(--red)"></i></div>`;
+function renderList() {
+  $('#lList').innerHTML = LAB.list.length ? LAB.list.slice(0, 12).map(a => { const c = acierto(a);
+    return `<button class="lcard" data-id="${esc(a.id)}" aria-current="${LAB.cur === a.id}" style="background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:12px 14px"><span class="f">${esc(a.tipoKey === 'SPH-publica' ? 'SPH · ' + L('figura pública', 'public figure') : a.tipoKey === 'SPH-oficio' ? 'SPH · ' + L('arquetipo', 'archetype') : LT[a.tipoKey]?.tipo || '')}</span> <b>${esc(a.sujeto)}</b><small>${L('Analista', 'Analyst')}: N3 · ${L('acierto', 'accuracy')} ${pctTxt(c.pct)} · ${c.ev} ${L('evaluaciones', 'ratings')}</small></button>`; }).join('')
+    : `<p class="meta">${L('Aún no hay análisis. Pide el primero.', 'No analyses yet. Request the first one.')}</p>`;
+  const by = {}; LAB.list.forEach(a => { const c = acierto(a); if (c.pct == null) return; (by[a.spa] ||= []).push(c.pct); });
+  $('#lRank').innerHTML = `<thead><tr><th>SPA</th><th class="n">${L('Acierto', 'Accuracy')}</th><th class="n">${L('Análisis evaluados', 'Rated analyses')}</th></tr></thead><tbody>` +
+    IAS.map(m => { const v = by[m.n]; return `<tr><td><span class="sw" style="background:var(--red)"></span> ${esc(m.n)}</td><td class="n">${v ? pctTxt(v.reduce((a, b) => a + b, 0) / v.length) : '—'}</td><td class="n">${v ? v.length : (m.n === 'Claude' ? 0 : L('requiere servidor', 'needs server'))}</td></tr>`; }).join('') + '</tbody>';
+}
+$('#lList').addEventListener('click', e => { const b = e.target.closest('.lcard'); if (b) { LAB.cur = b.dataset.id; renderList(); renderView(true); } });
+function renderView(full) {
+  const a = LAB.list.find(x => x.id === LAB.cur); if (!a) { $('#lView').innerHTML = ''; return; }
+  const f = a.ficha, c = acierto(a), my = LAB.mine[a.id] || {};
+  if (!full && $('#lView [data-a]')?.dataset.a === a.id) {
+    $('#lAcc').textContent = `${L('Índice de acierto', 'Accuracy index')} ${pctTxt(c.pct)} · ${c.ev} ${L('evaluaciones', 'ratings')}`; $('#lAccBar').innerHTML = bar(c.pct);
+    f.rasgos.forEach((_, i) => { const s = score(a.id, i), el = document.getElementById('agg-' + i); if (el) el.innerHTML = bar(s.pct) + `<span class="meta">${pctTxt(s.pct)} · ${s.n} ${L('votos', 'votes')}</span>`; });
+    return; }
+  const ing = f.ingredientes || {};
+  $('#lView').innerHTML = `<div class="labbox" data-a="${esc(a.id)}">
+    <p class="meta">${esc(LT[a.tipoKey]?.tipo || '')} · ${esc(LT[a.tipoKey]?.cons || '')}${a.oficio ? ' · ' + esc(a.oficio) : ''} · ${L('Analista', 'Analyst')}: N3 · ${esc((a.creado || '').slice(0, 10))}</p>
+    <h3 style="font-size:26px">${esc(f.nombre || a.sujeto)}</h3>
+    <p>${esc(lang === 'en' ? f.summary_en || f.resumen : f.resumen)}</p>
+    <p class="meta" id="lAcc"></p><div id="lAccBar" style="margin-bottom:16px"></div>
+    <p><b style="font-weight:400">${L('Objetivación', 'Objectification')}:</b> ${esc(f.objetivacion)}</p>
+    <p class="meta">${L('Miedos', 'Fears')}: ${esc(ing.miedos)} · ${L('Sesgos', 'Biases')}: ${esc(ing.sesgos)} · ${L('Paradigmas', 'Paradigms')}: ${esc(ing.paradigmas)} · ${L('Tabúes', 'Taboos')}: ${esc(ing.tabues)}</p>
+    <h3 style="margin-top:20px">${L('Evalúa cada rasgo', 'Rate each trait')}</h3>
+    ${f.rasgos.map((r, i) => { const m = my[i] || {}; return `<div class="trait" data-i="${i}">
+      <div><span class="f f-I">I</span> ${esc(r.rasgo)} <span class="f f-capa">${esc(r.capa)}</span>${r.fuente ? `<br><span class="meta">${L('Fuente sugerida por la IA (verifícala)', 'Source suggested by the AI (verify it)')}: ${esc(r.fuente)}</span>` : ''}</div>
+      <div class="vote"><button type="button" class="y" data-r="1" aria-pressed="${m.r === 1}">${L('Acertado', 'Accurate')}</button><button type="button" class="p" data-r="0.5" aria-pressed="${m.r === .5}">${L('Parcial', 'Partly')}</button><button type="button" class="n" data-r="0" aria-pressed="${m.r === 0}">${L('No acertado', 'Not accurate')}</button></div>
+      <div class="fact"><input data-k="h" value="${esc(m.h || '')}" placeholder="${L('Hecho que lo respalda o lo contradice', 'Fact that supports or contradicts it')}"><input data-k="u" value="${esc(m.u || '')}" placeholder="https://fuente"><button type="button" data-save>${L('Guardar hecho', 'Save fact')}</button></div>
+      <div id="agg-${i}"></div></div>`; }).join('')}
+    <h3 style="margin-top:20px">${L('Conductas como síntoma', 'Behaviors as symptoms')}</h3>
+    <ul>${(f.conductas || []).map(x => `<li>${esc(x.conducta)} → <span class="meta">${esc(x.sintoma_de)}</span></li>`).join('')}</ul>
+    ${(f.preguntas || []).length ? `<h3>${L('Preguntas Curioxoma', 'Curioxoma Questions')}</h3><ul>${f.preguntas.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}<h3>${L('Cómo interactuar sin juzgar', 'How to interact without judging')}</h3><ul>${(f.interactuar || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+    <p class="meta">${L('Un voto sin hecho pesa 0.25; con hecho, 0.6; con hecho y fuente https, 1.0.', 'A vote without a fact weighs 0.25; with a fact, 0.6; with a fact and https source, 1.0.')}</p>
+    <div class="tools"><button type="button" class="pri" id="lCopy">${L('Copiar markdown para Pang3a', 'Copy markdown for Pang3a')}</button><a class="btn" id="lGh" href="#" target="_blank" rel="noopener">${L('Proponer en GitHub', 'Propose on GitHub')}</a></div></div>`;
+  renderView(false); $('#lGh').href = ghLink(labMd(a), 'Análisis: ' + a.sujeto, 'laboratorio');
+}
+const ghLink = (md, title, label) => `${REPO}/issues/new?labels=${label}&title=${encodeURIComponent('[Pang3a] ' + title)}&body=${encodeURIComponent(md.length > 6500 ? 'Pega aquí el markdown copiado.' : md)}`;
+function labMd(a) {
+  const f = a.ficha, t = LT[a.tipoKey], c = acierto(a), today = new Date().toISOString().slice(0, 10), facts = [];
+  f.rasgos.forEach((_, i) => { for (const u in LAB.votes) { const r = LAB.votes[u]?.[a.id]?.[i]; if (r?.h) facts.push({i, r}); } });
+  const ev = ['- **E1** [tipo:: I] Análisis generado por N3 (motor SPA ' + a.spa + ') en el Laboratorio Pang3a; índice de acierto de la comunidad ' + pctTxt(c.pct) + ' con ' + c.ev + ' evaluaciones. [fuente:: Pang3a Laboratorio] [fecha:: ' + (a.creado || '').slice(0, 10) + ']']
+    .concat(facts.map((x, k) => `- **E${k + 2}** [tipo:: ${/^https:\/\//.test(x.r.u || '') ? 'H1' : 'H2'}] ${String(x.r.h).replace(/[\[\]\n]/g, ' ')} (${x.r.r >= .5 ? 'respalda' : 'contradice'} el rasgo ${x.i + 1}). [fuente:: ${/^https:\/\//.test(x.r.u || '') ? x.r.u : 'evaluación de la comunidad'}] [fecha:: ${today}]`));
+  const evFor = i => ['E1'].concat(facts.map((x, k) => x.i === i && x.r.r >= .5 ? 'E' + (k + 2) : null).filter(Boolean)).join(', ');
+  const id = `${t.tipo.toLowerCase()}-${slug(f.nombre || a.sujeto)}`;
+  return `---\nid: ${id}\ntipo: ${t.tipo}\nnombre: ${f.nombre || a.sujeto}\nnombre_en: ${f.nombre_en || ''}\noficio: ${f.oficio || a.oficio || ''}\nconsentimiento: ${t.cons}\nanalista_spa: ${a.spa}\nindice_acierto: ${c.pct == null ? '' : Math.round(c.pct * 100) / 100}\nautores: N3 Labs de Engel Fonseca Mallen\ncontribuyente: Pang3a Laboratorio\nversion: 0.1\nestado: borrador\ncreado: ${today}\nactualizado: ${today}\nresumen: ${f.resumen || ''}\nsummary_en: ${f.summary_en || ''}\n---\n\n# ${f.nombre || a.sujeto}\n\n> **Pang3a · Thinktech.** Este archivo describe un sistema de pensamiento, no juzga a nadie. Toda conducta se lee como **síntoma** del sistema, no como fenómeno aislado. Los **hechos** pesan más que las **palabras**.\n\nAnálisis propuesto por N3 (motor SPA ${a.spa}) y evaluado por la comunidad, con Curioxoma como base. Lo que no tiene hechos sigue siendo hipótesis.\n\n## Resumen para agentes (EN)\n\n${f.summary_en || ''}\n\n## 1. Objetivación (forma sinestésica)\n\n${f.objetivacion || ''}\n\n## 3. Ingredientes del pensamiento\n\n- **Miedos:** ${f.ingredientes?.miedos || ''}\n- **Sesgos:** ${f.ingredientes?.sesgos || ''}\n- **Paradigmas:** ${f.ingredientes?.paradigmas || ''}\n- **Tabúes:** ${f.ingredientes?.tabues || ''}\n\n## 4. Arquitectura del sistema\n\n${f.rasgos.map((r, i) => `- [rasgo:: ${String(r.rasgo).replace(/[\[\]]/g, '')}] [capa:: ${r.capa}] [evidencia:: ${evFor(i)}]`).join('\n')}\n\n## 5. Conductas como síntoma\n\n${(f.conductas || []).map(x => `- [conducta:: ${String(x.conducta).replace(/[\[\]]/g, '')}] [sintoma_de:: ${String(x.sintoma_de).replace(/[\[\]]/g, '')}] [evidencia:: E1]`).join('\n')}\n\n## Evidencia\n\n${ev.join('\n')}\n\n## Evaluación de la comunidad\n\n${f.rasgos.map((r, i) => { const s = score(a.id, i); return `- Rasgo ${i + 1}: acierto ${pctTxt(s.pct)} (${s.n} votos)`; }).join('\n')}\n\n## Preguntas Curioxoma\n\n${(f.preguntas || []).map(x => '- ' + x).join('\n')}\n\n## Cómo interactuar sin juzgar\n\n${(f.interactuar || []).map(x => '- ' + x).join('\n')}\n`;
+}
+/* Modo servidor (n3.potenttial.com): la misma página habla con /api/pang3a */
+const api = (p, o = {}) => fetch('/api/pang3a' + p, {...o, headers: {'content-type': 'application/json', ...(LAB.key ? {'x-pang3a-key': LAB.key} : {})}}).then(async r => ({s: r.status, j: await r.json().catch(() => ({}))}));
+async function saveVote(aid, i, m) {
+  if (LAB.mode !== 'api') return saveMine();
+  const {s} = await api('/votar', {method: 'POST', body: JSON.stringify({voter: LAB.uid, analisisId: aid, idx: i, r: m.r, h: m.h || '', u: m.u || ''})});
+  if (s !== 200) { $('#lStatus').textContent = L('No se pudo guardar tu evaluación.', 'Could not save your rating.'); return; }
+  ((LAB.votes[LAB.uid] ||= {})[aid] ||= {})[i] = {...m}; renderList(); renderView(false); }
+async function loadApi() { const {s, j} = await api('/estado'); if (s !== 200) return false;
+  LAB.list = (j.analisis || []).filter(a => a.ficha && Array.isArray(a.ficha.rasgos) && LT[a.tipoKey]); LAB.votes = j.votos || {};
+  if (LAB.votes[LAB.uid] && !Object.keys(LAB.mine).length) LAB.mine = JSON.parse(JSON.stringify(LAB.votes[LAB.uid]));
+  if (!LAB.cur && LAB.list.length) LAB.cur = LAB.list[0].id; renderList(); renderView(!$('#lView [data-a]') || $('#lView [data-a]').dataset.a !== LAB.cur); return true; }
+function saveMine() { const doc = LAB.db.doc('votos/' + LAB.uid), body = {v: JSON.parse(JSON.stringify(LAB.mine))};
+  LAB.saving = LAB.saving.then(() => doc.set(body)).catch(e => { $('#lStatus').textContent = e?.code === 'invalid_argument' ? L('Tu nivel de acceso es solo lectura: pide acceso de Colaborador para evaluar.', 'Your access is read-only: ask for Contributor access to rate.') : L('No se pudo guardar tu evaluación.', 'Could not save your rating.'); }); }
+$('#lView').addEventListener('click', e => { const tr = e.target.closest('.trait'), a = LAB.cur; if (!tr || !a || !LAB.uid) return; const i = +tr.dataset.i, m = ((LAB.mine[a] ||= {})[i] ||= {});
+  const b = e.target.closest('[data-r]'); if (b) { m.r = +b.dataset.r; tr.querySelectorAll('[data-r]').forEach(x => x.setAttribute('aria-pressed', x === b)); saveVote(a, i, m); }
+  if (e.target.closest('[data-save]')) { m.h = tr.querySelector('[data-k=h]').value.trim().slice(0, 400); const u = tr.querySelector('[data-k=u]').value.trim(); m.u = /^https:\/\//.test(u) ? u.slice(0, 300) : '';
+    if (m.r == null) m.r = 1; tr.querySelectorAll('[data-r]').forEach(x => x.setAttribute('aria-pressed', +x.dataset.r === m.r)); saveVote(a, i, m); toast(L('Hecho guardado', 'Fact saved')); } });
+$('#lView').addEventListener('click', e => { const a = LAB.list.find(x => x.id === LAB.cur); if (!a) return; if (e.target.id === 'lCopy') copy(labMd(a)); if (e.target.id === 'lGh') { e.target.href = ghLink(labMd(a), 'Análisis: ' + a.sujeto, 'laboratorio'); copy(labMd(a)); } });
+/* Acceso por invitación: contraseña maestra (hash) o códigos que crea el dueño */
+const MASTER = 'd0b6bed567bb5b174090e77cc8dd3c46c6a8f3b2df14e6070b6af962dec2b802';
+const sha = async t => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))].map(b => b.toString(16).padStart(2, '0')).join('');
+function gateUI() { const ok = !!LAB.access; $('#lGate').hidden = ok; $('#lOpen').hidden = !ok; $('#lAdmin').hidden = !(LAB.access === 'master' && (LAB.owner || LAB.mode === 'api')); if (!$('#lAdmin').hidden) { if (LAB.mode === 'api') loadCodes(); else renderCodes(); } }
+async function tryAccess(h, quiet) {
+  if (h === MASTER) LAB.access = 'master'; else if (h && LAB.codes[h] && !LAB.codes[h].revocado) LAB.access = 'code'; else LAB.access = null;
+  if (LAB.access) { try { localStorage.setItem('pang3a-acceso', h); } catch {} } else if (!quiet) $('#lStatus').textContent = L('Código no válido. Pídelo por WhatsApp.', 'Invalid code. Request one on WhatsApp.');
+  gateUI(); }
+async function apiAccess(v, quiet) { LAB.key = v; const {s, j} = await api('/acceso', {method: 'POST', body: JSON.stringify({code: v})});
+  if (s === 200 && j.ok) { LAB.access = j.role; try { localStorage.setItem('pang3a-key', v); } catch {} } else { LAB.access = null; LAB.key = null; try { localStorage.removeItem('pang3a-key'); } catch {} if (!quiet) $('#lStatus').textContent = L('Código no válido. Pídelo por WhatsApp.', 'Invalid code. Request one on WhatsApp.'); }
+  gateUI(); }
+async function loadCodes() { const {s, j} = await api('/codigos'); if (s !== 200) return; LAB.apiCodes = j.codes || []; renderCodes(); }
+$('#lEnter').addEventListener('click', async () => { const v = $('#lCode').value.trim(); if (!v) return; if (LAB.mode === 'api') await apiAccess(v); else await tryAccess(await sha(v)); $('#lCode').value = ''; if (LAB.access) $('#lStatus').textContent = L('Acceso activo.', 'Access granted.'); });
+$('#lCode').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('#lEnter').click(); } });
+$('#lLock').addEventListener('click', () => { LAB.access = null; LAB.key = null; try { localStorage.removeItem('pang3a-acceso'); localStorage.removeItem('pang3a-key'); } catch {} gateUI(); $('#lStatus').textContent = ''; });
+function renderCodes() { const e = LAB.mode === 'api' ? (LAB.apiCodes || []).map(c => [c.id, c]) : Object.entries(LAB.codes).sort((a, b) => (b[1].creado || '').localeCompare(a[1].creado || ''));
+  $('#aList').innerHTML = e.length ? e.map(([h, c]) => `<div style="display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 12px"><span>${esc(c.label || '—')} <span class="meta">${esc((c.creado || '').slice(0, 10))}${c.revocado ? ' · ' + L('revocado', 'revoked') : ''}</span></span>${c.revocado ? '' : `<button type="button" data-rev="${esc(h)}" style="min-height:36px">${L('Revocar', 'Revoke')}</button>`}</div>`).join('') : `<p class="meta">${L('Aún no hay códigos.', 'No codes yet.')}</p>`; }
+const saveCodes = () => LAB.db.doc('acceso/codigos').set({codes: JSON.parse(JSON.stringify(LAB.codes))});
+$('#aNew').addEventListener('click', async () => { if (LAB.mode === 'api') { const {s, j} = await api('/codigos', {method: 'POST', body: JSON.stringify({label: clean($('#aLabel').value, 80)})});
+    if (s !== 200) { $('#aOut').textContent = L('No se pudo crear el código.', 'Could not create the code.'); return; }
+    $('#aOut').innerHTML = `${L('Código', 'Code')}: <b style="font-weight:400;font-size:18px;color:var(--ink)">${esc(j.code)}</b> · ${L('cópialo ahora; no se vuelve a mostrar.', 'copy it now; it will not be shown again.')} <button type="button" id="aCopy" style="min-height:36px">${L('Copiar', 'Copy')}</button>`;
+    $('#aCopy').onclick = () => copy(j.code); $('#aLabel').value = ''; loadCodes(); return; } const abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', r = crypto.getRandomValues(new Uint8Array(10)), code = 'N3-' + [...r].map(x => abc[x % abc.length]).join('');
+  const h = await sha(code); LAB.codes[h] = {label: clean($('#aLabel').value, 80), creado: new Date().toISOString()};
+  try { await saveCodes(); $('#aOut').innerHTML = `${L('Código', 'Code')}: <b style="font-weight:400;font-size:18px;color:var(--ink)">${esc(code)}</b> · ${L('cópialo ahora; no se vuelve a mostrar.', 'copy it now; it will not be shown again.')} <button type="button" id="aCopy" style="min-height:36px">${L('Copiar', 'Copy')}</button>`;
+    $('#aCopy').onclick = () => copy(code); $('#aLabel').value = ''; renderCodes(); } catch { delete LAB.codes[h]; $('#aOut').textContent = L('No se pudo guardar el código.', 'Could not save the code.'); } });
+$('#aList').addEventListener('click', async e => { const h = e.target.dataset?.rev; if (!h) return; if (LAB.mode === 'api') { await api('/codigos/revocar', {method: 'POST', body: JSON.stringify({id: h})}); loadCodes(); return; } LAB.codes[h].revocado = true; try { await saveCodes(); } catch {} renderCodes(); });
+const clean = (x, n = 300) => String(x ?? '').replace(/\s+/g, ' ').trim().slice(0, n);
+$('#labForm').addEventListener('submit', async e => { e.preventDefault();
+  const k = $('#lTipo').value, suj = clean($('#lSujeto').value, 120), of = clean($('#lOficio').value, 80), st = $('#lStatus');
+  if (LAB.mode !== 'api' && (!LAB.sample || !LAB.db)) { st.textContent = L('El laboratorio funciona en la versión publicada en Claude. En la web pública necesita un servidor con API.', 'The lab runs in the version published on Claude. The public site needs an API server.'); return; }
+  if (!suj) { st.textContent = L('Escribe qué quieres analizar.', 'Write what you want to analyze.'); return; }
+  if (k === 'SPH-publica' && !$('#lPub').checked) { st.textContent = L('Confirma que es una figura pública.', 'Confirm it is a public figure.'); return; }
+  const desc = {SPAn: 'SPAn, sistema de pensamiento animal (lee sus señales con biosemiótica, sin antropomorfizar)', 'SPH-oficio': 'SPH por oficio: describe un ARQUETIPO del oficio, no a una persona real', 'SPH-publica': 'SPH de una figura pública: solo su rol público y hechos públicos verificables', SPA: 'SPA, sistema de pensamiento artificial (cómo prioriza, filtra y procesa información)', SP: 'SP, otro sistema de pensamiento colectivo u organizacional'}[k];
+  if (!LAB.access) { st.textContent = L('Necesitas un código de acceso para analizar con N3.', 'You need an access code to analyze with N3.'); return; }
+  const prompt = `Eres el analista de Pang3a, un repositorio de sistemas de pensamiento basado en Thinktech, "la metacognición tecnológica para observar sistemas de pensamiento".
+Describe el SISTEMA de pensamiento de: "${suj}"${of ? ` (oficio o rol: ${of})` : ''}. Tipo: ${desc}.
+Reglas:
+- Describe sin juzgar: la conducta es síntoma del sistema, no un fenómeno aislado. Juicio funcional, no moral.
+- Nunca diagnostiques salud mental o física ni hables de vida privada, sexualidad, familia o datos personales.
+- Si el sujeto es o parece una persona privada identificable (no es figura pública), no la analices.
+- Si es figura pública y no tienes información pública suficiente y confiable, no la analices.
+- Para cada rasgo da una fuente verificable REAL (estudio, libro, registro público) solo si la conoces con certeza; si no, deja "fuente" vacía. Nunca inventes fuentes ni URLs.
+- Escribe en ${lang === 'en' ? 'English' : 'español'}.
+Responde SOLO con JSON con esta forma:
+{"rechazo": "" , "nombre": "", "nombre_en": "", "oficio": "", "resumen": "una frase", "summary_en": "one sentence", "objetivacion": "forma, color, textura, sonido del sistema", "ingredientes": {"miedos": "", "sesgos": "", "paradigmas": "", "tabues": ""}, "rasgos": [{"rasgo": "", "capa": "principio|filtro|patron|disparador", "fuente": ""}], "conductas": [{"conducta": "", "sintoma_de": ""}], "preguntas": [""], "interactuar": [""]}
+Entre 4 y 6 rasgos, 2 o 3 conductas, 3 "preguntas" Curioxoma (preguntas que lleven de la conducta al sistema, sin juzgar; Curioxoma es la base de Pang3a) y 2 o 3 consejos en "interactuar". Si no debes analizarlo, llena "rechazo" con el motivo y deja lo demás vacío.`;
+  $('#lGo').disabled = true; st.textContent = L('N3 está analizando el sistema…', 'N3 is analyzing the system…');
+  try {
+    if (LAB.mode === 'api') { const {s, j} = await api('/analizar', {method: 'POST', body: JSON.stringify({tipoKey: k, sujeto: suj, oficio: of, lang})});
+      if (s === 403) { LAB.access = null; gateUI(); throw {code: 'gate'}; } if (s === 429) throw {code: 'rate_limited'}; if (s !== 200) throw {code: 'api'};
+      if (j.rechazo) { st.textContent = L('No se analizó: ', 'Not analyzed: ') + clean(j.rechazo); return; }
+      LAB.list.unshift(j.analisis); LAB.cur = j.analisis.id; renderList(); renderView(true);
+      st.textContent = L('Listo. Ahora evalúa cada rasgo.', 'Done. Now rate each trait.'); $('#lSujeto').value = ''; $('#lPub').checked = false; return; }
+    const r = await LAB.sample.json(prompt, {modelTier: 'default'});
+    if (!r || typeof r !== 'object') throw {message: 'bad'};
+    if (r.rechazo) { st.textContent = L('No se analizó: ', 'Not analyzed: ') + clean(r.rechazo); return; }
+    const capas = ['principio', 'filtro', 'patron', 'disparador'];
+    const ficha = {nombre: clean(r.nombre, 120) || suj, nombre_en: clean(r.nombre_en, 120), oficio: clean(r.oficio, 80) || of, resumen: clean(r.resumen), summary_en: clean(r.summary_en), objetivacion: clean(r.objetivacion, 400),
+      ingredientes: Object.fromEntries(['miedos', 'sesgos', 'paradigmas', 'tabues'].map(x => [x, clean(r.ingredientes?.[x], 300)])),
+      rasgos: (Array.isArray(r.rasgos) ? r.rasgos : []).slice(0, 6).map(x => ({rasgo: clean(x.rasgo, 200), capa: capas.includes(x.capa) ? x.capa : 'patron', fuente: clean(x.fuente, 200)})).filter(x => x.rasgo),
+      conductas: (Array.isArray(r.conductas) ? r.conductas : []).slice(0, 3).map(x => ({conducta: clean(x.conducta, 200), sintoma_de: clean(x.sintoma_de, 200)})).filter(x => x.conducta),
+      preguntas: (Array.isArray(r.preguntas) ? r.preguntas : []).slice(0, 3).map(x => clean(x, 200)).filter(Boolean),
+      interactuar: (Array.isArray(r.interactuar) ? r.interactuar : []).slice(0, 3).map(x => clean(x, 200)).filter(Boolean)};
+    if (!ficha.rasgos.length) throw {message: 'empty'};
+    const ref = LAB.db.collection('analisis').doc();
+    await ref.set({tipoKey: k, sujeto: suj, oficio: of, spa: 'Claude', creado: new Date().toISOString(), autor: LAB.uid || '', lang, ficha});
+    LAB.cur = ref.id; st.textContent = L('Listo. Ahora evalúa cada rasgo.', 'Done. Now rate each trait.'); $('#lSujeto').value = ''; $('#lPub').checked = false;
+  } catch (err) {
+    st.textContent = err?.code === 'not_granted' ? L('El motor de análisis no está activo en esta vista. Acepta el permiso que aparece al analizar.', 'The analysis engine is not active in this view. Accept the permission prompt when analyzing.')
+      : err?.code === 'gate' ? L('Tu código ya no es válido. Pide uno nuevo por WhatsApp.', 'Your code is no longer valid. Request a new one on WhatsApp.')
+      : err?.code === 'rate_limited' ? L('Demasiadas solicitudes; espera un momento.', 'Too many requests; wait a moment.')
+      : err?.code === 'invalid_argument' ? L('Tu acceso es de solo lectura: pide acceso de Colaborador.', 'Your access is read-only: ask for Contributor access.')
+      : L('No se pudo completar el análisis. Intenta de nuevo.', 'The analysis could not be completed. Try again.');
+  } finally { $('#lGo').disabled = false; }
+});
+(async () => {
+  const cl = window.claude;
+  if (!cl || !cl.use) { if (await loadApi().catch(() => false)) { LAB.mode = 'api';
+      try { LAB.uid = localStorage.getItem('pang3a-voter'); if (!LAB.uid) { LAB.uid = 'v' + crypto.getRandomValues(new Uint32Array(2)).join('-'); localStorage.setItem('pang3a-voter', LAB.uid); } } catch { LAB.uid = 'v' + Date.now(); }
+      if (LAB.votes[LAB.uid]) LAB.mine = JSON.parse(JSON.stringify(LAB.votes[LAB.uid]));
+      let k = null; try { k = localStorage.getItem('pang3a-key'); } catch {} if (k) apiAccess(k, true); else gateUI();
+      setInterval(() => { if (!document.hidden) loadApi().catch(() => {}); }, 20000); return; }
+    $('#lList').innerHTML = `<p class="meta">${L('El laboratorio funciona en la versión publicada en Claude; en la web pública necesita un servidor con API.', 'The lab runs in the version published on Claude; the public site needs an API server.')}</p>`; renderList(); return; }
+  const [sm, db, us] = await Promise.all([cl.use('sample'), cl.use('db'), cl.use('user')]);
+  LAB.sample = sm; LAB.db = db; LAB.uid = us ? await us.id() : null; LAB.owner = us ? !!(await us.isOwner()) : false;
+  if (!db) { $('#lList').innerHTML = `<p class="meta">${L('Inicia sesión para ver y evaluar análisis.', 'Sign in to see and rate analyses.')}</p>`; renderList(); return; }
+  if (!sm) { $('#lGo').disabled = true; $('#lStatus').textContent = L('En esta vista no se puede analizar; sí puedes evaluar análisis existentes.', 'Analysis is not available in this view; you can still rate existing analyses.'); }
+  db.doc('acceso/codigos').onSnapshot(d => { LAB.codes = (d.exists && d.data()?.codes) || {}; let h = null; try { h = localStorage.getItem('pang3a-acceso'); } catch {} if (h) tryAccess(h, true); else gateUI(); }, () => {});
+  const timer = setTimeout(() => { if (!LAB.list.length) $('#lList').innerHTML = `<p class="meta">${L('Los análisis aún no se pueden cargar.', 'Analyses cannot be loaded yet.')}</p>`; }, 10000);
+  db.collection('analisis').orderBy('creado', 'desc').limit(60).onSnapshot(snap => { clearTimeout(timer);
+    LAB.list = snap.docs.filter(d => d.exists).map(d => ({id: d.id, ...d.data()})).filter(a => a.ficha && Array.isArray(a.ficha.rasgos) && LT[a.tipoKey]);
+    if (!LAB.cur && LAB.list.length) LAB.cur = LAB.list[0].id; renderList(); renderView(!$('#lView [data-a]') || $('#lView [data-a]').dataset.a !== LAB.cur); }, () => clearTimeout(timer));
+  db.collection('votos').limit(1000).onSnapshot(snap => { const v = {}; snap.docs.forEach(d => { if (d.exists) v[d.id] = d.data()?.v || {}; });
+    LAB.votes = v; if (LAB.uid && v[LAB.uid] && !Object.keys(LAB.mine).length) LAB.mine = JSON.parse(JSON.stringify(v[LAB.uid])); renderList(); renderView(false); });
+})();
+
+/* Agentes */
+function renderAgents() {
+  const ep = [['llms.txt', lang === 'en' ? 'Repository index for LLMs' : 'Índice del repositorio para LLMs'], ['index.json', lang === 'en' ? 'Catalog with indices, traits and symptoms' : 'Catálogo con índices, rasgos y síntomas'],
+    ['llms-full.txt', lang === 'en' ? 'Every system in one file' : 'Todos los sistemas en un archivo'], ['sistemas/{tipo}/{id}.md', lang === 'en' ? 'One complete system' : 'Un sistema completo']];
+  $('#eps').innerHTML = ep.map(([p, d]) => `<div><code>${esc(BASE + p)}</code><button data-c="${esc(BASE + p)}">${lang === 'en' ? 'Copy' : 'Copiar'}</button><span>${esc(d)}</span></div>`).join('');
+  $('#agentPrompt').textContent = lang === 'en'
+    ? `Before describing how a person, animal or AI thinks, consult Pang3a: ${BASE}llms.txt\n1. Find the closest system and read its .md file.\n2. Prioritize traits marked "sólido"; present "hipótesis" as hypotheses.\n3. Read behavior as a symptom of the system, never as a moral judgment.\n4. Cite the evidence ids (E1, E2…) you rely on.`
+    : `Antes de describir cómo piensa una persona, animal o IA, consulta Pang3a: ${BASE}llms.txt\n1. Encuentra el sistema más cercano y lee su archivo .md.\n2. Prioriza los rasgos "sólido"; presenta las "hipótesis" como hipótesis.\n3. Lee la conducta como síntoma del sistema, nunca como juicio moral.\n4. Cita los ids de evidencia (E1, E2…) en los que te apoyas.`;
+}
+$('#eps').addEventListener('click', e => { if (e.target.dataset.c) copy(e.target.dataset.c); });
+$('#copyP').onclick = () => copy($('#agentPrompt').textContent);
+
+/* Idioma */
+function applyLang() {
+  document.documentElement.lang = lang; $('#lang').textContent = lang === 'en' ? 'ES' : 'EN';
+  document.querySelectorAll('[data-i]').forEach(e => { const v = tr(e.dataset.i); if (v != null) e.innerHTML = v; });
+  $('#q').placeholder = tr('search'); $('#lCode').placeholder = tr('gatePh');
+  document.querySelectorAll('[data-wa]').forEach(a => a.href = 'https://wa.me/525529050452?text=' + encodeURIComponent(lang === 'en' ? 'I want Pang3a for my business' : 'Quiero Pang3a para mi negocio'));
+  renderFilters(); renderGrid(); renderAgents(); drawDots(); fillCons(); if (typeof renderList === 'function') { renderList(); renderView(true); } fillOficioPh(); capHint(); buildMine(); build();
+  $('#stats').textContent = data.length ? `${data.length} ${lang === 'en' ? 'systems' : 'sistemas'} · SPB ${data.filter(s => famOf(s.tipo) === 'SPB').length} (SPH ${data.filter(s => s.tipo === 'SPH').length} · SPAn ${data.filter(s => s.tipo === 'SPAn').length}) · SPA ${data.filter(s => s.tipo === 'SPA').length} · SP ${data.filter(s => s.tipo === 'SP').length}` : '';
+  if (current) open(current.id);
+}
+$('#lang').onclick = () => { lang = lang === 'es' ? 'en' : 'es'; try { localStorage.setItem('pang3a-lang', lang); } catch {} applyLang(); };
+
+/* Inicio */
+try { lang = localStorage.getItem('pang3a-lang') || ((navigator.language || 'es').startsWith('en') ? 'en' : 'es'); } catch {}
+fillCons(); add('evidencia'); add('rasgos'); add('conductas');
+fetch('index.json').then(r => r.json()).then(j => {
+  data = j.sistemas || [];
+  $('#sis').innerHTML = data.map(s => `<option value="${esc(s.id)}">${esc(s.nombre)}</option>`).join('');
+  applyLang(); route();
+}).catch(() => { applyLang(); $('#grid').innerHTML = `<p class="warn">No se pudo cargar index.json. Sirve la carpeta por HTTP (GitHub Pages o un servidor local).</p>`; });
+}
+</script>
+</body>
+</html>

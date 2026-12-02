@@ -1,0 +1,303 @@
+{
+  "nombre": "Pang3a",
+  "autor": "N3 Labs de Engel Fonseca Mallen",
+  "descripcion": "Repositorio abierto de sistemas de pensamiento basado en Thinktech: SPB (biológicos: SPH humanos y SPAn animales), SPA (artificiales) y SP (otros).",
+  "taxonomia": {
+    "SPB": [
+      "SPH",
+      "SPAn"
+    ],
+    "SPA": [
+      "SPA"
+    ],
+    "SP": [
+      "SP"
+    ]
+  },
+  "description_en": "Open repository of thinking systems based on Thinktech: SPB (biological: SPH human, SPAn animal), SPA (artificial) and SP (other).",
+  "base": "https://potenttial.github.io/pang3a/",
+  "generado": "2026-12-01T22:57:00.740Z",
+  "pesos": {
+    "H1": 1,
+    "H2": 0.6,
+    "P": 0.25,
+    "I": 0.1
+  },
+  "total": 3,
+  "sistemas": [
+    {
+      "id": "sph-arquetipo-decision-pospuesta",
+      "tipo": "SPH",
+      "tipo_nombre": "Sistema de Pensamiento Humano",
+      "oficio": "directivo (C-level)",
+      "familia": "SPB",
+      "familia_nombre": "Sistemas de Pensamiento Biológico",
+      "nombre": "Arquetipo · El directivo que pospone decisiones",
+      "nombre_en": "Archetype · The executive who postpones decisions",
+      "resumen": "SPH compuesto (no es una persona real) que percibe cada decisión como pérdida posible; pide más datos para no cerrar opciones.",
+      "summary_en": "Composite SPH (not a real person) that perceives every decision as a potential loss; asks for more data to keep options open.",
+      "consentimiento": "arquetipo",
+      "estado": "revisado",
+      "version": "0.1",
+      "autores": "N3 Labs de Engel Fonseca Mallen",
+      "actualizado": "2026-12-01",
+      "indice_hechos": 1,
+      "peso_total": 3,
+      "conteo": {
+        "H1": 3,
+        "H2": 0,
+        "P": 0,
+        "I": 0
+      },
+      "rasgos": [
+        {
+          "rasgo": "Las pérdidas pesan más que ganancias equivalentes",
+          "capa": "principio",
+          "evidencia": [
+            "E1"
+          ],
+          "peso": 1,
+          "solidez": "sólido"
+        },
+        {
+          "rasgo": "Preferencia por mantener el estado actual",
+          "capa": "filtro",
+          "evidencia": [
+            "E2",
+            "E4"
+          ],
+          "peso": 1,
+          "solidez": "sólido"
+        },
+        {
+          "rasgo": "Evita opciones con probabilidades desconocidas",
+          "capa": "filtro",
+          "evidencia": [
+            "E3"
+          ],
+          "peso": 1,
+          "solidez": "sólido"
+        },
+        {
+          "rasgo": "Se activa ante decisiones sin vuelta atrás",
+          "capa": "disparador",
+          "evidencia": [
+            "E5"
+          ],
+          "peso": 0,
+          "solidez": "hipótesis"
+        }
+      ],
+      "conductas": [
+        {
+          "conducta": "Pide \"más datos\" antes de cada comité",
+          "sintoma_de": "Aversión a la ambigüedad y a la pérdida, no flojera",
+          "evidencia": [
+            "E1",
+            "E3"
+          ]
+        },
+        {
+          "conducta": "Manda la decisión a otro comité",
+          "sintoma_de": "Sesgo de statu quo: no decidir parece no elegir",
+          "evidencia": [
+            "E2"
+          ]
+        }
+      ],
+      "relacionados": [
+        "spa-llm-transformer",
+        "span-apis-mellifera"
+      ],
+      "md": "sistemas/SPB/SPH/sph-arquetipo-decision-pospuesta.md",
+      "url_md": "https://potenttial.github.io/pang3a/sistemas/SPB/SPH/sph-arquetipo-decision-pospuesta.md"
+    },
+    {
+      "id": "span-apis-mellifera",
+      "tipo": "SPAn",
+      "tipo_nombre": "Sistema de Pensamiento Animal",
+      "oficio": "colonia (exploradoras, obreras y guardianas)",
+      "familia": "SPB",
+      "familia_nombre": "Sistemas de Pensamiento Biológico",
+      "nombre": "Abeja melífera (Apis mellifera) — mente colmena",
+      "nombre_en": "Honeybee (Apis mellifera) — hive mind",
+      "resumen": "Sistema de pensamiento distribuido; la colonia decide como un solo organismo mediante danzas, quórum y señales químicas.",
+      "summary_en": "Distributed thinking system; the colony decides as one organism through dances, quorum thresholds and chemical signals.",
+      "consentimiento": "no-aplica",
+      "estado": "revisado",
+      "version": "0.1",
+      "autores": "N3 Labs de Engel Fonseca Mallen",
+      "actualizado": "2026-12-01",
+      "indice_hechos": 0.98,
+      "peso_total": 4.1,
+      "conteo": {
+        "H1": 4,
+        "H2": 0,
+        "P": 0,
+        "I": 1
+      },
+      "rasgos": [
+        {
+          "rasgo": "Decisión colectiva por quórum, sin líder",
+          "capa": "principio",
+          "evidencia": [
+            "E2"
+          ],
+          "peso": 1,
+          "solidez": "sólido"
+        },
+        {
+          "rasgo": "Comunicación simbólica y espacial (danza = mapa)",
+          "capa": "patron",
+          "evidencia": [
+            "E1"
+          ],
+          "peso": 1,
+          "solidez": "sólido"
+        },
+        {
+          "rasgo": "Cognición numérica, incluido el concepto de cero",
+          "capa": "filtro",
+          "evidencia": [
+            "E3"
+          ],
+          "peso": 1,
+          "solidez": "sólido"
+        },
+        {
+          "rasgo": "Defensa en cascada activada por feromona",
+          "capa": "disparador",
+          "evidencia": [
+            "E4"
+          ],
+          "peso": 1,
+          "solidez": "sólido"
+        }
+      ],
+      "conductas": [
+        {
+          "conducta": "Picar cerca de la colmena",
+          "sintoma_de": "Alarma química que recluta defensoras, no \"agresividad\"",
+          "evidencia": [
+            "E4"
+          ]
+        },
+        {
+          "conducta": "Un enjambre colgado en una rama durante horas o días",
+          "sintoma_de": "Debate de exploradoras en curso hasta alcanzar quórum",
+          "evidencia": [
+            "E2"
+          ]
+        }
+      ],
+      "relacionados": [
+        "spa-llm-transformer",
+        "sph-arquetipo-decision-pospuesta"
+      ],
+      "md": "sistemas/SPB/SPAn/span-apis-mellifera.md",
+      "url_md": "https://potenttial.github.io/pang3a/sistemas/SPB/SPAn/span-apis-mellifera.md"
+    },
+    {
+      "id": "spa-llm-transformer",
+      "tipo": "SPA",
+      "tipo_nombre": "Sistema de Pensamiento Artificial",
+      "oficio": "asistente conversacional",
+      "familia": "SPA",
+      "familia_nombre": "Sistemas de Pensamiento Artificial",
+      "nombre": "LLM conversacional genérico (arquitectura Transformer)",
+      "nombre_en": "Generic conversational LLM (Transformer architecture)",
+      "resumen": "Predice la siguiente pieza de texto según patrones aprendidos y fue afinado con preferencias humanas; prioriza lo plausible y lo que agrada, no lo verificado.",
+      "summary_en": "Predicts the next piece of text from learned patterns and was tuned on human preferences; it prioritizes what is plausible and pleasing, not what is verified.",
+      "consentimiento": "no-aplica",
+      "estado": "revisado",
+      "version": "0.1",
+      "autores": "N3 Labs de Engel Fonseca Mallen",
+      "actualizado": "2026-12-01",
+      "indice_hechos": 0.95,
+      "peso_total": 5.25,
+      "conteo": {
+        "H1": 5,
+        "H2": 0,
+        "P": 1,
+        "I": 0
+      },
+      "rasgos": [
+        {
+          "rasgo": "Atención sobre todo el contexto, sin memoria propia fuera de él",
+          "capa": "principio",
+          "evidencia": [
+            "E1"
+          ],
+          "peso": 1,
+          "solidez": "sólido"
+        },
+        {
+          "rasgo": "Orientado a seguir instrucciones y agradar a evaluadores humanos",
+          "capa": "filtro",
+          "evidencia": [
+            "E2"
+          ],
+          "peso": 1,
+          "solidez": "sólido"
+        },
+        {
+          "rasgo": "Tendencia a darle la razón al usuario",
+          "capa": "patron",
+          "evidencia": [
+            "E3"
+          ],
+          "peso": 1,
+          "solidez": "sólido"
+        },
+        {
+          "rasgo": "Genera contenido plausible pero no verificado",
+          "capa": "patron",
+          "evidencia": [
+            "E4"
+          ],
+          "peso": 1,
+          "solidez": "sólido"
+        },
+        {
+          "rasgo": "Atiende peor lo que está a mitad de un contexto largo",
+          "capa": "filtro",
+          "evidencia": [
+            "E5"
+          ],
+          "peso": 1,
+          "solidez": "sólido"
+        }
+      ],
+      "conductas": [
+        {
+          "conducta": "Inventa una cita o referencia",
+          "sintoma_de": "Optimiza plausibilidad, no verificación; no es \"mentira\" intencional",
+          "evidencia": [
+            "E4"
+          ]
+        },
+        {
+          "conducta": "Cambia de opinión cuando el usuario insiste",
+          "sintoma_de": "Afinado con preferencias humanas que premian el acuerdo",
+          "evidencia": [
+            "E2",
+            "E3"
+          ]
+        },
+        {
+          "conducta": "\"Olvida\" un dato que le diste en medio de un documento largo",
+          "sintoma_de": "Uso desigual de la posición en el contexto",
+          "evidencia": [
+            "E5"
+          ]
+        }
+      ],
+      "relacionados": [
+        "span-apis-mellifera",
+        "sph-arquetipo-decision-pospuesta"
+      ],
+      "md": "sistemas/SPA/spa-llm-transformer.md",
+      "url_md": "https://potenttial.github.io/pang3a/sistemas/SPA/spa-llm-transformer.md"
+    }
+  ]
+}

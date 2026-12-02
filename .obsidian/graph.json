@@ -1,0 +1,36 @@
+{
+ "colorGroups": [
+  {
+   "query": "path:sistemas/SPB/SPH",
+   "color": {
+    "a": 1,
+    "rgb": 15024175
+   }
+  },
+  {
+   "query": "path:sistemas/SPB/SPAn",
+   "color": {
+    "a": 1,
+    "rgb": 4171370
+   }
+  },
+  {
+   "query": "path:sistemas/SPA",
+   "color": {
+    "a": 1,
+    "rgb": 5928176
+   }
+  },
+  {
+   "query": "path:sistemas/SP/",
+   "color": {
+    "a": 1,
+    "rgb": 10129348
+   }
+  }
+ ],
+ "search": "path:sistemas",
+ "showTags": false,
+ "showAttachments": false,
+ "hideUnresolved": true
+}

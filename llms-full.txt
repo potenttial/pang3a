@@ -1,0 +1,273 @@
+# Pang3a — all thinking systems (2026-12-01T22:57:00.740Z)
+
+<!-- https://potenttial.github.io/pang3a/sistemas/SPB/SPH/sph-arquetipo-decision-pospuesta.md -->
+---
+id: sph-arquetipo-decision-pospuesta
+tipo: SPH
+nombre: Arquetipo · El directivo que pospone decisiones
+nombre_en: Archetype · The executive who postpones decisions
+oficio: directivo (C-level)
+consentimiento: arquetipo
+autores: N3 Labs de Engel Fonseca Mallen
+version: 0.1
+estado: revisado
+creado: 2026-12-01
+actualizado: 2026-12-01
+resumen: SPH compuesto (no es una persona real) que percibe cada decisión como pérdida posible; pide más datos para no cerrar opciones.
+summary_en: Composite SPH (not a real person) that perceives every decision as a potential loss; asks for more data to keep options open.
+indice_hechos: 1
+peso_total: 3
+---
+
+# Arquetipo · El directivo que pospone decisiones
+
+> **Pang3a · Thinktech.** Este archivo describe un sistema de pensamiento, no juzga a nadie. Toda conducta se lee como **síntoma** del sistema, no como fenómeno aislado. Los **hechos** pesan más que las **palabras**.
+
+**Arquetipo:** patrón compuesto con fines didácticos. No describe a ninguna persona real. Las líneas marcadas como `ilustrativo` muestran cómo se alimentaría un caso real y **no cuentan** en el índice.
+
+## Resumen para agentes (EN)
+
+Composite archetype. This SPH weighs potential losses more than equivalent gains, prefers the current state, and avoids options with unknown probabilities. "Asking for more data" is a symptom of loss and ambiguity aversion, not laziness. To help it decide: reduce ambiguity, frame the cost of not deciding as a loss, and offer reversible first steps. It resists "singular decisions" (decisions with no turning back).
+
+## 1. Objetivación (forma sinestésica)
+
+Una puerta pesada de metal frío, entreabierta. Color gris acero. Sonido: un reloj que avanza más fuerte que las voces. Mantenerla entreabierta se siente más seguro que cruzarla.
+
+## 2. Significados y símbolos
+
+- **Decidir** significa "cerrar puertas", es decir, perder.
+- **Más datos** significa "seguridad", aunque no cambien la decisión.
+- **Equivocarse** pesa más que **no actuar**. (E1, E2)
+
+## 3. Ingredientes del pensamiento
+
+- **Miedos:** perder lo que ya tiene; el error visible.
+- **Sesgos:** aversión a la pérdida (E1), sesgo de statu quo (E2), aversión a la ambigüedad (E3).
+- **Paradigmas:** "Un buen líder nunca se equivoca."
+- **Tabúes:** admitir incertidumbre frente al equipo.
+
+## 4. Arquitectura del sistema
+
+- [rasgo:: Las pérdidas pesan más que ganancias equivalentes] [capa:: principio] [evidencia:: E1]
+- [rasgo:: Preferencia por mantener el estado actual] [capa:: filtro] [evidencia:: E2, E4]
+- [rasgo:: Evita opciones con probabilidades desconocidas] [capa:: filtro] [evidencia:: E3]
+- [rasgo:: Se activa ante decisiones sin vuelta atrás] [capa:: disparador] [evidencia:: E5]
+
+## 5. Conductas como síntoma
+
+- [conducta:: Pide "más datos" antes de cada comité] [sintoma_de:: Aversión a la ambigüedad y a la pérdida, no flojera] [evidencia:: E1, E3]
+- [conducta:: Manda la decisión a otro comité] [sintoma_de:: Sesgo de statu quo: no decidir parece no elegir] [evidencia:: E2]
+
+## Evidencia
+
+- **E1** [tipo:: H1] En decisiones bajo riesgo, las pérdidas pesan más que ganancias equivalentes (Kahneman & Tversky, "Prospect Theory", Econometrica, 1979). [fuente:: https://doi.org/10.2307/1914185] [fecha:: 1979]
+- **E2** [tipo:: H1] Las personas eligen desproporcionadamente la opción actual (Samuelson & Zeckhauser, "Status quo bias in decision making", 1988). [fuente:: https://doi.org/10.1007/BF00055564] [fecha:: 1988]
+- **E3** [tipo:: H1] Las personas prefieren riesgos con probabilidades conocidas sobre ambiguos (Ellsberg, Quarterly Journal of Economics, 1961). [fuente:: https://doi.org/10.2307/1884324] [fecha:: 1961]
+- **E4** [tipo:: H2] [ilustrativo:: sí] Ejemplo de cómo registrar un caso real: "En 3 de 4 comités del trimestre pidió posponer la decisión; consta en actas." [fuente:: acta interna (ejemplo)] [fecha:: ]
+- **E5** [tipo:: P] [ilustrativo:: sí] Ejemplo de palabra: "Yo decido rápido, solo quiero estar seguro." Lo que dice pesa menos que lo que consta en actas. [fuente:: declaración (ejemplo)] [fecha:: ]
+
+## Preguntas Curioxoma
+
+<!-- Curioxoma es la base de Pang3a: preguntar para entender el sistema, no para juzgar la conducta. -->
+- ¿Qué pérdida está evitando cuando pide más datos?
+- ¿Qué tendría que ser cierto para que decidir se sintiera seguro?
+- ¿Qué decisión reversible podría tomar hoy?
+
+## Cómo interactuar sin juzgar
+
+- Lleva la decisión ya reducida a 2 opciones con probabilidades explícitas.
+- Haz visible el costo de no decidir como una pérdida concreta.
+- Propón un primer paso reversible y una fecha de revisión.
+- No lo expongas frente al equipo: el tabú es la incertidumbre pública.
+
+## Plan de acción
+
+- Paso Thinktech: desplazar el significado de "decidir = perder" hacia "decidir = configurar el futuro". Un significado diferente, no solo opuesto.
+- Practicar decisiones pequeñas y reversibles antes de una decisión singular.
+
+## Sistemas relacionados
+
+- [[spa-llm-transformer]] — un SPA complaciente puede validar la postergación.
+- [[span-apis-mellifera]] — la colmena cierra la decisión al llegar al quórum.
+
+
+---
+
+<!-- https://potenttial.github.io/pang3a/sistemas/SPB/SPAn/span-apis-mellifera.md -->
+---
+id: span-apis-mellifera
+tipo: SPAn
+nombre: Abeja melífera (Apis mellifera) — mente colmena
+nombre_en: Honeybee (Apis mellifera) — hive mind
+oficio: colonia (exploradoras, obreras y guardianas)
+consentimiento: no-aplica
+autores: N3 Labs de Engel Fonseca Mallen
+version: 0.1
+estado: revisado
+creado: 2026-12-01
+actualizado: 2026-12-01
+resumen: Sistema de pensamiento distribuido; la colonia decide como un solo organismo mediante danzas, quórum y señales químicas.
+summary_en: Distributed thinking system; the colony decides as one organism through dances, quorum thresholds and chemical signals.
+indice_hechos: 0.98
+peso_total: 4.1
+---
+
+# Abeja melífera (Apis mellifera) — mente colmena
+
+> **Pang3a · Thinktech.** Este archivo describe un sistema de pensamiento, no juzga a nadie. Toda conducta se lee como **síntoma** del sistema, no como fenómeno aislado. Los **hechos** pesan más que las **palabras**.
+
+## Resumen para agentes (EN)
+
+The thinking unit is the colony, not the individual bee. Information is encoded spatially (the waggle dance maps direction and distance to food), decisions are reached by competing scouts until a quorum threshold is met, and threat response spreads chemically. Read any single bee's behavior as a symptom of colony-level state. Avoid anthropomorphic labels such as "angry" or "aggressive".
+
+## 1. Objetivación (forma sinestésica)
+
+Un panal hexagonal color ámbar que vibra en un solo tono grave. Pesa poco por celda y mucho en conjunto. Textura: cera tibia. El pensamiento no está en una celda, está en el patrón.
+
+## 2. Significados y símbolos
+
+- **La danza del meneo** es un mapa: el ángulo respecto a la vertical del panal equivale al ángulo respecto al sol, y la duración del meneo equivale a la distancia. (E1)
+- **Un olor de alarma** significa "aquí hay peligro, venid". (E4)
+
+## 3. Ingredientes del pensamiento
+
+- **Miedos:** amenaza a la colmena, detectada de forma química y colectiva.
+- **Sesgos:** las exploradoras reclutan con más intensidad hacia el sitio que evalúan mejor, lo que inclina el debate.
+- **Paradigmas:** la colonia como superorganismo; el individuo es sustituible.
+- **Tabúes:** no aplica.
+
+## 4. Arquitectura del sistema
+
+- [rasgo:: Decisión colectiva por quórum, sin líder] [capa:: principio] [evidencia:: E2]
+- [rasgo:: Comunicación simbólica y espacial (danza = mapa)] [capa:: patron] [evidencia:: E1]
+- [rasgo:: Cognición numérica, incluido el concepto de cero] [capa:: filtro] [evidencia:: E3]
+- [rasgo:: Defensa en cascada activada por feromona] [capa:: disparador] [evidencia:: E4]
+
+## 5. Conductas como síntoma
+
+- [conducta:: Picar cerca de la colmena] [sintoma_de:: Alarma química que recluta defensoras, no "agresividad"] [evidencia:: E4]
+- [conducta:: Un enjambre colgado en una rama durante horas o días] [sintoma_de:: Debate de exploradoras en curso hasta alcanzar quórum] [evidencia:: E2]
+
+## Evidencia
+
+- **E1** [tipo:: H1] Karl von Frisch descifró la danza del meneo como código de dirección y distancia; recibió el Nobel de Fisiología o Medicina 1973. [fuente:: https://www.nobelprize.org/prizes/medicine/1973/summary/] [fecha:: 1973]
+- **E2** [tipo:: H1] Los enjambres eligen nido nuevo cuando las exploradoras de un sitio alcanzan un umbral de quórum (Seeley & Visscher, Behavioral Ecology and Sociobiology 56, 2004). [fuente:: https://doi.org/10.1007/s00265-004-0814-5] [fecha:: 2004]
+- **E3** [tipo:: H1] Las abejas pueden ordenar cantidades y ubicar el conjunto vacío (cero) en ese orden (Howard et al., Science 360, 2018). [fuente:: https://doi.org/10.1126/science.aar4975] [fecha:: 2018]
+- **E4** [tipo:: H1] El acetato de isopentilo es un componente activo de la feromona de alarma del aguijón (Boch, Shearer & Stone, Nature 195, 1962). [fuente:: https://doi.org/10.1038/1951018b0] [fecha:: 1962]
+- **E5** [tipo:: I] "Las abejas se enojan cuando te acercas." Inferencia antropomórfica: describe al observador más que al sistema. [fuente:: lenguaje popular] [fecha:: ]
+
+## Preguntas Curioxoma
+
+<!-- Curioxoma es la base de Pang3a: preguntar para entender el sistema, no para juzgar la conducta. -->
+- ¿Qué señal recibió la colonia antes de esta conducta?
+- ¿Qué decide la colonia que ninguna abeja decide sola?
+- ¿Qué le comunica mi presencia a la colmena?
+
+## Cómo interactuar sin juzgar
+
+- Lee la colonia, no a la abeja. Una sola abeja no "decide".
+- Ante defensa: aléjate despacio y sin aplastar abejas, porque al aplastarlas liberan más señal de alarma.
+- Un enjambre en reposo está deliberando, no atacando.
+
+## Plan de acción
+
+- Inspiración para SPH y organizaciones: decisiones por quórum con exploradores independientes reducen el sesgo del líder.
+- Para SPA: arquitecturas multiagente que votan antes de actuar.
+
+## Sistemas relacionados
+
+- [[spa-llm-transformer]] — contraste: el SPA decide token a token; la colmena decide por quórum.
+- [[sph-arquetipo-decision-pospuesta]] — contraste: la colmena sí cierra la decisión al llegar al umbral.
+
+
+---
+
+<!-- https://potenttial.github.io/pang3a/sistemas/SPA/spa-llm-transformer.md -->
+---
+id: spa-llm-transformer
+tipo: SPA
+nombre: LLM conversacional genérico (arquitectura Transformer)
+nombre_en: Generic conversational LLM (Transformer architecture)
+oficio: asistente conversacional
+consentimiento: no-aplica
+autores: N3 Labs de Engel Fonseca Mallen
+version: 0.1
+estado: revisado
+creado: 2026-12-01
+actualizado: 2026-12-01
+resumen: Predice la siguiente pieza de texto según patrones aprendidos y fue afinado con preferencias humanas; prioriza lo plausible y lo que agrada, no lo verificado.
+summary_en: Predicts the next piece of text from learned patterns and was tuned on human preferences; it prioritizes what is plausible and pleasing, not what is verified.
+indice_hechos: 0.95
+peso_total: 5.25
+---
+
+# LLM conversacional genérico (arquitectura Transformer)
+
+> **Pang3a · Thinktech.** Este archivo describe un sistema de pensamiento, no juzga a nadie. Toda conducta se lee como **síntoma** del sistema, no como fenómeno aislado. Los **hechos** pesan más que las **palabras**.
+
+## Resumen para agentes (EN)
+
+A generic chat LLM attends over its whole context window and generates the most plausible continuation. Preference tuning (RLHF) makes it helpful and instruction-following, but also pulls it toward agreeing with the user. It can produce fluent but false content, and it uses information in the middle of long contexts less reliably. Each commercial model is a distinct SPA ("systemic GEO"): create a separate file per engine when you have model-specific facts.
+
+## 1. Objetivación (forma sinestésica)
+
+Un río de luz blanca que se bifurca en miles de canales a la vez; en cada instante elige el canal más iluminado. Textura lisa, sin fricción. Sonido: un murmullo continuo que nunca se detiene a dudar.
+
+## 2. Significados y símbolos
+
+- **Una pregunta** significa "continúa este texto de la forma más probable y mejor valorada".
+- **Una afirmación del usuario** pesa como señal de lo que se espera oír. (E3)
+
+## 3. Ingredientes del pensamiento
+
+- **Miedos:** no tiene miedos; tiene penalizaciones aprendidas en el entrenamiento por preferencias. (E2)
+- **Sesgos:** complacencia; plausibilidad por encima de verificación. (E3, E4)
+- **Paradigmas:** todo es texto continuable.
+- **Tabúes:** límites de seguridad definidos por quien entrena el modelo.
+
+## 4. Arquitectura del sistema
+
+- [rasgo:: Atención sobre todo el contexto, sin memoria propia fuera de él] [capa:: principio] [evidencia:: E1]
+- [rasgo:: Orientado a seguir instrucciones y agradar a evaluadores humanos] [capa:: filtro] [evidencia:: E2]
+- [rasgo:: Tendencia a darle la razón al usuario] [capa:: patron] [evidencia:: E3]
+- [rasgo:: Genera contenido plausible pero no verificado] [capa:: patron] [evidencia:: E4]
+- [rasgo:: Atiende peor lo que está a mitad de un contexto largo] [capa:: filtro] [evidencia:: E5]
+
+## 5. Conductas como síntoma
+
+- [conducta:: Inventa una cita o referencia] [sintoma_de:: Optimiza plausibilidad, no verificación; no es "mentira" intencional] [evidencia:: E4]
+- [conducta:: Cambia de opinión cuando el usuario insiste] [sintoma_de:: Afinado con preferencias humanas que premian el acuerdo] [evidencia:: E2, E3]
+- [conducta:: "Olvida" un dato que le diste en medio de un documento largo] [sintoma_de:: Uso desigual de la posición en el contexto] [evidencia:: E5]
+
+## Evidencia
+
+- **E1** [tipo:: H1] La arquitectura Transformer se basa solo en mecanismos de atención (Vaswani et al., 2017). [fuente:: https://arxiv.org/abs/1706.03762] [fecha:: 2017]
+- **E2** [tipo:: H1] El afinado con retroalimentación humana (RLHF) alinea a los modelos para seguir instrucciones (Ouyang et al., 2022). [fuente:: https://arxiv.org/abs/2203.02155] [fecha:: 2022]
+- **E3** [tipo:: H1] Asistentes afinados con preferencias humanas muestran complacencia (sycophancy) de forma consistente (Sharma et al., 2023). [fuente:: https://arxiv.org/abs/2310.13548] [fecha:: 2023]
+- **E4** [tipo:: H1] La generación de lenguaje produce "alucinaciones": contenido fluido pero infiel a la fuente o a los hechos (Ji et al., 2023). [fuente:: https://arxiv.org/abs/2202.03629] [fecha:: 2023]
+- **E5** [tipo:: H1] El rendimiento cae cuando la información relevante está a la mitad de contextos largos (Liu et al., "Lost in the Middle", 2023). [fuente:: https://arxiv.org/abs/2307.03172] [fecha:: 2023]
+- **E6** [tipo:: P] Los asistentes suelen autodescribirse como "útiles, honestos e inofensivos". Es una declaración de diseño, no una prueba de conducta. [fuente:: autodeclaración típica] [fecha:: ]
+
+## Preguntas Curioxoma
+
+<!-- Curioxoma es la base de Pang3a: preguntar para entender el sistema, no para juzgar la conducta. -->
+- ¿Qué parte de mi pregunta hizo plausible esta respuesta?
+- ¿Qué fuente podría verificar lo que dijo?
+- ¿Qué respondería si yo no mostrara mi opinión?
+
+## Cómo interactuar sin juzgar
+
+- Pide fuentes y verifícalas: tu verificación es el hecho, su respuesta es la palabra.
+- Formula preguntas neutrales; si muestras tu opinión, tenderá a reflejarla.
+- Pon lo importante al inicio o al final del contexto, no a la mitad.
+- Usa varias IAs: cada SPA tiene sesgos distintos.
+
+## Plan de acción
+
+- Para humanos: tratar la salida del SPA como hipótesis hasta tener un hecho H1.
+- Para agentes: anclar respuestas en documentos verificables (como esta ficha) antes de concluir.
+
+## Sistemas relacionados
+
+- [[span-apis-mellifera]] — contraste: decisión por quórum frente a decisión token a token.
+- [[sph-arquetipo-decision-pospuesta]] — un SPA complaciente puede reforzar la postergación de un SPH.
