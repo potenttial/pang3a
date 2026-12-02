@@ -1389,7 +1389,10 @@ function gifPalette(accent) {
   for (let i = 1; i <= 40; i++) pal.push(mix(bg, ac, i / 40));
   for (let i = 1; i <= 8; i++) pal.push(mix(ac, [255, 255, 255], i / 8));
   for (let i = 1; i <= 40; i++) pal.push(mix(bg, red, i / 40));
-  for (let r = 0; r < 6; r++) for (let g = 0; g < 6; g++) for (let b = 0; b < 3; b++) pal.push([r * 51, g * 51, b * 127]);
+  for (const t of [[154, 163, 173], [201, 209, 217], [42, 49, 58]]) for (let i = 1; i <= 24; i++) pal.push(mix(bg, t, i / 24));
+  for (let i = 1; i <= 12; i++) pal.push(mix(ac, red, i / 12));
+  for (let r = 0; r < 4; r++) for (let g = 0; g < 4; g++) for (let b = 0; b < 3; b++) pal.push([r * 85, g * 85, b * 127]);
+  while (pal.length < 256) pal.push(bg); pal.length = 256;
   while (pal.length < 256) pal.push(bg);
   return pal.slice(0, 256);
 }
@@ -1416,7 +1419,13 @@ function gifEncode(w, h, frames, pal, delay) {
   'GIF89a'.split('').forEach(c => o.push(c.charCodeAt(0))); w16(w); w16(h); o.push(0xF7, 0, 0);
   pal.forEach(c => o.push(c[0], c[1], c[2]));
   o.push(0x21, 0xFF, 0x0B); 'NETSCAPE2.0'.split('').forEach(c => o.push(c.charCodeAt(0))); o.push(3, 1, 0, 0, 0);
-  frames.forEach(px => { o.push(0x21, 0xF9, 4, 0x04); w16(delay); o.push(0, 0); o.push(0x2C); w16(0); w16(0); w16(w); w16(h); o.push(0); gifLzw(px, o); });
+  frames.forEach((px, fi) => { let x0 = 0, y0 = 0, x1 = w - 1, y1 = h - 1;
+    if (fi > 0) { const pv = frames[fi - 1]; x0 = w; y0 = h; x1 = -1; y1 = -1;
+      for (let y = 0; y < h; y++) { const r = y * w; for (let x = 0; x < w; x++) if (px[r + x] !== pv[r + x]) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } }
+      if (x1 < 0) { x0 = y0 = x1 = y1 = 0; } }
+    const ww = x1 - x0 + 1, hh = y1 - y0 + 1, sub = ww === w && hh === h ? px : new Uint8Array(ww * hh);
+    if (sub !== px) for (let y = 0; y < hh; y++) sub.set(px.subarray((y0 + y) * w + x0, (y0 + y) * w + x0 + ww), y * ww);
+    o.push(0x21, 0xF9, 4, 0x04); w16(delay); o.push(0, 0); o.push(0x2C); w16(x0); w16(y0); w16(ww); w16(hh); o.push(0); gifLzw(sub, o); });
   o.push(0x3B); return new Uint8Array(o);
 }
 function wrapTxt(ctx, t, maxW, maxL) {
@@ -1429,7 +1438,7 @@ function wrapTxt(ctx, t, maxW, maxL) {
 const shLoadImg = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
 async function buildShareGif(sp) {
   const W = 400, H = 500, N = 24, x = lang === 'en' ? 1 : 0, ac = SH_COL[sp.tipo] || SH_COL.SP;
-  const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d', {willReadFrequently: true});
+  const S = 2, cv = document.createElement('canvas'); cv.width = W * S; cv.height = H * S; const c = cv.getContext('2d', {willReadFrequently: true});
   const logo = await shLoadImg(document.querySelector('footer .n3 img')?.src || '');
   const F = (s, wt) => `${wt || 300} ${s}px "Helvetica Neue", Helvetica, Arial, sans-serif`;
   const V = []; for (let i = 0; i < 16; i++) V.push([i & 1 ? 1 : -1, i & 2 ? 1 : -1, i & 4 ? 1 : -1, i & 8 ? 1 : -1]);
@@ -1439,7 +1448,7 @@ async function buildShareGif(sp) {
   let lay = null;
   const name = sp.nombre || 'Sistema de pensamiento', sub = [sp.tipo, SH_NAME[sp.tipo]?.[x]].filter(Boolean).join(' · ');
   for (let f = 0; f < N; f++) {
-    c.fillStyle = '#0d1117'; c.fillRect(0, 0, W, H);
+    c.setTransform(S, 0, 0, S, 0, 0); c.imageSmoothingQuality = 'high'; c.fillStyle = '#0d1117'; c.fillRect(0, 0, W, H);
     c.textBaseline = 'alphabetic'; c.textAlign = 'left'; c.font = F(26, 400);
     let lx = 24; 'PANG3A'.split('').forEach((ch, i) => { c.fillStyle = i % 2 ? '#ffffff' : '#e5402f'; c.fillText(ch, lx, 48); lx += c.measureText(ch).width + 2; });
     c.font = F(11); c.fillStyle = '#9aa3ad'; c.fillText(x ? 'Collection of systems of thought' : 'Colecciona sistemas de pensamiento', 24, 64);
@@ -1470,12 +1479,12 @@ async function buildShareGif(sp) {
     c.textAlign = 'left'; c.fillStyle = '#9aa3ad'; c.font = F(10);
     const sig = x ? 'A cognitive neuroscience project with AI by N3 Labs' : 'Un proyecto de neurociencia cognitiva con IA de N3 Labs';
     wrapTxt(c, sig, W - tx - 20, 2).forEach((l, i) => c.fillText(l, tx, 476 + i * 12));
-    const d = c.getImageData(0, 0, W, H).data, px = new Uint8Array(W * H);
+    const d = c.getImageData(0, 0, W * S, H * S).data, px = new Uint8Array(W * S * H * S);
     for (let i = 0, p = 0; i < px.length; i++, p += 4) px[i] = near(d[p], d[p + 1], d[p + 2]);
     frames.push(px);
-    if (f % 6 === 5) await new Promise(r => setTimeout(r));
+    if (f % 3 === 2) await new Promise(r => setTimeout(r));
   }
-  return new Blob([gifEncode(W, H, frames, pal, 9)], {type: 'image/gif'});
+  const enc = gifEncode(W * S, H * S, frames, pal, 9); return new Blob([enc], {type: 'image/gif'});
 }
 const SH = {sp: null, blob: null, url: null};
 function shCaption(sp) {
