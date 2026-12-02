@@ -123,6 +123,13 @@ footer p{margin:0;color:#9aa3ad;font-size:14px}
 .chip i{width:9px;height:9px;border-radius:50%;display:inline-block}
 .cpc .am{grid-column:1/-1;font-size:13px;color:#f08a7e;border:1px solid rgba(240,138,126,.35);background:rgba(240,138,126,.07);border-radius:10px;padding:7px 10px}
 @media(max-width:420px){.cpc{grid-template-columns:72px minmax(0,1fr)}.cpc img{width:72px;height:72px}}
+#shDlg{max-width:860px;width:calc(100vw - 24px);border:1px solid var(--line);border-radius:20px;background:var(--bg);color:var(--ink);padding:0}
+#shDlg::backdrop{background:rgba(0,0,0,.6)}.shw{padding:22px;position:relative}.shw h3{margin:0 0 14px;font-weight:300;font-size:22px}
+#shClose{position:absolute;top:10px;right:12px;font-size:22px;min-height:36px;padding:0 12px}
+.shg{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:20px}.shg img{width:100%;border-radius:14px;display:block}
+.shn{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.shn button{min-height:38px}
+#shCap{width:100%;font:inherit;font-size:13px;margin:6px 0 8px;border-radius:12px;padding:10px;background:var(--bg2);color:var(--ink);border:1px solid var(--line)}
+@media(max-width:700px){.shg{grid-template-columns:minmax(0,1fr)}.shg img{max-width:300px;margin:auto}}
 </style>
 </head>
 <body>
@@ -213,7 +220,7 @@ footer p{margin:0;color:#9aa3ad;font-size:14px}
     <label><span data-i="mH">Un hecho que lo demuestre (qué hiciste, cuándo)</span><textarea id="mHecho" placeholder="Ej. En marzo 2026 dejé un empleo estable para fundar mi empresa."></textarea></label>
     <input id="mFecha" type="date" aria-label="Fecha del hecho">
     <pre id="mOut"></pre>
-    <div class="tools"><button type="button" class="pri" id="mCopy" data-i="copy">Copiar markdown</button><a class="btn" id="mGh" href="#" target="_blank" rel="noopener" data-i="gh">Proponer en GitHub</a></div>
+    <div class="tools"><button type="button" class="pri" id="mCopy" data-i="copy">Copiar markdown</button><a class="btn" id="mGh" href="#" target="_blank" rel="noopener" data-i="gh">Proponer en GitHub</a><button type="button" class="btn shb" id="mShare" data-i="share">Compartir en redes</button></div>
   </form>
 </div></section>
 
@@ -296,7 +303,7 @@ footer p{margin:0;color:#9aa3ad;font-size:14px}
     <h3 data-i="prev">Markdown generado</h3>
     <pre id="out"></pre>
     <p class="warn" id="outW"></p>
-    <div class="tools"><button class="pri" id="copyMd" data-i="copy">Copiar markdown</button><a class="btn" id="gh" href="#" data-i="gh">Proponer en GitHub</a></div>
+    <div class="tools"><button class="pri" id="copyMd" data-i="copy">Copiar markdown</button><a class="btn" id="gh" href="#" data-i="gh">Proponer en GitHub</a><button type="button" class="btn shb" id="fShare" data-i="share">Compartir en redes</button></div>
   </div>
 </div></section>
 
@@ -365,8 +372,22 @@ footer p{margin:0;color:#9aa3ad;font-size:14px}
 </div></footer>
 
 <dialog id="dlg" aria-label="Sistema de pensamiento">
-  <div class="dhead"><button id="close" aria-label="Cerrar">← <span data-i="back">Volver</span></button><button id="cpMd" data-i="copy">Copiar markdown</button><a class="btn" id="raw" target="_blank" rel="noopener" data-i="raw">Ver .md</a></div>
+  <div class="dhead"><button id="close" aria-label="Cerrar">← <span data-i="back">Volver</span></button><button id="cpMd" data-i="copy">Copiar markdown</button><a class="btn" id="raw" target="_blank" rel="noopener" data-i="raw">Ver .md</a><button type="button" class="shb" id="shareD" data-i="share">Compartir en redes</button></div>
   <div class="dbody"><div id="chips" class="chips"></div><div id="rasgosV"></div><div class="md" id="md"></div></div>
+</dialog>
+<dialog id="shDlg" aria-label="Compartir en redes">
+  <div class="shw"><button type="button" id="shClose" aria-label="Cerrar">×</button>
+    <h3 data-i="shH">Comparte tu sistema de pensamiento</h3>
+    <div class="shg"><div><img id="shImg" alt="GIF Pang3a con tesseract" hidden><p class="meta" id="shSt"></p></div>
+    <div><div class="shn">
+      <button type="button" class="pri" data-sh="native" data-i="shNat">Compartir…</button>
+      <button type="button" data-sh="linkedin">LinkedIn</button><button type="button" data-sh="instagram">Instagram</button>
+      <button type="button" data-sh="tiktok">TikTok</button><button type="button" data-sh="reddit">Reddit</button>
+      <button type="button" data-sh="gif" data-i="shGif">Descargar GIF</button><button type="button" data-sh="md" data-i="shMd">Copiar markdown</button></div>
+      <label class="meta" for="shCap" data-i="shCapL">Texto para tu publicación (puedes editarlo)</label>
+      <textarea id="shCap" rows="9"></textarea><button type="button" data-sh="cap" data-i="shCopyT">Copiar texto</button>
+      <p class="meta" data-i="shNote">Instagram y TikTok no permiten publicar desde la web: en el celular usa «Compartir…»; en computadora descargamos el GIF y copiamos el texto para que lo subas desde la app.</p></div></div>
+  </div>
 </dialog>
 <div class="toast" id="toast" role="status"></div>
 
@@ -383,7 +404,7 @@ const FAM = {SPB:{c:'var(--spb)',es:'Biológico',en:'Biological',tipos:['SPH','S
 const famOf = t => t === 'SPH' || t === 'SPAn' ? 'SPB' : t;
 const CONS = {SPH:['autoobservacion','consentido','figura-publica','arquetipo'],SPAn:['no-aplica'],SPA:['no-aplica'],SP:['no-aplica','consentido','figura-publica','arquetipo','autoobservacion']};
 const SOL = {'sólido':'s','sostenido':'o','hipótesis':'h'};
-const EN = {tag:'Collection of systems of thought',cpH:'Which SPAs are most compatible with which ways of thinking?',cpL:'Each AI has its own Artificial Thinking System. Cross yours (per Mapa SPH: Analytical, Intuitive, Systemic or Divergent) with each AI\'s: the <b>compatible</b> one thinks like you; the <b>counterweight</b> covers your blind spot.',cpN:'N3 Labs hypothesis based on Thinktech: validated with Lab votes.',cpCta:'Don\'t know your SPH? Find it here',nav1:'Repository',nav2:'Contribute',nav3:'For agents',nav4:'Method',h1:'Understand how others think, without judging.',
+const EN = {tag:'Collection of systems of thought',share:'Share on social',shH:'Share your thinking system',shNat:'Share…',shGif:'Download GIF',shMd:'Copy markdown',shCapL:'Text for your post (you can edit it)',shCopyT:'Copy text',shNote:'Instagram and TikTok do not allow posting from the web: on your phone use «Share…»; on a computer we download the GIF and copy the text so you can upload it from the app.',cpH:'Which SPAs are most compatible with which ways of thinking?',cpL:'Each AI has its own Artificial Thinking System. Cross yours (per Mapa SPH: Analytical, Intuitive, Systemic or Divergent) with each AI\'s: the <b>compatible</b> one thinks like you; the <b>counterweight</b> covers your blind spot.',cpN:'N3 Labs hypothesis based on Thinktech: validated with Lab votes.',cpCta:'Don\'t know your SPH? Find it here',nav1:'Repository',nav2:'Contribute',nav3:'For agents',nav4:'Method',h1:'Understand how others think, without judging.',
  lede:'Pang3a is an open repository of thinking systems —biological (human and animal), artificial and other— built on Thinktech, with Curioxoma as its foundation. Here behavior is a symptom of the system, not an isolated phenomenon, and facts outweigh words.',
  cta1:'Explore systems',cta2:'Contribute a system',repo:'Thinking systems repository',feed:'Contribute to a system',
  feedL:'Every trait must rest on evidence. A verifiable fact (H1) weighs 1.0; a word or statement, 0.25. The form builds the markdown and sends it for review on GitHub.',
@@ -659,7 +680,7 @@ function renderView(full) {
     <ul>${(f.conductas || []).map(x => `<li>${esc(x.conducta)} → <span class="meta">${esc(x.sintoma_de)}</span></li>`).join('')}</ul>
     ${(f.preguntas || []).length ? `<h3>${L('Preguntas Curioxoma', 'Curioxoma Questions')}</h3><ul>${f.preguntas.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}<h3>${L('Cómo interactuar sin juzgar', 'How to interact without judging')}</h3><ul>${(f.interactuar || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
     <p class="meta">${L('Un voto sin hecho pesa 0.25; con hecho, 0.6; con hecho y fuente https, 1.0.', 'A vote without a fact weighs 0.25; with a fact, 0.6; with a fact and https source, 1.0.')}</p>
-    <div class="tools"><button type="button" class="pri" id="lCopy">${L('Copiar markdown para Pang3a', 'Copy markdown for Pang3a')}</button><a class="btn" id="lGh" href="#" target="_blank" rel="noopener">${L('Proponer en GitHub', 'Propose on GitHub')}</a></div></div>`;
+    <div class="tools"><button type="button" class="pri" id="lCopy">${L('Copiar markdown para Pang3a', 'Copy markdown for Pang3a')}</button><a class="btn" id="lGh" href="#" target="_blank" rel="noopener">${L('Proponer en GitHub', 'Propose on GitHub')}</a><button type="button" class="btn shb" id="lShare">${L('Compartir en redes', 'Share on social')}</button></div></div>`;
   renderView(false); $('#lGh').href = ghLink(labMd(a), 'Análisis: ' + a.sujeto, 'laboratorio');
 }
 const ghLink = (md, title, label) => `${REPO}/issues/new?labels=${label}&title=${encodeURIComponent('[Pang3a] ' + title)}&body=${encodeURIComponent(md.length > 6500 ? 'Pega aquí el markdown copiado.' : md)}`;
@@ -689,7 +710,7 @@ $('#lView').addEventListener('click', e => { const tr = e.target.closest('.trait
   const b = e.target.closest('[data-r]'); if (b) { m.r = +b.dataset.r; tr.querySelectorAll('[data-r]').forEach(x => x.setAttribute('aria-pressed', x === b)); saveVote(a, i, m); }
   if (e.target.closest('[data-save]')) { m.h = tr.querySelector('[data-k=h]').value.trim().slice(0, 400); const u = tr.querySelector('[data-k=u]').value.trim(); m.u = /^https:\/\//.test(u) ? u.slice(0, 300) : '';
     if (m.r == null) m.r = 1; tr.querySelectorAll('[data-r]').forEach(x => x.setAttribute('aria-pressed', +x.dataset.r === m.r)); saveVote(a, i, m); toast(L('Hecho guardado', 'Fact saved')); } });
-$('#lView').addEventListener('click', e => { const a = LAB.list.find(x => x.id === LAB.cur); if (!a) return; if (e.target.id === 'lCopy') copy(labMd(a)); if (e.target.id === 'lGh') { e.target.href = ghLink(labMd(a), 'Análisis: ' + a.sujeto, 'laboratorio'); copy(labMd(a)); } });
+$('#lView').addEventListener('click', e => { const a = LAB.list.find(x => x.id === LAB.cur); if (!a) return; if (e.target.id === 'lShare') openShare(labMd(a), {nombre: a.ficha?.nombre || a.sujeto, oficio: a.ficha?.oficio || a.oficio}); if (e.target.id === 'lCopy') copy(labMd(a)); if (e.target.id === 'lGh') { e.target.href = ghLink(labMd(a), 'Análisis: ' + a.sujeto, 'laboratorio'); copy(labMd(a)); } });
 /* Acceso por invitación: contraseña maestra (hash) o códigos que crea el dueño */
 const MASTER = 'd0b6bed567bb5b174090e77cc8dd3c46c6a8f3b2df14e6070b6af962dec2b802';
 const sha = async t => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))].map(b => b.toString(16).padStart(2, '0')).join('');
@@ -814,6 +835,155 @@ function renderCompat() {
   g.innerHTML = COMPAT.map(m => `<article class="cpc"><img src="${GIFB + m.g}" alt="SPA ${esc(m.n)} · ${esc(m.t[x])}" loading="lazy" width="96" height="96"><div><h4>${esc(m.n)}</h4><div class="co">${esc(m.co)}</div><div class="ty">${esc(m.t[x])}</div><p class="de">${esc(m.d[x])}</p></div>
   <div class="rw"><b>${x ? 'Compatible with' : 'Afín a'}</b>${chips(m.af)}</div><div class="rw"><b>${x ? 'Counterweight for' : 'Contrapeso de'}</b>${chips(m.cp)}</div><div class="am">${x ? 'Threat' : 'Amenaza'}: ${esc(m.am[x])}</div></article>`).join('');
 }
+/* Compartir un SP en redes: GIF con tesseract + firma N3 Labs (sin librerías) */
+const SH_URL = 'https://n3.potenttial.com/pang3a/';
+const SH_COL = {SPH: '#e5402f', SPAn: '#3fa66a', SPA: '#5a74f0', SP: '#9a8fc4'};
+const SH_NAME = {SPH: ['Sistema de Pensamiento Humano', 'Human Thinking System'], SPAn: ['Sistema de Pensamiento Animal', 'Animal Thinking System'], SPA: ['Sistema de Pensamiento Artificial', 'Artificial Thinking System'], SP: ['Sistema de Pensamiento · Otros', 'Thinking System · Other']};
+function parseFM(md) {
+  const o = {}; const m = String(md || '').match(/^---\n([\s\S]*?)\n---/); if (!m) return o;
+  m[1].split('\n').forEach(l => { const i = l.indexOf(':'); if (i > 0) o[l.slice(0, i).trim()] = l.slice(i + 1).trim(); });
+  return o;
+}
+const hexRgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+function gifPalette(accent) {
+  const bg = [13, 17, 23], pal = [], mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+  pal.push(bg);
+  for (let i = 1; i <= 48; i++) pal.push(mix(bg, [255, 255, 255], i / 48));
+  const ac = hexRgb(accent), red = [229, 64, 47];
+  for (let i = 1; i <= 40; i++) pal.push(mix(bg, ac, i / 40));
+  for (let i = 1; i <= 8; i++) pal.push(mix(ac, [255, 255, 255], i / 8));
+  for (let i = 1; i <= 40; i++) pal.push(mix(bg, red, i / 40));
+  for (let r = 0; r < 6; r++) for (let g = 0; g < 6; g++) for (let b = 0; b < 3; b++) pal.push([r * 51, g * 51, b * 127]);
+  while (pal.length < 256) pal.push(bg);
+  return pal.slice(0, 256);
+}
+function gifLzw(px, out) {
+  const minSize = 8, clear = 256, eoi = 257; let size = 9, next = 258, dict = new Map();
+  let buf = 0, bits = 0; const bytes = [];
+  const emit = c => { buf |= c << bits; bits += size; while (bits >= 8) { bytes.push(buf & 255); buf >>>= 8; bits -= 8; } };
+  emit(clear); let prefix = px[0];
+  for (let i = 1; i < px.length; i++) {
+    const k = px[i], key = prefix * 256 + k, hit = dict.get(key);
+    if (hit !== undefined) { prefix = hit; continue; }
+    emit(prefix);
+    if (next === 4096) { emit(clear); next = 258; size = 9; dict = new Map(); }
+    else { if (next >= (1 << size)) size++; dict.set(key, next++); }
+    prefix = k;
+  }
+  emit(prefix); emit(eoi); if (bits > 0) bytes.push(buf & 255);
+  out.push(minSize);
+  for (let i = 0; i < bytes.length; i += 255) { const n = Math.min(255, bytes.length - i); out.push(n); for (let j = 0; j < n; j++) out.push(bytes[i + j]); }
+  out.push(0);
+}
+function gifEncode(w, h, frames, pal, delay) {
+  const o = [], w16 = v => o.push(v & 255, (v >> 8) & 255);
+  'GIF89a'.split('').forEach(c => o.push(c.charCodeAt(0))); w16(w); w16(h); o.push(0xF7, 0, 0);
+  pal.forEach(c => o.push(c[0], c[1], c[2]));
+  o.push(0x21, 0xFF, 0x0B); 'NETSCAPE2.0'.split('').forEach(c => o.push(c.charCodeAt(0))); o.push(3, 1, 0, 0, 0);
+  frames.forEach(px => { o.push(0x21, 0xF9, 4, 0x04); w16(delay); o.push(0, 0); o.push(0x2C); w16(0); w16(0); w16(w); w16(h); o.push(0); gifLzw(px, o); });
+  o.push(0x3B); return new Uint8Array(o);
+}
+function wrapTxt(ctx, t, maxW, maxL) {
+  const words = String(t || '').split(/\s+/), lines = []; let cur = '';
+  for (const w of words) { const s = cur ? cur + ' ' + w : w; if (ctx.measureText(s).width > maxW && cur) { lines.push(cur); cur = w; } else cur = s; }
+  if (cur) lines.push(cur);
+  if (lines.length > maxL) { lines.length = maxL; lines[maxL - 1] = lines[maxL - 1].replace(/\s*\S*$/, '') + '…'; }
+  return lines;
+}
+const shLoadImg = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
+async function buildShareGif(sp) {
+  const W = 400, H = 500, N = 24, x = lang === 'en' ? 1 : 0, ac = SH_COL[sp.tipo] || SH_COL.SP;
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d', {willReadFrequently: true});
+  const logo = await shLoadImg(document.querySelector('footer .n3 img')?.src || '');
+  const F = (s, wt) => `${wt || 300} ${s}px "Helvetica Neue", Helvetica, Arial, sans-serif`;
+  const V = []; for (let i = 0; i < 16; i++) V.push([i & 1 ? 1 : -1, i & 2 ? 1 : -1, i & 4 ? 1 : -1, i & 8 ? 1 : -1]);
+  const E = []; for (let i = 0; i < 16; i++) for (let b = 0; b < 4; b++) { const j = i ^ (1 << b); if (j > i) E.push([i, j]); }
+  const pal = gifPalette(ac), cache = new Int16Array(32768).fill(-1), frames = [];
+  const near = (r, g, b) => { const k = (r >> 3) << 10 | (g >> 3) << 5 | b >> 3; let v = cache[k]; if (v >= 0) return v; let best = 1e9; for (let i = 0; i < 256; i++) { const p = pal[i], d = (p[0] - r) ** 2 * 3 + (p[1] - g) ** 2 * 4 + (p[2] - b) ** 2 * 2; if (d < best) { best = d; v = i; } } cache[k] = v; return v; };
+  const name = sp.nombre || 'Sistema de pensamiento', sub = [sp.tipo, SH_NAME[sp.tipo]?.[x]].filter(Boolean).join(' · ');
+  for (let f = 0; f < N; f++) {
+    c.fillStyle = '#0d1117'; c.fillRect(0, 0, W, H);
+    c.textBaseline = 'alphabetic'; c.textAlign = 'left'; c.font = F(26, 400);
+    let lx = 24; 'PANG3A'.split('').forEach((ch, i) => { c.fillStyle = i % 2 ? '#ffffff' : '#e5402f'; c.fillText(ch, lx, 48); lx += c.measureText(ch).width + 2; });
+    c.font = F(11); c.fillStyle = '#9aa3ad'; c.fillText(x ? 'Collection of systems of thought' : 'Colecciona sistemas de pensamiento', 24, 64);
+    const a = Math.PI / 2 * f / N, ca = Math.cos(a), sa = Math.sin(a), cx = W / 2, cy = 178, P = [];
+    V.forEach(([X, Y, Z, Wd]) => {
+      const x1 = X * ca - Wd * sa, w1 = X * sa + Wd * ca, y1 = Y * ca - Z * sa, z1 = Y * sa + Z * ca;
+      const k4 = 2.6 / (3.4 - w1), X3 = x1 * k4, Y3 = y1 * k4, Z3 = z1 * k4;
+      const t1 = 0.55, t2 = 0.42, xr = X3 * Math.cos(t1) - Z3 * Math.sin(t1), zr = X3 * Math.sin(t1) + Z3 * Math.cos(t1), yr = Y3 * Math.cos(t2) - zr * Math.sin(t2), zz = Y3 * Math.sin(t2) + zr * Math.cos(t2);
+      const k3 = 300 / (7 - zz); P.push([cx + xr * k3 * 0.9, cy + yr * k3 * 0.9, w1]);
+    });
+    c.lineWidth = 1.6; c.strokeStyle = ac;
+    E.forEach(([i, j]) => { c.globalAlpha = 0.35 + 0.65 * ((P[i][2] + P[j][2]) / 2 + 1) / 2; c.beginPath(); c.moveTo(P[i][0], P[i][1]); c.lineTo(P[j][0], P[j][1]); c.stroke(); });
+    c.globalAlpha = 1; c.fillStyle = '#ffffff'; P.forEach(p => { c.beginPath(); c.arc(p[0], p[1], 2.4, 0, 7); c.fill(); });
+    c.textAlign = 'center'; c.fillStyle = ac; c.font = F(30, 400); c.fillText(sp.tipo || 'SP', cx, 300);
+    c.fillStyle = '#9aa3ad'; c.font = F(12); c.fillText((SH_NAME[sp.tipo]?.[x] || '').toUpperCase(), cx, 318);
+    c.fillStyle = '#ffffff'; c.font = F(20); let y = 350; wrapTxt(c, name, W - 56, 2).forEach(l => { c.fillText(l, cx, y); y += 24; });
+    if (sp.oficio) { c.fillStyle = '#c9d1d9'; c.font = F(13); c.fillText((x ? 'Role: ' : 'Oficio: ') + sp.oficio, cx, y + 2); y += 20; }
+    c.fillStyle = '#e5402f'; c.font = F(13, 400); c.fillText(x ? 'Add your system to Pang3a →' : 'Aporta tu sistema a Pang3a →', cx, 428);
+    c.fillStyle = '#c9d1d9'; c.font = F(11); c.fillText('n3.potenttial.com/pang3a', cx, 444);
+    c.strokeStyle = '#2a313a'; c.globalAlpha = 1; c.lineWidth = 1; c.beginPath(); c.moveTo(24, 458); c.lineTo(W - 24, 458); c.stroke();
+    let tx = 24; if (logo) { const lh = 22, lw = logo.width * lh / logo.height; c.drawImage(logo, 24, 466, lw, lh); tx = 24 + lw + 10; }
+    c.textAlign = 'left'; c.fillStyle = '#9aa3ad'; c.font = F(10);
+    const sig = x ? 'A cognitive neuroscience project with AI by N3 Labs' : 'Un proyecto de neurociencia cognitiva con IA de N3 Labs';
+    wrapTxt(c, sig, W - tx - 20, 2).forEach((l, i) => c.fillText(l, tx, 476 + i * 12));
+    const d = c.getImageData(0, 0, W, H).data, px = new Uint8Array(W * H);
+    for (let i = 0, p = 0; i < px.length; i++, p += 4) px[i] = near(d[p], d[p + 1], d[p + 2]);
+    frames.push(px);
+    if (f % 6 === 5) await new Promise(r => setTimeout(r));
+  }
+  return new Blob([gifEncode(W, H, frames, pal, 9)], {type: 'image/gif'});
+}
+const SH = {sp: null, blob: null, url: null};
+function shCaption(sp) {
+  const x = lang === 'en', nm = sp.nombre || (x ? 'a thinking system' : 'un sistema de pensamiento');
+  const tipo = [sp.tipo, SH_NAME[sp.tipo]?.[x ? 1 : 0]].filter(Boolean).join(' · ');
+  return x
+    ? `This is the thinking system "${nm}" (${tipo}${sp.oficio ? ' · role: ' + sp.oficio : ''}).\n\nIn Pang3a we try to understand how others think without judging: behavior is a symptom of the system, not a phenomenon. Facts weigh more than words.\n\nAdd yours 👉 ${sp.link || SH_URL}\n\nA cognitive neuroscience project with AI by N3 Labs.\n#Pang3a #Thinktech #Curioxoma #N3Labs #CognitiveNeuroscience #AI`
+    : `Este es el sistema de pensamiento «${nm}» (${tipo}${sp.oficio ? ' · oficio: ' + sp.oficio : ''}).\n\nEn Pang3a buscamos entender cómo piensan los demás sin juzgar: la conducta es un síntoma del sistema, no un fenómeno. Los hechos pesan más que las palabras.\n\nAporta el tuyo 👉 ${sp.link || SH_URL}\n\nUn proyecto de neurociencia cognitiva con IA de N3 Labs.\n#Pang3a #Thinktech #Curioxoma #N3Labs #NeurocienciaCognitiva #IA`;
+}
+const shFile = () => new File([SH.blob], 'pang3a-' + String(SH.sp.id || SH.sp.tipo || 'sp').toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40) + '.gif', {type: 'image/gif'});
+const shDownload = () => { const a = document.createElement('a'); a.href = SH.url; a.download = shFile().name; document.body.appendChild(a); a.click(); a.remove(); };
+async function openShare(md, extra) {
+  const fm = parseFM(md), x = lang === 'en';
+  SH.sp = {id: fm.id, tipo: fm.tipo, nombre: (x && fm.nombre_en) || fm.nombre, oficio: fm.oficio, md, ...(extra || {})};
+  if (!SH.sp.tipo) { toast(x ? 'Fill in the system first' : 'Primero llena el sistema'); return; }
+  const d = $('#shDlg'); $('#shImg').hidden = true; $('#shSt').textContent = x ? 'Creating your GIF…' : 'Creando tu GIF…';
+  $('#shCap').value = shCaption(SH.sp); d.querySelectorAll('[data-sh]').forEach(b => b.disabled = true);
+  if (!d.open) d.showModal();
+  try {
+    SH.blob = await buildShareGif(SH.sp); if (SH.url) URL.revokeObjectURL(SH.url); SH.url = URL.createObjectURL(SH.blob);
+    $('#shImg').src = SH.url; $('#shImg').hidden = false;
+    $('#shSt').textContent = (x ? 'GIF ready · ' : 'GIF listo · ') + Math.round(SH.blob.size / 1024) + ' KB';
+    d.querySelectorAll('[data-sh]').forEach(b => b.disabled = false);
+  } catch (e) { $('#shSt').textContent = x ? 'Could not create the GIF.' : 'No se pudo crear el GIF.'; }
+}
+async function shNative() {
+  const f = shFile(), cap = $('#shCap').value;
+  if (navigator.canShare && navigator.canShare({files: [f]})) { try { await navigator.share({files: [f], text: cap, title: 'Pang3a'}); return true; } catch (e) { if (e.name === 'AbortError') return true; } }
+  return false;
+}
+async function shDo(net) {
+  const cap = $('#shCap').value, x = lang === 'en', link = SH.sp.link || SH_URL;
+  if (net === 'gif') return shDownload();
+  if (net === 'cap') return copy(cap);
+  if (net === 'md') return copy(SH.sp.md || '');
+  if (net === 'native') { if (!(await shNative())) { shDownload(); copy(cap); } return; }
+  if (net === 'linkedin') { shDownload(); try { await navigator.clipboard.writeText(cap); } catch {} open_(`https://www.linkedin.com/feed/?shareActive=true&text=${encodeURIComponent(cap)}`); toast(x ? 'GIF downloaded: attach it in LinkedIn' : 'GIF descargado: adjúntalo en LinkedIn'); return; }
+  if (net === 'reddit') { shDownload(); try { await navigator.clipboard.writeText(cap); } catch {} open_(`https://www.reddit.com/submit?url=${encodeURIComponent(link)}&title=${encodeURIComponent('Pang3a · ' + (SH.sp.nombre || 'Sistema de pensamiento'))}`); return; }
+  if (net === 'instagram' || net === 'tiktok') {
+    const mobile = matchMedia('(pointer:coarse)').matches;
+    if (mobile && (await shNative())) return;
+    shDownload(); try { await navigator.clipboard.writeText(cap); } catch {}
+    toast(x ? `GIF downloaded and caption copied: upload it in the ${net === 'tiktok' ? 'TikTok' : 'Instagram'} app` : `GIF descargado y texto copiado: súbelo en la app de ${net === 'tiktok' ? 'TikTok' : 'Instagram'}`);
+  }
+}
+const open_ = u => window.open(u, '_blank', 'noopener');
+$('#shDlg').addEventListener('click', e => { const b = e.target.closest('[data-sh]'); if (b) shDo(b.dataset.sh); if (e.target.id === 'shClose') $('#shDlg').close(); });
+
+$('#fShare').onclick = () => openShare($('#out').textContent);
+$('#mShare').onclick = () => openShare(buildMine(), {link: SH_URL + '#mi-sph'});
+$('#shareD').onclick = async () => { const s = current; if (!s) return; let md = mdCache[s.id]; try { md ??= mdCache[s.id] = await (await fetch(s.md)).text(); } catch {} openShare(md || '', {id: s.id, tipo: s.tipo, nombre: (lang === 'en' && s.nombre_en) || s.nombre, oficio: s.oficio, link: SH_URL + '#' + s.id}); };
 function applyLang() {
   document.documentElement.lang = lang; $('#lang').textContent = lang === 'en' ? 'ES' : 'EN';
   document.querySelectorAll('[data-i]').forEach(e => { const v = tr(e.dataset.i); if (v != null) e.innerHTML = v; });
