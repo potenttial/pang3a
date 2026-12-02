@@ -189,6 +189,9 @@ footer p{margin:0;color:#9aa3ad;font-size:14px}
 .ir-a{margin:0}.ir-a b{color:var(--ink);font-weight:500}.ir-r{margin:0;font-size:13px;color:var(--mute)}.ir-r b{color:var(--ink);font-weight:400;margin-right:4px}
 .av-il{margin:0;padding-left:20px;display:grid;gap:6px;color:var(--mute);font-size:15px;line-height:1.45}.av-il li::marker{color:var(--ac)}
 .av-why{display:grid;gap:6px}.av-why textarea{font:inherit;font-size:14px;border-radius:10px;padding:8px;background:var(--bg);color:var(--ink);border:1px solid #e6a84a}.av-why button{justify-self:start;min-height:32px;font-size:13px}
+.mk-ed{display:grid;gap:10px}.mk-r{display:grid;grid-template-columns:200px minmax(0,1fr) auto;gap:8px;align-items:start;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:10px}
+.mk-r input,.mk-r textarea{font:inherit;font-size:15px;border-radius:10px;padding:8px;background:var(--bg);color:var(--ink);border:1px solid var(--line)}.mk-r button{min-height:38px;padding:0 12px;font-size:18px}
+@media(max-width:700px){.mk-r{grid-template-columns:minmax(0,1fr) auto}.mk-r textarea{grid-column:1/-1;grid-row:2}}
 </style>
 </head>
 <body>
@@ -766,6 +769,16 @@ function ingRate(a, k) {
     <p class="meta ir-a">${avg == null ? L('Aún sin evaluaciones', 'No ratings yet') : `${L('Promedio', 'Average')} <b>${avg.toFixed(1)}/10</b> · ${vs.length} ${L(vs.length === 1 ? 'evaluación' : 'evaluaciones', vs.length === 1 ? 'rating' : 'ratings')}`}</p>
     ${rz.map(x => `<p class="ir-r"><b>${x[1].n}/10</b> ${esc(x[1].razon)}</p>`).join('')}</div>`;
 }
+function mkBlock(a, f) {
+  const mk = f.marcas || [], can = LAB.access && LAB.mode === 'api', sph = /^SPH/.test(a.tipoKey || '');
+  if (!mk.length && !can && !sph) return '';
+  const ed = LAB.mkEdit === a.id;
+  return `<section class="av-s"><h4>${L('Marcas de interés', 'Brands of interest')} <span class="meta">· ${L('hipótesis de afinidad, no consumo real', 'affinity hypothesis, not actual consumption')}</span></h4>
+    ${ed ? `<div class="mk-ed" id="mkEd">${mk.map(x => mkRow(x)).join('')}</div><div class="tools"><button type="button" id="mkAdd">+ ${L('Agregar marca', 'Add brand')}</button><button type="button" class="pri" id="mkSave">${L('Guardar marcas', 'Save brands')}</button><button type="button" id="mkCancel">${L('Cancelar', 'Cancel')}</button></div>`
+      : `<div class="av-mk">${mk.map(x => `<div><b>${esc(x.marca)}</b><p>${esc(x.razon)}</p></div>`).join('') || `<p class="meta">${L('Aún no hay marcas.', 'No brands yet.')}</p>`}</div>
+    <div class="tools" style="margin-top:10px">${can ? `<button type="button" id="mkEdit">✎ ${L('Editar, quitar o agregar marcas', 'Edit, remove or add brands')}</button>` : `<button type="button" id="mkSug">+ ${L('Proponer una marca', 'Suggest a brand')}</button>`}</div>`}</section>`;
+}
+const mkRow = (x = {}) => `<div class="mk-r"><input data-mk="marca" value="${esc(x.marca || '')}" placeholder="${L('Marca', 'Brand')}"><textarea data-mk="razon" rows="2" placeholder="${L('¿Por qué conecta con este sistema?', 'Why does it connect with this system?')}">${esc(x.razon || '')}</textarea><button type="button" data-mkdel aria-label="${L('Quitar', 'Remove')}">×</button></div>`;
 function comm(a, i) {
   let nx = 0; const eds = [], ws = [];
   for (const u in LAB.votes) { const r = LAB.votes[u]?.[a.id]?.[i]; if (!r) continue; if (r.x) nx++; if (r.e && u !== LAB.uid) eds.push(r.e); if (r.w && u !== LAB.uid) ws.push([r.x ? '✗' : r.r === 0 ? '✗' : '◐', r.w]); }
@@ -857,8 +870,7 @@ function renderView(full) {
         <p class="meta">${L('Los aportes de la comunidad entran como hipótesis hasta que se respaldan con hechos.', 'Community contributions are hypotheses until backed by facts.')}</p></div></section>
     <section class="av-s"><h4>${L('Conductas como síntoma', 'Behaviors as symptoms')}</h4>
       <div class="av-cd">${(f.conductas || []).map(x => `<div><p class="av-k">${L('Conducta', 'Behavior')}</p><p>${esc(x.conducta)}</p><span class="av-ar" aria-hidden="true">→</span><p class="av-k">${L('Síntoma de', 'Symptom of')}</p><p>${esc(x.sintoma_de)}</p></div>`).join('')}</div></section>
-    ${(f.marcas || []).length ? `<section class="av-s"><h4>${L('Marcas de interés', 'Brands of interest')} <span class="meta">· ${L('hipótesis de afinidad, no consumo real', 'affinity hypothesis, not actual consumption')}</span></h4>
-      <div class="av-mk">${f.marcas.map(x => `<div><b>${esc(x.marca)}</b><p>${esc(x.razon)}</p></div>`).join('')}</div></section>` : ''}
+    ${mkBlock(a, f)}
     <div class="av-2">
       ${(f.preguntas || []).length ? `<section class="av-s"><h4>${L('Preguntas Curioxoma', 'Curioxoma Questions')}</h4><div class="av-q">${f.preguntas.map(x => `<p>${esc(x)}</p>`).join('')}</div></section>` : ''}
       <section class="av-s"><h4>${L('Cómo interactuar sin juzgar', 'How to interact without judging')}</h4><ul class="av-ok">${(f.interactuar || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></section>
@@ -928,6 +940,13 @@ $('#lView').addEventListener('click', e => { const tr = e.target.closest('.trait
 $('#lView').addEventListener('click', e => { const a = LAB.list.find(x => x.id === LAB.cur); if (!a) return; const inb = e.target.closest('[data-in]'); if (inb) { const box = inb.closest('.ir'); box.querySelectorAll('[data-in]').forEach(x => x.setAttribute('aria-pressed', x === inb)); box.querySelector('.ir-w').hidden = false; box.querySelector('[data-ir]').focus(); }
   const isv = e.target.closest('[data-isave]'); if (isv) { const box = isv.closest('.ir'), sel = box.querySelector('[data-in][aria-pressed=true]'); if (!sel) { toast(L('Elige un número del 1 al 10', 'Pick a number from 1 to 10')); } else if (LAB.mode !== 'api' || !LAB.uid) { toast(L('Disponible en n3.potenttial.com', 'Available on n3.potenttial.com')); } else { const k = box.dataset.ik, n = +sel.dataset.in, razon = box.querySelector('[data-ir]').value.trim();
     api('/ingvoto', {method: 'POST', body: JSON.stringify({voter: LAB.uid, analisisId: a.id, k, n, razon})}).then(({s}) => { if (s !== 200) { toast(L('No se pudo guardar', 'Could not save')); return; } (((LAB.ing ||= {})[a.id] ||= {})[LAB.uid] ||= {})[k] = {n, razon}; renderView(true); toast(L('Evaluación guardada', 'Rating saved')); }); } }
+  if (e.target.id === 'mkEdit') { LAB.mkEdit = a.id; renderView(true); }
+  if (e.target.id === 'mkCancel') { LAB.mkEdit = null; renderView(true); }
+  if (e.target.id === 'mkAdd') { $('#mkEd').insertAdjacentHTML('beforeend', mkRow()); $('#mkEd .mk-r:last-child input').focus(); }
+  if (e.target.closest('[data-mkdel]')) e.target.closest('.mk-r').remove();
+  if (e.target.id === 'mkSug') { $('#nCampo').value = 'marcas_agradan'; $('#nCapa').hidden = true; $('#nTxt').focus(); $('#nTxt').scrollIntoView({behavior: 'smooth', block: 'center'}); }
+  if (e.target.id === 'mkSave') { const marcas = [...document.querySelectorAll('#mkEd .mk-r')].map(r => ({marca: r.querySelector('[data-mk=marca]').value.trim(), razon: r.querySelector('[data-mk=razon]').value.trim()})).filter(x => x.marca);
+    api('/editar', {method: 'POST', body: JSON.stringify({id: a.id, lang, marcas})}).then(({s, j}) => { if (s !== 200) { toast(L('No se pudo guardar', 'Could not save')); return; } Object.assign(a, j.analisis); LAB.mkEdit = null; renderView(true); toast(L('Marcas guardadas', 'Brands saved')); }); }
   if (e.target.id === 'avEditBtn') openEdit(a); if (e.target.id === 'vGo') api('/verificar', {method: 'POST', body: JSON.stringify({id: a.id})}).then(({s, j}) => { if (s === 200 && j.analisis) { Object.assign(a, j.analisis); renderView(true); } else toast(L('No se pudo iniciar la verificación', 'Could not start verification')); }); if (e.target.id === 'lInv') openShare(labMd(a), {nombre: FX(a)?.nombre || a.sujeto, oficio: FX(a)?.oficio || a.oficio, lugar: lugsOf(a).map(lugTxt).join(' · '), link: SH_URL + '#a-' + a.id, invite: true}); if (e.target.id === 'nGo') sugerir(a); const ig = e.target.closest('[data-ingsave]'); if (ig) sugerir(a, 'ing:' + ig.dataset.ingsave, $(`[data-ing=${ig.dataset.ingsave}]`).value); if (e.target.id === 'lShare') openShare(labMd(a), {nombre: FX(a)?.nombre || a.sujeto, oficio: FX(a)?.oficio || a.oficio}); if (e.target.id === 'lCopy') copy(labMd(a)); if (e.target.id === 'lGh') { e.target.href = ghLink(labMd(a), 'Análisis: ' + a.sujeto, 'laboratorio'); copy(labMd(a)); } });
 /* Acceso por invitación: contraseña maestra (hash) o códigos que crea el dueño */
 const MASTER = 'd0b6bed567bb5b174090e77cc8dd3c46c6a8f3b2df14e6070b6af962dec2b802';
