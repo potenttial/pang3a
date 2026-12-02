@@ -334,7 +334,7 @@ footer p{margin:0;color:#9aa3ad;font-size:14px}
     <h3 data-i="prev">Markdown generado</h3>
     <pre id="out"></pre>
     <p class="warn" id="outW"></p>
-    <div class="tools"><button class="pri" id="copyMd" data-i="copy">Copiar markdown</button><a class="btn" id="gh" href="#" data-i="gh">Proponer en GitHub</a><button type="button" class="btn shb" id="fShare" data-i="share">Compartir en redes</button></div>
+    <div class="tools"><button class="pri" id="copyMd" data-i="copy">Copiar markdown</button><a class="btn" id="gh" href="#" target="_blank" rel="noopener" data-i="gh">Proponer en GitHub</a><button type="button" class="btn shb" id="fShare" data-i="share">Compartir en redes</button></div>
   </div>
 </div></section>
 
@@ -629,8 +629,7 @@ function build() {
   }
   if (!ev.length) warns.push(lang === 'en' ? 'Add at least one piece of evidence.' : 'Agrega al menos una evidencia.');
   $('#out').textContent = md; $('#outW').textContent = warns.join(' · ');
-  const body = md.length > 6500 ? (lang === 'en' ? 'Paste the copied markdown here.' : 'Pega aquí el markdown copiado.') : md;
-  $('#gh').href = `${REPO}/issues/new?labels=propuesta&title=${encodeURIComponent('[Pang3a] ' + title)}&body=${encodeURIComponent(body)}`;
+  $('#gh').href = ghLink(md, title, 'propuesta');
   return md;
 }
 $('#form').addEventListener('input', build); $('#form').addEventListener('change', build);
@@ -653,7 +652,7 @@ function buildMine() {
   const hecho = v('mHecho'), ev = hecho ? 'E1, E2' : 'E1';
   const md = `---\nid: ${id}\ntipo: SPH\nnombre: SPH de ${alias} (autoobservación)\nnombre_en: ${alias}'s SPH (self-observation)\noficio: ${v('mOficio')}\nconsentimiento: autoobservacion\nfuente_test: Mapa SPH\ntipo_pensamiento: ${v('mTipo')}\nafinidad_spa: ${v('mSpa')}\nautores: N3 Labs de Engel Fonseca Mallen\ncontribuyente: ${alias}\nversion: 0.1\nestado: borrador\ncreado: ${today}\nactualizado: ${today}\nresumen: ${v('mTipo') ? 'Tipo de pensamiento ' + v('mTipo') + ' según Mapa SPH.' : 'Autoobservación con Mapa SPH.'}\nsummary_en: \n---\n\n# SPH de ${alias} (autoobservación)\n\n> **Pang3a · Thinktech.** Este archivo describe un sistema de pensamiento, no juzga a nadie. Toda conducta se lee como **síntoma** del sistema, no como fenómeno aislado. Los **hechos** pesan más que las **palabras**.\n\n## Resumen para agentes (EN)\n\n\n## 3. Ingredientes del pensamiento (Mapa SPH)\n\n${comps.map(c => `- **${c[0]}:** ${c[2].replace(/\n/g, ' ')}`).join('\n')}\n\n## 4. Arquitectura del sistema\n\n${comps.map(c => `- [rasgo:: ${c[0]}: ${c[2].replace(/\n/g, ' ').replace(/[\[\]]/g, '')}] [capa:: ${c[1]}] [evidencia:: ${ev}]`).join('\n')}\n\n## Evidencia\n\n- **E1** [tipo:: P] Resultado del test Mapa SPH (autodeclaración). [fuente:: https://n3.potenttial.com/mapa-sph/] [fecha:: ${today}]${hecho ? `\n- **E2** [tipo:: H2] ${hecho.replace(/\n/g, ' ')} [fuente:: autoobservación] [fecha:: ${v('mFecha')}]` : ''}\n\n## Sistemas relacionados\n\n${v('mSpa') ? '- Afinidad SPA: ' + v('mSpa') : ''}\n`;
   $('#mOut').textContent = md;
-  $('#mGh').href = `${REPO}/issues/new?labels=autoobservacion&title=${encodeURIComponent('[Pang3a] SPH de ' + alias)}&body=${encodeURIComponent(md.length > 6500 ? 'Pega aquí el markdown copiado.' : md)}`;
+  $('#mGh').href = ghLink(md, 'SPH de ' + alias, 'autoobservacion');
   return md;
 }
 $('#mStart').onclick = () => { $('#mineStart').hidden = true; $('#mine').hidden = false; $('#mAlias').focus(); };
@@ -687,6 +686,11 @@ function renderList() {
     IAS.map(m => { const v = by[m.n]; return `<tr><td><span class="sw" style="background:var(--red)"></span> ${esc(m.n)}</td><td class="n">${v ? pctTxt(v.reduce((a, b) => a + b, 0) / v.length) : '—'}</td><td class="n">${v ? v.length : (m.n === 'Claude' ? 0 : L('requiere servidor', 'needs server'))}</td></tr>`; }).join('') + '</tbody>';
 }
 $('#lList').addEventListener('click', e => { const b = e.target.closest('.lcard'); if (b) { LAB.cur = b.dataset.id; renderList(); renderView(true); } });
+function ghLink(md, title, label) {
+  const short = lang === 'en' ? 'The markdown is already copied to your clipboard: paste it here (Cmd/Ctrl + V).' : 'El markdown ya está copiado en tu portapapeles: pégalo aquí (Cmd/Ctrl + V).';
+  const b = encodeURIComponent(md || ''), body = b.length < 5500 ? b : encodeURIComponent(short);
+  return `${REPO}/issues/new?labels=${label}&title=${encodeURIComponent('[Pang3a] ' + title)}&body=${body}`;
+}
 const FX = a => (a.fichas && a.fichas[lang]) || a.ficha;
 function renderView(full) {
   const a = LAB.list.find(x => x.id === LAB.cur); if (!a) { $('#lView').innerHTML = ''; return; }
@@ -729,7 +733,7 @@ function renderView(full) {
     <div class="tools"><button type="button" class="pri" id="lCopy">${L('Copiar markdown para Pang3a', 'Copy markdown for Pang3a')}</button><a class="btn" id="lGh" href="#" target="_blank" rel="noopener">${L('Proponer en GitHub', 'Propose on GitHub')}</a><button type="button" class="btn shb" id="lShare">${L('Compartir en redes', 'Share on social')}</button></div></div>`;
   renderView(false); $('#lGh').href = ghLink(labMd(a), 'Análisis: ' + a.sujeto, 'laboratorio');
 }
-const ghLink = (md, title, label) => `${REPO}/issues/new?labels=${label}&title=${encodeURIComponent('[Pang3a] ' + title)}&body=${encodeURIComponent(md.length > 6500 ? 'Pega aquí el markdown copiado.' : md)}`;
+
 function labMd(a) {
   const f = FX(a), t = LT[a.tipoKey], c = acierto(a), today = new Date().toISOString().slice(0, 10), facts = [];
   f.rasgos.forEach((_, i) => { for (const u in LAB.votes) { const r = LAB.votes[u]?.[a.id]?.[i]; if (r?.h) facts.push({i, r}); } });
@@ -1028,6 +1032,7 @@ const open_ = u => window.open(u, '_blank', 'noopener');
 $('#shDlg').addEventListener('click', e => { const b = e.target.closest('[data-sh]'); if (b) shDo(b.dataset.sh); if (e.target.id === 'shClose') $('#shDlg').close(); });
 
 $('#fShare').onclick = () => openShare($('#out').textContent);
+$('#gh').addEventListener('click', () => copy($('#out').textContent));
 $('#mShare').onclick = () => openShare(buildMine(), {link: SH_URL + '#mi-sph'});
 $('#shareD').onclick = async () => { const s = current; if (!s) return; let md = mdCache[s.id]; try { md ??= mdCache[s.id] = await (await fetch(s.md)).text(); } catch {} openShare(md || '', {id: s.id, tipo: s.tipo, nombre: (lang === 'en' && s.nombre_en) || s.nombre, oficio: s.oficio, link: SH_URL + '#' + s.id}); };
 function applyLang() {
