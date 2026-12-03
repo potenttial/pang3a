@@ -49,6 +49,7 @@ Pang3a is built on Curioxoma (Engel Fonseca): sustained curiosity that asks the 
 - [Empresario de negocio propio en México (SPH)](https://n3.potenttial.com/pang3a/laboratorio/SPH/empresario-de-negocio-propio-en-mexico-915c8b.md): community accuracy 68% · 5 ratings
 - [Escritora (SPH)](https://n3.potenttial.com/pang3a/laboratorio/SPH/escritora-7df0f1.md): community accuracy 92% · 2 ratings
 - [Hombre DJ (arquetipo, 18-24 años, CDMX, C+) (SPH)](https://n3.potenttial.com/pang3a/laboratorio/SPH/hombre-dj-arquetipo-18-24-anos-cdmx-c-1630d9.md): community accuracy 92% · 1 ratings
+- [Mexicano empresario en Phoenix (SPH)](https://n3.potenttial.com/pang3a/laboratorio/SPH/mexicano-empresario-en-phoenix-0c74b5.md): community accuracy 92% · 1 ratings
 - [Mujer líder de negocios en Latinoamérica (SPH)](https://n3.potenttial.com/pang3a/laboratorio/SPH/mujer-lider-de-negocios-en-latinoamerica-7c9e02.md): community accuracy 92% · 1 ratings
 - [Peruano trabajando en Florida (SPH)](https://n3.potenttial.com/pang3a/laboratorio/SPH/peruano-trabajando-en-florida-fd8636.md): community accuracy 80% · 1 ratings
 - [Político Mexicano (SPH)](https://n3.potenttial.com/pang3a/laboratorio/SPH/politico-mexicano-cb14a1.md): community accuracy 100% · 1 ratings
