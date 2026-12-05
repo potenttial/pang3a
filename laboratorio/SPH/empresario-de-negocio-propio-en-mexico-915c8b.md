@@ -11,8 +11,8 @@ tags: [pang3a, laboratorio, SPH]
 estado: hipotesis-laboratorio
 analista_spa: Claude
 creado: 2026-12-02
-indice_acierto: 0.68
-evaluaciones: 5
+indice_acierto: 0.63
+evaluaciones: 6
 url: https://n3.potenttial.com/pang3a/?validar=1#a-915c8bdf951fc483
 ---
 
@@ -51,11 +51,11 @@ Sistema de pensamiento de quien sostiene un negocio propio, casi siempre micro, 
 ## Rasgos
 | # | Capa | Rasgo | Acierto comunidad |
 |---|---|---|---|
-| 1 | principio | Prioriza la liquidez diaria y la supervivencia por encima de la planeación a largo plazo, porque casi todo negocio en México es una micro o pequeña empresa con poco margen financiero. | 60% |
-| 2 | filtro | Filtra la información a través de su red de confianza: familiares, otros empresarios, proveedores de años y recomendaciones personales pesan más que reportes formales. | 75% |
-| 3 | patron | Opera con un patrón de dueño-operador: resuelve personalmente ventas, compras, personal y problemas, y tarda en formalizar procesos o delegar. | 63% |
-| 4 | filtro | Evalúa cada decisión fiscal y regulatoria por su costo inmediato en tiempo y dinero, y se adapta al régimen que le resulte más viable, como el Régimen Simplificado de Confianza, o a la informalidad pa | 63% |
-| 5 | disparador | Se dispara ante señales de incertidumbre externa, como devaluación, aumento de insumos, cambios de reglas o bloqueos, y reacciona con ajuste rápido de precios, recortes o cambio de proveedor. | 50% |
+| 1 | principio | Prioriza la liquidez diaria y la supervivencia por encima de la planeación a largo plazo, porque casi todo negocio en México es una micro o pequeña empresa con poco margen financiero. | 58% |
+| 2 | filtro | Filtra la información a través de su red de confianza: familiares, otros empresarios, proveedores de años y recomendaciones personales pesan más que reportes formales. | 60% |
+| 3 | patron | Opera con un patrón de dueño-operador: resuelve personalmente ventas, compras, personal y problemas, y tarda en formalizar procesos o delegar. | 50% |
+| 4 | filtro | Evalúa cada decisión fiscal y regulatoria por su costo inmediato en tiempo y dinero, y se adapta al régimen que le resulte más viable, como el Régimen Simplificado de Confianza, o a la informalidad pa | 70% |
+| 5 | disparador | Se dispara ante señales de incertidumbre externa, como devaluación, aumento de insumos, cambios de reglas o bloqueos, y reacciona con ajuste rápido de precios, recortes o cambio de proveedor. | 40% |
 | 6 | principio | Concibe el negocio como proyecto de vida y fuente de autonomía, lo que sostiene su persistencia aun cuando los números son ajustados. | 100% |
 
 ## Conductas como síntoma
