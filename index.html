@@ -292,7 +292,7 @@ input[type=range][data-irange]::-moz-range-thumb{width:22px;height:22px;border-r
     <div class="tools"><a class="btn pri" href="#repositorio" data-i="cta1">Explorar sistemas</a><a class="btn" href="#alimentar" data-i="cta2">Alimentar un sistema</a></div>
     <p class="meta" style="margin-top:18px" id="stats"></p>
   </div>
-  <div><svg class="atlas" id="atlas" viewBox="0 0 600 470" role="img" aria-label="Teseractos Pang3a: SPB (SPH y SPAn), SPA y SP"><defs><radialGradient id="glow"><stop offset="0" stop-color="var(--spb)" stop-opacity=".22"/><stop offset="1" stop-color="var(--spb)" stop-opacity="0"/></radialGradient></defs><circle cx="205" cy="215" r="200" fill="url(#glow)"/><g id="tess"></g><g id="ias"></g></svg><p class="cap" id="cap" aria-live="polite"></p></div>
+  <div><svg class="atlas" id="atlas" viewBox="0 0 600 470" role="img" aria-label="Teseractos Pang3a: SPB (SPH y SPAn), SPA y SP (incluye Sistemas de Pensamiento Ficticios)"><defs><radialGradient id="glow"><stop offset="0" stop-color="var(--spb)" stop-opacity=".22"/><stop offset="1" stop-color="var(--spb)" stop-opacity="0"/></radialGradient></defs><circle cx="205" cy="215" r="200" fill="url(#glow)"/><g id="tess"></g><g id="ias"></g></svg><p class="cap" id="cap" aria-live="polite"></p></div>
 </div></section>
 
 <section class="band" id="curioxoma" style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap two">
@@ -625,11 +625,11 @@ const copy = async txt => { try { await navigator.clipboard.writeText(txt); toas
 /* Atlas: SPB (con SPH y SPAn dentro), SPA y la isla SP */
 const col = t => (FAM[t] && FAM[t].c) || T[t].c;
 const NAMES = {SPB:{es:'Sistemas de Pensamiento Biológico',en:'Biological Thinking Systems'},SPH:{es:'Sistema de Pensamiento Humano',en:'Human Thinking System'},
-  SPAn:{es:'Sistema de Pensamiento Animal',en:'Animal Thinking System'},SPA:{es:'Sistema de Pensamiento Artificial',en:'Artificial Thinking System'},SP:{es:'Otros sistemas de pensamiento',en:'Other thinking systems'},SPF:{es:'Sistema de Pensamiento Ficticio',en:'Fictional Thinking System'}};
+  SPAn:{es:'Sistema de Pensamiento Animal',en:'Animal Thinking System'},SPA:{es:'Sistema de Pensamiento Artificial',en:'Artificial Thinking System'},SP:{es:'Otros sistemas de pensamiento',en:'Other thinking systems'},SPF:{es:'Sistema de Pensamiento Ficticio',en:'Fictional Thinking System'},SPF2:{es:'y Sistemas de Pensamiento Ficticios',en:'and Fictional Thinking Systems'}};
 const TS = [{t:'SPB',w:1.2,sp:.18,ph:0},{t:'SPH',w:1.7,sp:.5,ph:1},{t:'SPAn',w:1.7,sp:-.42,ph:2},{t:'SPA',w:1.7,sp:.35,ph:3},{t:'SP',w:1.7,sp:-.3,ph:4}];
-const LAY = {wide:{vb:'0 0 640 480',g:[205,215],gr:200,SPB:[205,205,245,438],SPH:[205,112,58,178],SPAn:[205,272,58,338],SPA:[505,128,138,262],SP:[505,390,64,458],
+const LAY = {wide:{vb:'0 0 640 498',g:[205,215],gr:200,SPB:[205,205,245,438],SPH:[205,112,58,178],SPAn:[205,272,58,338],SPA:[505,128,138,262],SP:[505,390,64,458],
     ia:{xs:[437,505,573],ys:[104,160]}},
-  narrow:{vb:'0 0 360 910',g:[180,200],gr:180,SPB:[180,190,235,410],SPH:[180,102,56,168],SPAn:[180,258,56,324],SPA:[180,575,150,730],SP:[180,830,68,888],
+  narrow:{vb:'0 0 360 928',g:[180,200],gr:180,SPB:[180,190,235,410],SPH:[180,102,56,168],SPAn:[180,258,56,324],SPA:[180,575,150,730],SP:[180,830,68,888],
     ia:{xs:[100,180,260],ys:[548,606]}}};
 const IAS = [{n:'ChatGPT',f:'OpenAI',t:'Flexible-Divergente',d:'Abre ramas y se adapta a ti.'},{n:'Gemini',f:'Google',t:'Asociativo-Integrador',d:'Une fuentes y formatos en un solo hub.'},
   {n:'Claude',f:'Anthropic',t:'Reflexivo-Metacognitivo',d:'Evalúa, monitorea el error y regresa.'},{n:'Meta AI',f:'Meta',t:'Social-Mentalizador',d:'Piensa desde tus relaciones.'},
@@ -648,7 +648,7 @@ const V4 = [...Array(16)].map((_, i) => [0, 1, 2, 3].map(b => (i >> b & 1) ? 1 :
 const E4 = []; V4.forEach((a, i) => V4.forEach((b, j) => { if (i < j && a.filter((v, k) => v !== b[k]).length === 1) E4.push([i, j]); }));
 $('#tess').innerHTML = TS.map(o => `<g class="tg" data-t="${o.t}" tabindex="0" role="button"><circle cx="${o.x}" cy="${o.y}" r="${o.R * .55}" fill="transparent"/><path id="tp-${o.t}" fill="none" stroke="${col(o.t)}" stroke-width="${o.w}" stroke-opacity="${o.t === 'SPB' ? .55 : .95}" stroke-linecap="round"/>
   <text x="${o.x}" y="${o.ly}" text-anchor="middle" style="font-size:${o.t === 'SPB' ? 22 : 19}px;font-weight:400;fill:${o.t === 'SPB' ? 'var(--ink)' : col(o.t)}"><tspan class="ab">${o.t}</tspan><tspan class="cnt" dx="6" style="font-size:13px;font-weight:300;fill:var(--mute)"></tspan></text>
-  <text class="nm" x="${o.x}" y="${o.ly + 17}" text-anchor="middle" style="font-size:13px;font-weight:300;fill:var(--mute)"></text></g>`).join('');
+  <text class="nm" x="${o.x}" y="${o.ly + 17}" text-anchor="middle" style="font-size:13px;font-weight:300;fill:var(--mute)"></text>${o.t === 'SP' ? `<text class="nm2" x="${o.x}" y="${o.ly + 34}" text-anchor="middle" style="font-size:13px;font-weight:300;fill:var(--mute)"></text>` : ''}</g>`).join('');
 /* Cada IA viaja sobre uno de los 6 semiejes del teseracto SPA (±x, ±y, ±z): entra y sale por su eje */
 const IA_AXES = [[-1, 0, 0], [1, 0, 0], [0, -1, 0], [0, 1, 0], [0, 0, -1], [0, 0, 1]];
 function placeIAs(pr, t) {
@@ -694,8 +694,8 @@ $('#cap').addEventListener('click', e => { if (e.target.id !== 'regIA') return; 
 $('#tess').addEventListener('keydown', e => { const g = e.target.closest('.tg'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); goT(g.dataset.t); } });
 function drawDots() {
   document.querySelectorAll('#tess .tg').forEach(g => { const t = g.dataset.t, n = data.filter(x => x.tipo === t || famOf(x.tipo) === t).length, nm = g.querySelector('.nm'), full = NAMES[t][lang];
-    nm.textContent = full; g.querySelector('.cnt').textContent = '· ' + n; const abEl = g.querySelector('.ab'); if (abEl) abEl.textContent = ab(t);
-    g.setAttribute('aria-label', `${ab(t)}: ${NAMES[t][lang]} (${n})`); });
+    nm.textContent = full; const nm2 = g.querySelector('.nm2'); if (nm2) nm2.textContent = NAMES.SPF2[lang]; g.querySelector('.cnt').textContent = '· ' + n; const abEl = g.querySelector('.ab'); if (abEl) abEl.textContent = ab(t);
+    g.setAttribute('aria-label', `${ab(t)}: ${NAMES[t][lang]}${t === 'SP' ? ' ' + NAMES.SPF2[lang] : ''} (${n})`); });
 }
 
 /* Catálogo */
