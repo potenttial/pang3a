@@ -56,6 +56,7 @@ Pang3a is built on Curioxoma (Engel Fonseca): sustained curiosity that asks the 
 - [Profesionista en LinkedIn (SPH)](https://n3.potenttial.com/pang3a/laboratorio/SPH/profesionista-en-linkedin-851828.md): community accuracy 100% · 2 ratings
 - [Taquero (SPH)](https://n3.potenttial.com/pang3a/laboratorio/SPH/taquero-4f2426.md): community accuracy 50% · 1 ratings
 - [Taxista ( chofer de Uber, Didi, etc ) (SPH)](https://n3.potenttial.com/pang3a/laboratorio/SPH/taxista-chofer-de-uber-didi-etc-dc382e.md)
+- [Turista vacacional estadounidense: Caribe Mexicano vs. República Dominicana (SPH)](https://n3.potenttial.com/pang3a/laboratorio/SPH/turista-vacacional-estadounidense-caribe-mexicano-vs-republi-0c528b.md)
 - [Universitario de escuela privada (SPH)](https://n3.potenttial.com/pang3a/laboratorio/SPH/universitario-de-escuela-privada-b9d941.md): community accuracy 100% · 2 ratings
 
 ## Concepts
