@@ -11,8 +11,8 @@ tags: [pang3a, laboratorio, SPH]
 estado: hipotesis-laboratorio
 analista_spa: Claude
 creado: 2026-12-15
-indice_acierto: 
-evaluaciones: 0
+indice_acierto: 1.00
+evaluaciones: 1
 url: https://n3.potenttial.com/pang3a/?validar=1#a-0c528bf603f935d5
 ---
 
@@ -52,12 +52,12 @@ Viajero de ocio estadounidense de 35 a 44 años (mayormente con ingreso equivale
 ## Rasgos
 | # | Capa | Rasgo | Acierto comunidad |
 |---|---|---|---|
-| 1 | principio | Trata el tiempo libre como escaso y por eso optimiza las decisiones del viaje para evitar el arrepentimiento. | sin evaluar |
-| 2 | filtro | Filtra los destinos primero por la percepción de seguridad, luego por el precio y después por la comodidad de los vuelos. | sin evaluar |
-| 3 | patron | Compara mediante una rutina de sitios de reseñas, foros de viaje, redes sociales y recomendaciones de amigos antes de reservar. | sin evaluar |
-| 4 | patron | Se siente atraído por paquetes combinados y vuelos directos desde los principales centros de conexión de EE. UU., que reducen el esfuerzo de planeación. | sin evaluar |
-| 5 | disparador | Una alerta de viaje, una noticia o una baja de precio pueden revertir rápidamente la decisión. | sin evaluar |
-| 6 | filtro | Las diferencias de ingreso moldean la elección: los viajeros de nivel A/B se inclinan por resorts premium y flexibilidad, y los C+ por promociones, ofertas y fechas de temporada baja. | sin evaluar |
+| 1 | principio | Trata el tiempo libre como escaso y por eso optimiza las decisiones del viaje para evitar el arrepentimiento. | 100% |
+| 2 | filtro | Filtra los destinos primero por la percepción de seguridad, luego por el precio y después por la comodidad de los vuelos. | 100% |
+| 3 | patron | Compara mediante una rutina de sitios de reseñas, foros de viaje, redes sociales y recomendaciones de amigos antes de reservar. | 100% |
+| 4 | patron | Se siente atraído por paquetes combinados y vuelos directos desde los principales centros de conexión de EE. UU., que reducen el esfuerzo de planeación. | 100% |
+| 5 | disparador | Una alerta de viaje, una noticia o una baja de precio pueden revertir rápidamente la decisión. | 100% |
+| 6 | filtro | Las diferencias de ingreso moldean la elección: los viajeros de nivel A/B se inclinan por resorts premium y flexibilidad, y los C+ por promociones, ofertas y fechas de temporada baja. | 100% |
 
 ## Conductas como síntoma
 - **Mantiene muchas pestañas del navegador abiertas comparando Cancún, la Riviera Maya, Punta Cana y destinos similares, y espera una oferta antes de reservar.** → síntoma de: Un sistema que vincula una buena decisión con la minimización del riesgo y la justicia del precio bajo un tiempo de vacaciones limitado.
