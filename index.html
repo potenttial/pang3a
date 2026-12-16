@@ -270,14 +270,19 @@ input[type=range][data-irange]::-moz-range-thumb{width:22px;height:22px;border-r
 .gh{display:block;font-style:normal;font-size:12px;margin-top:4px}.gh.ok{color:#3fa66a}.gh.no{color:var(--red)}#lResp{margin:0 0 8px}
 .ir-ai{display:block;color:var(--mute);font-size:12px;margin:2px 0 4px}
 .pdf-dlg{max-width:460px;border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--ink);padding:22px}.pdf-dlg::backdrop{background:rgba(0,0,0,.55)}
-body.vlite{color-scheme:light;--bg:#ffffff;--bg2:#ffffff;--line:#e7e7e7;--ink:#151515;--mute:#6b6b6b;background:#fff}
-.vlite header{background:rgba(255,255,255,.94)}.vlite main,.vlite #laboratorio{background:#fff}
-.vlite .vg{background:#fff;border:1px solid var(--line);box-shadow:0 1px 3px rgba(0,0,0,.04)}.vlite .vg-k{color:var(--mute)}
-.vlite .vg2 .vg-m button{background:#fff;border-color:var(--line)}.vlite .vg2 .vg-m button.on{border:1.5px solid #151515;background:#fff}.vlite .vg2 .vg-m button:hover{border-color:#151515}
-.vlite .vg-l .lnk{color:var(--mute)}.vlite .vg-p span,.vlite .vb-p span{background:#151515}
-.vlite .av-h{border:1px solid var(--line);border-top:1px solid var(--line);box-shadow:none}.vlite .av-card.trait{border-color:var(--line);box-shadow:none}
-.vlite .av-num{background:#f0f0f0;color:#151515}.vlite .vl-only{color:var(--mute)}
-.vlite #vBar{background:#fff;border-color:var(--line);box-shadow:0 8px 30px rgba(0,0,0,.12)}
+body.vlite{--bg:#ffffff;--bg2:#ffffff;--line:#e7e7e7;--ink:#151515;--mute:#6b6b6b;background:var(--bg);color:var(--ink)}
+:root:not([data-theme=dark]):has(body.vlite){color-scheme:light}
+:root[data-theme=dark] body.vlite{--bg:#0f1012;--bg2:#16181b;--line:#2b2e33;--ink:#f2f2f2;--mute:#a3a7ad}
+.vlite header{background:color-mix(in srgb,var(--bg) 94%,transparent)}.vlite main,.vlite #laboratorio{background:var(--bg)}
+.vlite .vg{background:var(--bg2);border:1px solid var(--line);box-shadow:none}.vlite .vg-k{color:var(--mute)}
+.vlite .vg2 .vg-m button{background:var(--bg2);border-color:var(--line)}.vlite .vg2 .vg-m button.on{border:1.5px solid var(--ink);background:var(--bg2)}.vlite .vg2 .vg-m button:hover{border-color:var(--ink)}
+.vlite .vg-l .lnk{color:var(--mute)}.vlite .vg-p span,.vlite .vb-p span{background:var(--ink)}
+.vlite .av-h{background:var(--bg2);border:1px solid var(--line);border-top:1px solid var(--line);box-shadow:none}.vlite .av-card.trait{background:var(--bg2);border-color:var(--line);box-shadow:none}
+.vlite .av-num{background:var(--line);color:var(--ink)}.vlite .vl-only{color:var(--mute)}
+.vlite #vBar{background:var(--bg2);border-color:var(--line);box-shadow:0 8px 30px rgba(0,0,0,.18)}
+@media(max-width:1380px){#hAdm #hAdmT{display:none}#hAdm{padding:7px 11px}}@media(max-width:600px){header .wrap{gap:10px}#lang{padding:6px 10px}.logo .tag{font-size:9.5px}}
+.hbt{display:flex;align-items:center;gap:6px;margin-left:auto;flex:0 0 auto}.hbt #hAdm{margin-left:0}.hbt #lang{margin-left:0}@media(max-width:600px){.hbt{gap:4px}#theme{padding:6px 8px!important}}
+#theme{border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);cursor:pointer;font:inherit;font-size:15px;line-height:1;padding:7px 10px}
 .vl-only{display:none}.vlite .vl-only{display:block}
 .vlite .av>*:not(.av-h):not(.av-trs),.vlite .av-h .av-chips,.vlite .av-acc,.vlite .av-dsc,.vlite .av-edit,.vlite .pt-lab,.vlite .vg-open{display:none!important}
 .vlite .trait>*:not(.av-top):not(.av-txt):not(.vote){display:none!important}.vlite .av-trs>.meta,.vlite .av-trs .av-new,.vlite .av-cap{display:none!important}
@@ -301,8 +306,9 @@ body.vlite{color-scheme:light;--bg:#ffffff;--bg2:#ffffff;--line:#e7e7e7;--ink:#1
 <header><div class="wrap">
   <a class="logo" href="#top" aria-label="Pang3a"><span class="lw"><span class="r">P</span><span class="k">A</span><span class="r">N</span><span class="k">G</span><span class="r">3</span><span class="k">A</span></span><small class="tag" data-i="tag">Colecciona sistemas de pensamiento</small></a>
   <nav><a href="#curioxoma">Curioxoma</a><a href="#repositorio" data-i="nav1">Repositorio</a><a href="#spb">SPB</a><a href="#mi-sph" data-i="navM">Mi SPH</a><a href="#laboratorio" data-i="navL">Laboratorio</a><a href="#alimentar" data-i="nav2">Alimentar</a><a href="#planes" data-i="navP">Planes</a><a href="#agentes" data-i="nav3">Para agentes</a><a href="#metodo" data-i="nav4">Método</a></nav>
-  <button id="hAdm" class="short" type="button" aria-haspopup="dialog" aria-label="Acceso admin"><span aria-hidden="true">🔑</span> <span id="hAdmT" data-i="hAdm">Acceso admin</span></button>
+  <div class="hbt"><button id="hAdm" class="short" type="button" aria-haspopup="dialog" aria-label="Acceso admin"><span aria-hidden="true">🔑</span> <span id="hAdmT" data-i="hAdm">Acceso admin</span></button>
   <button id="lang" aria-label="Cambiar idioma / switch language">EN</button>
+  <button id="theme" type="button" aria-label="Modo claro u oscuro / light or dark mode" title="Modo claro / oscuro">🌙</button></div>
 </div></header>
 
 <main id="top">
@@ -1742,7 +1748,7 @@ document.addEventListener('click', e => { const d = e.target.closest('[data-lugd
 $('#gh').addEventListener('click', () => copy($('#out').textContent));
 $('#mShare').onclick = () => { if (!$('#pvOk').checked) return; openShare(buildMine(), {link: SH_URL + '#mi-sph', personal: true}); };
 $('#shareD').onclick = async () => { const s = current; if (!s) return; let md = mdCache[s.id]; try { md ??= mdCache[s.id] = await (await fetch(s.md)).text(); } catch {} openShare(md || '', {id: s.id, tipo: s.tipo, nombre: (lang === 'en' && s.nombre_en) || s.nombre, oficio: s.oficio, link: SH_URL + '#' + s.id}); };
-function applyLang() {
+function applyLang() { try { themeIcon(); } catch {}
   document.documentElement.lang = lang; $('#lang').textContent = lang === 'en' ? 'ES' : 'EN';
   document.querySelectorAll('[data-i]').forEach(e => { const v = tr(e.dataset.i); if (v != null) e.innerHTML = v; });
   $('#q').placeholder = tr('search'); $('#lCode').placeholder = tr('gatePh'); $('#lEmp').placeholder = lang === 'en' ? EN.emP : 'Ej. Oxxo, IMSS, Bimbo, Banco Azteca'; $('#dOtras').placeholder = lang === 'en' ? EN.dmZp : 'Ej. barba, usa lentes, deportista, migrante, padre o madre de familia'; $('#lEpoca').placeholder = lang === 'en' ? EN.gnP : 'Ej. década de 1980, pospandemia'; document.querySelectorAll('[data-il]').forEach(e => { e.dataset.es ??= e.label; e.label = lang === 'en' ? (EN[e.dataset.il] || e.dataset.es) : e.dataset.es; });
@@ -1751,6 +1757,11 @@ function applyLang() {
   $('#stats').textContent = data.length ? `${data.length} ${lang === 'en' ? 'systems' : 'sistemas'} · SPB ${data.filter(s => famOf(s.tipo) === 'SPB').length} (SPH ${data.filter(s => s.tipo === 'SPH').length} · SPAn ${data.filter(s => s.tipo === 'SPAn').length}) · SPA ${data.filter(s => s.tipo === 'SPA').length} · SP ${data.filter(s => s.tipo === 'SP').length}` : '';
   if (current) open(current.id);
 }
+function themeNow() { const d = document.documentElement.dataset.theme; if (d) return d; if (document.body.classList.contains('vlite')) return 'light'; return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+function themeIcon() { const b = $('#theme'); if (!b) return; const dk = themeNow() === 'dark'; b.textContent = dk ? '☀️' : '🌙'; b.title = dk ? L('Cambiar a modo claro', 'Switch to light mode') : L('Cambiar a modo oscuro', 'Switch to dark mode'); b.setAttribute('aria-label', b.title); }
+try { const th = localStorage.getItem('pang3a-theme'); if (th === 'light' || th === 'dark') document.documentElement.dataset.theme = th; } catch {}
+$('#theme').onclick = () => { const nx = themeNow() === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = nx; try { localStorage.setItem('pang3a-theme', nx); } catch {} themeIcon(); };
+new MutationObserver(themeIcon).observe(document.body, {attributes: true, attributeFilter: ['class']}); themeIcon();
 $('#lang').onclick = () => { lang = lang === 'es' ? 'en' : 'es'; try { localStorage.setItem('pang3a-lang', lang); } catch {} applyLang(); };
 
 /* Inicio */
