@@ -54,6 +54,7 @@ Pang3a is built on Curioxoma (Engel Fonseca): sustained curiosity that asks the 
 - [Peruano trabajando en Florida (SPH)](https://n3.potenttial.com/pang3a/laboratorio/SPH/peruano-trabajando-en-florida-fd8636.md): community accuracy 80% · 1 ratings
 - [Político Mexicano (SPH)](https://n3.potenttial.com/pang3a/laboratorio/SPH/politico-mexicano-cb14a1.md): community accuracy 100% · 1 ratings
 - [Profesionista en LinkedIn (SPH)](https://n3.potenttial.com/pang3a/laboratorio/SPH/profesionista-en-linkedin-851828.md): community accuracy 100% · 2 ratings
+- [Responsable de TI de empresa mediana mexicana que evalúa o reemplaza su ERP con criterios técnicos y aversión al riesgo (SPH)](https://n3.potenttial.com/pang3a/laboratorio/SPH/responsable-de-ti-de-empresa-mediana-mexicana-que-evalua-o-r-755c3c.md)
 - [Taquero (SPH)](https://n3.potenttial.com/pang3a/laboratorio/SPH/taquero-4f2426.md): community accuracy 50% · 1 ratings
 - [Taxista ( chofer de Uber, Didi, etc ) (SPH)](https://n3.potenttial.com/pang3a/laboratorio/SPH/taxista-chofer-de-uber-didi-etc-dc382e.md)
 - [Turista vacacional estadounidense: Caribe Mexicano vs. República Dominicana (SPH)](https://n3.potenttial.com/pang3a/laboratorio/SPH/turista-vacacional-estadounidense-caribe-mexicano-vs-republi-0c528b.md): community accuracy 100% · 1 ratings
