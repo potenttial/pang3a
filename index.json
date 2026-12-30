@@ -1,12 +1,17 @@
 {
   "nombre": "Pang3a",
   "autor": "N3 Labs de Engel Fonseca Mallen",
-  "descripcion": "Repositorio abierto de sistemas de pensamiento basado en Thinktech: SPB (biológicos: SPH humanos y SPAn animales), SPA (artificiales) y SP (otros).",
+  "descripcion": "Repositorio abierto de sistemas de pensamiento basado en Thinktech: SPB (biológicos: SPH humanos, SPAn animales y SPC celulares), SPA (artificiales) y SP (otros).",
   "taxonomia": {
-    "SPB": [
-      "SPH",
-      "SPAn"
-    ],
+    "SPB": {
+      "organismo": [
+        "SPH",
+        "SPAn"
+      ],
+      "subcelular": [
+        "SPC"
+      ]
+    },
     "SPA": [
       "SPA"
     ],
@@ -15,16 +20,16 @@
       "SPF"
     ]
   },
-  "description_en": "Open repository of thinking systems based on Thinktech: SPB (biological: SPH human, SPAn animal), SPA (artificial) and SP (other, including SPF / FTS: fictional thinking systems — a creativity exercise with no scientific basis).",
+  "description_en": "Open repository of thinking systems based on Thinktech: SPB (biological, organized by level of biological organization: SPH human and SPAn animal at organism level, SPC cellular at subcellular level), SPA (artificial) and SP (other, including SPF / FTS: fictional thinking systems — a creativity exercise with no scientific basis).",
   "base": "https://n3.potenttial.com/pang3a/",
-  "generado": "2026-12-29T21:24:10.072Z",
+  "generado": "2026-12-30T00:25:35.808Z",
   "pesos": {
     "H1": 1,
     "H2": 0.6,
     "P": 0.25,
     "I": 0.1
   },
-  "total": 3,
+  "total": 4,
   "sistemas": [
     {
       "id": "sph-arquetipo-decision-pospuesta",
@@ -197,6 +202,125 @@
       ],
       "md": "sistemas/SPB/SPAn/span-apis-mellifera.md",
       "url_md": "https://n3.potenttial.com/pang3a/sistemas/SPB/SPAn/span-apis-mellifera.md"
+    },
+    {
+      "id": "spc-celula-cellgemma",
+      "tipo": "SPC",
+      "tipo_nombre": "Sistema de Pensamiento Celular",
+      "oficio": "célula somática bajo perturbación (línea tumoral, célula inmune primaria, célula de tumor de paciente)",
+      "familia": "SPB",
+      "familia_nombre": "Sistemas de Pensamiento Biológico",
+      "nombre": "Sistema de Pensamiento Biológico de la Célula de CellGemma",
+      "nombre_en": "Biological Thinking System of the Cell, per CellGemma",
+      "resumen": "Primer registro del nivel subcelular. Describe a la célula humana tal como la representa CellGemma, el modelo abierto de Google DeepMind: una secuencia ordenada de genes activos cuya respuesta al entorno se predice como desviación respecto al promedio.",
+      "summary_en": "First record of the subcellular level. Describes the human cell as represented by CellGemma, Google DeepMind's open model: an ordered sequence of active genes whose response to the environment is predicted as a deviation from the average.",
+      "consentimiento": "no-aplica",
+      "estado": "borrador",
+      "version": "0.1",
+      "autores": "N3 Labs de Engel Fonseca Mallen",
+      "actualizado": "2026-12-29",
+      "indice_hechos": 0.98,
+      "peso_total": 4.3,
+      "conteo": {
+        "H1": 3,
+        "H2": 2,
+        "P": 0,
+        "I": 1
+      },
+      "rasgos": [
+        {
+          "rasgo": "Lee contexto antes de responder: la entrada es el estímulo más el estado previo",
+          "capa": "principio",
+          "evidencia": [
+            "E3",
+            "E4"
+          ],
+          "peso": 1.6,
+          "solidez": "sólido"
+        },
+        {
+          "rasgo": "Responde por desviación respecto al promedio, no por actividad absoluta",
+          "capa": "filtro",
+          "evidencia": [
+            "E3"
+          ],
+          "peso": 1,
+          "solidez": "sólido"
+        },
+        {
+          "rasgo": "Jerarquiza por posición: el estado se representa como secuencia ordenada de los genes más activos",
+          "capa": "principio",
+          "evidencia": [
+            "E3",
+            "E2"
+          ],
+          "peso": 2,
+          "solidez": "sólido"
+        },
+        {
+          "rasgo": "Conserva historia: el estado epigenético condiciona respuestas futuras",
+          "capa": "patron",
+          "evidencia": [
+            "E3"
+          ],
+          "peso": 1,
+          "solidez": "sólido"
+        },
+        {
+          "rasgo": "Es parcialmente predecible: mejor que el azar y peor que un mecanismo",
+          "capa": "filtro",
+          "evidencia": [
+            "E4"
+          ],
+          "peso": 0.6,
+          "solidez": "sostenido"
+        },
+        {
+          "rasgo": "Configura futuro sin representarlo: no tiene perspectiva ni propósito",
+          "capa": "principio",
+          "evidencia": [
+            "E6"
+          ],
+          "peso": 0.1,
+          "solidez": "hipótesis"
+        }
+      ],
+      "conductas": [
+        {
+          "conducta": "Resistencia a una terapia dirigida",
+          "sintoma_de": "El sistema priorizando viabilidad sobre la señal externa; jerarquía funcionando, no desobediencia",
+          "evidencia": [
+            "E5"
+          ]
+        },
+        {
+          "conducta": "Elevar una proteína de superficie tras exposición a un compuesto",
+          "sintoma_de": "El sistema reconfigurando qué muestra al entorno",
+          "evidencia": [
+            "E5"
+          ]
+        },
+        {
+          "conducta": "Respuesta genérica al estrés",
+          "sintoma_de": "El sistema recurriendo a su repertorio por defecto cuando la señal no es interpretable",
+          "evidencia": [
+            "E3"
+          ]
+        },
+        {
+          "conducta": "Silencio ante un estímulo potente",
+          "sintoma_de": "Ausencia de acceso, no de capacidad: el programa de linaje decidió antes",
+          "evidencia": [
+            "E3"
+          ]
+        }
+      ],
+      "relacionados": [
+        "span-apis-mellifera",
+        "spa-llm-transformer"
+      ],
+      "md": "sistemas/SPB/SPC/spc-celula-cellgemma.md",
+      "url_md": "https://n3.potenttial.com/pang3a/sistemas/SPB/SPC/spc-celula-cellgemma.md"
     },
     {
       "id": "spa-llm-transformer",

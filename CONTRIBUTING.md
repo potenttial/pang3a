@@ -29,7 +29,7 @@ Pang3a parte de Curioxoma: la curiosidad sostenida que hace las preguntas correc
 | `consentido` | La persona aprobó por escrito que se documente su SPH |
 | `figura-publica` | Solo hechos públicos y verificables de su rol público; nada de salud ni vida privada |
 | `arquetipo` | Patrón compuesto; no es una persona real |
-| `no-aplica` | SPAn, SPA y SP cuando no describen a una persona |
+| `no-aplica` | SPAn, SPC, SPA y SP cuando no describen a una persona |
 
 No se aceptan fichas de personas privadas identificables sin su consentimiento, ni fichas hechas para perfilar, manipular o exponer a alguien.
 
@@ -38,11 +38,12 @@ Cada archivo lleva `autores: N3 Labs de Engel Fonseca Mallen`. Quien aporta qued
 
 ## Flujo
 1. Copia `_plantillas/sistema.md` (en Obsidian: *Insertar plantilla*) en su carpeta:
-   - `sistemas/SPB/SPH` humanos y `sistemas/SPB/SPAn` animales (SPB = biológicos)
+   - `sistemas/SPB/SPH` humanos y `sistemas/SPB/SPAn` animales (nivel organismo) · `sistemas/SPB/SPC` celulares (nivel subcelular). SPB = biológicos, organizados por nivel de organización biológica.
    - `sistemas/SPA` artificiales
    - `sistemas/SP` otros (organizaciones, ecosistemas, sistemas colectivos…)
 2. Sigue los 5 pasos Thinktech: objetivación → significados y símbolos → ingredientes → arquitectura → plan de acción.
-3. Corre `node scripts/build.mjs`: valida, calcula índices y regenera `index.json` y `llms.txt`.
-4. Abre un *pull request*. Un curador revisa las fuentes antes de aceptar.
+3. **Si escribes un SPC**, declara en el propio archivo la traducción funcional de los cuatro ingredientes antes de usarlos. Miedos, sesgos, paradigmas y tabúes fueron construidos para sistemas con experiencia subjetiva; una célula no tiene ninguno en sentido literal. Un SPC que atribuya intención, deseo o miedo literal se rechaza en revisión.
+4. Corre `node scripts/build.mjs`: valida, calcula índices y regenera `index.json` y `llms.txt`.
+5. Abre un *pull request*. Un curador revisa las fuentes antes de aceptar.
 
 ¿Sin Obsidian ni Git? Usa el formulario **Alimentar** en la web: genera el markdown y abre la propuesta en GitHub.
