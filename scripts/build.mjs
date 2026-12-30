@@ -8,8 +8,8 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const BASE = (process.env.PANG3A_BASE || 'https://n3.potenttial.com/pang3a/').replace(/\/?$/, '/');
 const PESOS = { H1: 1, H2: 0.6, P: 0.25, I: 0.1 };
-const TIPOS = { SPH: 'Sistema de Pensamiento Humano', SPAn: 'Sistema de Pensamiento Animal', SPA: 'Sistema de Pensamiento Artificial', SP: 'Otros sistemas de pensamiento', SPF: 'Sistema de Pensamiento Ficticio (ejercicio de creatividad, sin fundamento científico)' };
-const FAMILIA = { SPH: 'SPB', SPAn: 'SPB', SPA: 'SPA', SP: 'SP', SPF: 'SP' };
+const TIPOS = { SPH: 'Sistema de Pensamiento Humano', SPAn: 'Sistema de Pensamiento Animal', SPC: 'Sistema de Pensamiento Celular', SPA: 'Sistema de Pensamiento Artificial', SP: 'Otros sistemas de pensamiento', SPF: 'Sistema de Pensamiento Ficticio (ejercicio de creatividad, sin fundamento científico)' };
+const FAMILIA = { SPH: 'SPB', SPAn: 'SPB', SPC: 'SPB', SPA: 'SPA', SP: 'SP', SPF: 'SP' };
 const FAMILIA_NOMBRE = { SPB: 'Sistemas de Pensamiento Biológico', SPA: 'Sistemas de Pensamiento Artificial', SP: 'Otros sistemas de pensamiento' };
 const CONSENT = ['autoobservacion', 'consentido', 'figura-publica', 'arquetipo', 'no-aplica'];
 
@@ -27,7 +27,7 @@ for (const file of walk(join(ROOT, 'sistemas'))) {
   const meta = Object.fromEntries(fm[1].split('\n').filter(l => l.includes(':')).map(l => { const i = l.indexOf(':'); return [l.slice(0, i).trim(), l.slice(i + 1).trim()]; }));
   const rel = relative(ROOT, file).split('\\').join('/');
   const id = meta.id || rel.split('/').pop().replace('.md', '');
-  if (!TIPOS[meta.tipo]) errores.push(`${id}: tipo inválido "${meta.tipo}" (SPH | SPAn | SPA | SP | SPF)`);
+  if (!TIPOS[meta.tipo]) errores.push(`${id}: tipo inválido "${meta.tipo}" (SPH | SPAn | SPC | SPA | SP | SPF)`);
   if (!CONSENT.includes(meta.consentimiento)) errores.push(`${id}: consentimiento inválido "${meta.consentimiento}"`);
   if (meta.tipo === 'SPH' && meta.consentimiento === 'no-aplica') errores.push(`${id}: un SPH necesita autoobservacion, consentido, figura-publica o arquetipo`);
 
@@ -76,14 +76,14 @@ for (const file of walk(join(ROOT, 'sistemas'))) {
 }
 
 if (errores.length) { console.error('✗ Errores:\n  ' + errores.join('\n  ')); process.exit(1); }
-const ORDEN = ['SPH', 'SPAn', 'SPA', 'SP', 'SPF'];
+const ORDEN = ['SPH', 'SPAn', 'SPC', 'SPA', 'SP', 'SPF'];
 sistemas.sort((a, b) => ORDEN.indexOf(a.tipo) - ORDEN.indexOf(b.tipo) || b.indice_hechos - a.indice_hechos);
 
 const generado = new Date().toISOString();
 writeFileSync(join(ROOT, 'index.json'), JSON.stringify({
-  nombre: 'Pang3a', autor: 'N3 Labs de Engel Fonseca Mallen', descripcion: 'Repositorio abierto de sistemas de pensamiento basado en Thinktech: SPB (biológicos: SPH humanos y SPAn animales), SPA (artificiales) y SP (otros).',
-  taxonomia: { SPB: ['SPH', 'SPAn'], SPA: ['SPA'], SP: ['SP', 'SPF'] },
-  description_en: 'Open repository of thinking systems based on Thinktech: SPB (biological: SPH human, SPAn animal), SPA (artificial) and SP (other, including SPF / FTS: fictional thinking systems — a creativity exercise with no scientific basis).',
+  nombre: 'Pang3a', autor: 'N3 Labs de Engel Fonseca Mallen', descripcion: 'Repositorio abierto de sistemas de pensamiento basado en Thinktech: SPB (biológicos: SPH humanos, SPAn animales y SPC celulares), SPA (artificiales) y SP (otros).',
+  taxonomia: { SPB: { organismo: ['SPH', 'SPAn'], subcelular: ['SPC'] }, SPA: ['SPA'], SP: ['SP', 'SPF'] },
+  description_en: 'Open repository of thinking systems based on Thinktech: SPB (biological, organized by level of biological organization: SPH human and SPAn animal at organism level, SPC cellular at subcellular level), SPA (artificial) and SP (other, including SPF / FTS: fictional thinking systems — a creativity exercise with no scientific basis).',
   base: BASE, generado, pesos: PESOS, total: sistemas.length, sistemas,
 }, null, 2));
 
@@ -93,9 +93,9 @@ const labFiles = (() => { const out = [], walk = d => { let l = []; try { l = re
   return out.map(f => { const src = readFileSync(f, 'utf8'), g = k => (src.match(new RegExp('^' + k + ': (.*)$', 'm')) || [])[1] || ''; return {path: relative(ROOT, f).split('\\').join('/'), nombre: g('nombre'), tipo: g('tipo'), acierto: g('indice_acierto'), ev: g('evaluaciones')}; }).sort((x, y) => x.path.localeCompare(y.path)); })();
 writeFileSync(join(ROOT, 'llms.txt'), `# Pang3a
 
-> Open repository of thinking systems — biological (SPB: human SPH and animal SPAn), artificial (SPA) and other (SP, including fictional FTS systems as a creativity exercise with no scientific basis) — built on Thinktech, "technological metacognition to observe thinking systems". Each system is one markdown file. Behavior is read as a symptom of the system, never judged as an isolated phenomenon. Verifiable facts outweigh words. Thinking is technology, and technology needs to understand life better to work better. Pang3a is a collaborative research platform: no profile is 100% accurate, none justifies generalizing or building blind spots toward any individual or group, and it must never be used to inhibit curiosity.
+> Open repository of thinking systems — biological (SPB, organized by level of biological organization: human SPH and animal SPAn at organism level, cellular SPC at subcellular level), artificial (SPA) and other (SP, including fictional FTS systems as a creativity exercise with no scientific basis) — built on Thinktech, "technological metacognition to observe thinking systems". Each system is one markdown file. Behavior is read as a symptom of the system, never judged as an isolated phenomenon. Verifiable facts outweigh words. Thinking is technology, and technology needs to understand life better to work better. Pang3a is a collaborative research platform: no profile is 100% accurate, none justifies generalizing or building blind spots toward any individual or group, and it must never be used to inhibit curiosity.
 
-Repositorio abierto de sistemas de pensamiento basado en Thinktech: SPB (SPH humanos y SPAn animales), SPA (artificiales) y SP (otros). La conducta es síntoma, no fenómeno. Los hechos pesan más que las palabras.
+Repositorio abierto de sistemas de pensamiento basado en Thinktech: SPB (SPH humanos y SPAn animales en el nivel organismo, SPC celulares en el nivel subcelular), SPA (artificiales) y SP (otros). La conducta es síntoma, no fenómeno. Los hechos pesan más que las palabras.
 
 Author / Autor: N3 Labs de Engel Fonseca Mallen.
 
@@ -121,6 +121,10 @@ ${grupo('SPH')}
 
 ### Animal (SPAn)
 ${grupo('SPAn')}
+
+### Cellular (SPC)
+<!-- Subcellular level of SPB. A cell does not think: it processes, prioritizes and responds. Fears/biases/paradigms/taboos are declared functional translations, never literal attributions. -->
+${grupo('SPC')}
 
 ## Artificial thinking systems (SPA)
 ${grupo('SPA')}

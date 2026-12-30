@@ -22,13 +22,14 @@ peso_total:
 > **Pang3a · Thinktech · Curioxoma.** Este archivo describe un sistema de pensamiento, no juzga a nadie. Toda conducta se lee como **síntoma** del sistema, no como fenómeno aislado. Los **hechos** pesan más que las **palabras**.
 
 <!--
-tipo: SPH (humano) · SPAn (animal) — ambos dentro de SPB (biológico) · SPA (artificial) · SP (otros)
+tipo: SPH (humano) · SPAn (animal) · SPC (celular) — los tres dentro de SPB (biológico), organizado por nivel de organización: SPH y SPAn en nivel organismo, SPC en nivel subcelular · SPA (artificial) · SP (otros)
 oficio: el rol que cumple el sistema. SPH: político, taxista, mesero… · SPAn: hormiga soldado (defiende), hormiga nodriza (cuida larvas)… · SPA: agente orquestador, scraper, automatizador…
-carpeta: sistemas/SPB/SPH · sistemas/SPB/SPAn · sistemas/SPA · sistemas/SP
+carpeta: sistemas/SPB/SPH · sistemas/SPB/SPAn · sistemas/SPB/SPC · sistemas/SPA · sistemas/SP
 consentimiento: autoobservacion · consentido · figura-publica · arquetipo · no-aplica
   - Un SPH de una persona privada identificable SOLO con autoobservacion o consentido.
   - figura-publica: solo hechos públicos y verificables; nada de salud ni vida privada.
   - arquetipo: patrón compuesto, no una persona real.
+  - SPC: declara siempre la traducción funcional de los ingredientes. Una célula no tiene miedos ni tabúes en sentido literal; atribuir intención se rechaza en revisión.
 -->
 
 ## Resumen para agentes (EN)
