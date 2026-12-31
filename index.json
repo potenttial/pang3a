@@ -17,14 +17,14 @@
   },
   "description_en": "Open repository of thinking systems based on Thinktech: SPB (biological: SPH human, SPAn animal), SPA (artificial) and SP (other, including SPF / FTS: fictional thinking systems — a creativity exercise with no scientific basis).",
   "base": "https://n3.potenttial.com/pang3a/",
-  "generado": "2026-12-31T08:03:37.199Z",
+  "generado": "2026-12-31T15:49:06.425Z",
   "pesos": {
     "H1": 1,
     "H2": 0.6,
     "P": 0.25,
     "I": 0.1
   },
-  "total": 3,
+  "total": 4,
   "sistemas": [
     {
       "id": "sph-arquetipo-decision-pospuesta",
@@ -197,6 +197,121 @@
       ],
       "md": "sistemas/SPB/SPAn/span-apis-mellifera.md",
       "url_md": "https://n3.potenttial.com/pang3a/sistemas/SPB/SPAn/span-apis-mellifera.md"
+    },
+    {
+      "id": "span-columba-livia-urbana",
+      "tipo": "SPAn",
+      "tipo_nombre": "Sistema de Pensamiento Animal",
+      "oficio": "paloma de cornisa en la ciudad (descansa, anida y busca alimento junto a las personas)",
+      "familia": "SPB",
+      "familia_nombre": "Sistemas de Pensamiento Biológico",
+      "nombre": "Paloma urbana (Columba livia) — la que descubre al búho falso",
+      "nombre_en": "City pigeon (Columba livia) — the one that sees through the fake owl",
+      "resumen": "Sistema de pensamiento que confía en lo que pasa más que en lo que parece. Un búho que nunca se mueve ni ataca deja de ser amenaza. La ciudad es su acantilado y las personas, su fuente de comida, a quienes reconoce una por una.",
+      "summary_en": "A thinking system that trusts what happens over what things look like. An owl that never moves or attacks stops being a threat. The city is its cliff and people are its food source, recognized one by one.",
+      "consentimiento": "no-aplica",
+      "estado": "borrador",
+      "version": "0.1",
+      "autores": "N3 Labs de Engel Fonseca Mallen",
+      "actualizado": "2026-12-31",
+      "indice_hechos": 0.95,
+      "peso_total": 6.95,
+      "conteo": {
+        "H1": 6,
+        "H2": 1,
+        "P": 1,
+        "I": 1
+      },
+      "rasgos": [
+        {
+          "rasgo": "Evalúa la amenaza por lo que ocurre (movimiento y consecuencia), no por la forma",
+          "capa": "principio",
+          "evidencia": [
+            "E1",
+            "E7"
+          ],
+          "peso": 1.25,
+          "solidez": "sólido"
+        },
+        {
+          "rasgo": "Habituación: deja de responder a un estímulo que se repite sin consecuencia",
+          "capa": "filtro",
+          "evidencia": [
+            "E1"
+          ],
+          "peso": 1,
+          "solidez": "sólido"
+        },
+        {
+          "rasgo": "Reconoce a personas una por una y las clasifica por cómo la tratan",
+          "capa": "patron",
+          "evidencia": [
+            "E2"
+          ],
+          "peso": 1,
+          "solidez": "sólido"
+        },
+        {
+          "rasgo": "Forma categorías visuales y aprende reglas abstractas de cantidad",
+          "capa": "patron",
+          "evidencia": [
+            "E3",
+            "E4",
+            "E5"
+          ],
+          "peso": 3,
+          "solidez": "sólido"
+        },
+        {
+          "rasgo": "Vuelo en parvada con una jerarquía de líderes",
+          "capa": "patron",
+          "evidencia": [
+            "E8"
+          ],
+          "peso": 1,
+          "solidez": "sólido"
+        },
+        {
+          "rasgo": "Usa los edificios como acantilados para descansar y anidar",
+          "capa": "disparador",
+          "evidencia": [
+            "E6"
+          ],
+          "peso": 0.6,
+          "solidez": "sostenido"
+        }
+      ],
+      "conductas": [
+        {
+          "conducta": "Descansa a menos de un metro de un búho de plástico",
+          "sintoma_de": "Aprendió que esa silueta no se mueve ni ataca: seguridad aprendida, no torpeza",
+          "evidencia": [
+            "E1",
+            "E7"
+          ]
+        },
+        {
+          "conducta": "Se acerca a algunas personas y huye de otras que se ven parecidas",
+          "sintoma_de": "Memoria de cómo la trató cada persona",
+          "evidencia": [
+            "E2"
+          ]
+        },
+        {
+          "conducta": "Regresa a la misma cornisa aunque la espanten",
+          "sintoma_de": "El edificio le funciona como acantilado: refugio y nido",
+          "evidencia": [
+            "E6"
+          ]
+        }
+      ],
+      "relacionados": [
+        "span-apis-mellifera",
+        "sph-arquetipo-decision-pospuesta",
+        "spa-llm-transformer"
+      ],
+      "md": "sistemas/SPB/SPAn/span-columba-livia-urbana.md",
+      "url_md": "https://n3.potenttial.com/pang3a/sistemas/SPB/SPAn/span-columba-livia-urbana.md"
     },
     {
       "id": "spa-llm-transformer",
